@@ -67,3 +67,4 @@ Client and team reviews are logged in `feedback/`. Dated changes to the prototyp
 | D034 | Dock filters: native selects under a visible label, and their wording | Accepted |
 | D035 | Phone performance rules: what may re-render, what is too costly | Accepted; **not yet confirmed on real devices** |
 | D036 | Interface wording and the header on narrow phones | Accepted |
+| D037 | Catalogue extended to 35 films; Wikipedia poster limit confirmed | Accepted for the test |
