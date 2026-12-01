@@ -5,7 +5,7 @@ This folder is the project's memory. It answers two questions for anyone on the 
 1. **What do we know, and where does it come from?** → `knowledge/`
 2. **What did we decide, on what grounds, and is it still valid?** → `decisions/`
 
-Client and team reviews are logged in `feedback/`. Dated changes to the prototype, with links to the records behind them, are in `changelog.md`. Ideas raised but not built live in `ideas/`. The `contribution-matrix.md` file links the two: for each piece of knowledge, the concrete things it changed in the product.
+Client and team reviews are logged in `feedback/`; the client's main prompts, word for word, are in `prompt-log.md`. Dated changes to the prototype, with links to the records behind them, are in `changelog.md`. Ideas raised but not built live in `ideas/`. The `contribution-matrix.md` file links the two: for each piece of knowledge, the concrete things it changed in the product.
 
 ## How the system works
 

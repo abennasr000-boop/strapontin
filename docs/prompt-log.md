@@ -1,0 +1,149 @@
+# Prompt log
+
+The main instructions the client (project owner) gave the AI design assistant during the Strapontin redesign, in order, quoted word for word with original spelling. Each entry says what the prompt produced and where its reasoning is recorded.
+
+**Period covered:** the first working session, 14 November 2026.
+**Left out:** an interrupted first send of P01 (re-sent in full), requests that only started the local preview server, and this request for the log itself.
+**Not covered:** work done in later sessions (for example D027 and D028). Add those prompts here as new entries.
+
+| # | Stage | What it asked for, in short | Recorded in |
+|---|---|---|---|
+| P01 | Brief | Act as UX and marketing consultant; check links; build a justified identity and a new site | K01–K07, D001–D014 |
+| P02 | Review of v1 | Too bold and cartoony; film-grain, polaroid, bohemian feeling; document every decision; private GitHub | F001, D015–D020 |
+| P03 | Review of v2 | Too much texture; real posters; gallery home with filters; bolder fonts from the grid-sheet pin | F002, D021–D023 |
+| P04 | Review of v3 | Lighter, less rigid, Mondrian-like full-screen grid; click to enlarge; visual propositions only | F003, D024 |
+| P05 | Choice | Mosaïque; more varied margins; screen-fitted zoom; shading behind text; place the controls | F004, D024 |
+| P06 | Review of mosaic | Floating search and filter bar at the bottom; log saved filters and Letterboxd ideas; posters for all | F004, D025, D026, I001, I002 |
+| P07 | Review of dock | Light dock with a glow instead of dark | F005, D025 |
+| P08 | Interaction fix | Clicking another film swaps which one is enlarged | F005 |
+| P09 | Layout fix | Tiles must not all be the same size | F005 |
+
+---
+
+## P01 · Initial brief
+
+> You are my senior UX and Marketing consultant, and you need to help me correct a design for a website and build a clearer brand identity for the company it represents. The current version of the website is the following : https://pocket-stage-passport.lovable.app/
+> Here, I will provide you with the following documents and explanations, before doing any task check that all the links are accessible and if not tell me to make sure u access before starting anything :
+>
+> * the overall project description as well as the idea behind the building of that first prototype
+> * a description of the clarified problems tasks segment and challenges of the imagined user
+> * a previous audit conducted on the website containing many pre-anlayzed and prepared points that will require implementation
+> * a link to a crucial mood board containing UX and brand identity inspirations
+>
+> The goal here is to finish with : a very clear identity (fonts, colors, shapes, design rules,...) that is justified with the marketing segment and brand goals + a new version of the website that corrects the technical and already-lacking points in the current version AND implements completely new design with direct application of brand identity, more smoothness and responsiveness and satisfying elements. Everything needs to be backed by rational decisions oriented to business goals. Keep in mind this design may not the last final version, we may have to change it again.
+> Consider me as your client so if you need any extra opinion or preferences before doing a work that's expensive to change, don't hesitate to ask me or to verify something with me.
+
+**Documents attached to the prompt** (pasted in full; their content is summarised in the knowledge notes, not reproduced here):
+
+| Document | Knowledge note |
+|---|---|
+| Project description: concept, why Paris needs it, five evidence points with sources | K01, K06 |
+| Customer problems and details: problem, segments, tasks, payment constraint, success factor | K02 |
+| Cultural dimensions: France vs India (Hofstede) and French market specifics | K03 |
+| NCPI audit of the Lovable prototype | K04, K07 |
+| Mood board link: https://www.cosmos.so/p0tat/ux | K05 |
+
+**Client's answers to the follow-up questions**
+
+| Question | Answer |
+|---|---|
+| How much of the site should the prototype cover? | Full journey |
+| Language setup? | French + EN toggle |
+| Colour base? | Cream paper base |
+| Keep the name Strapontin? | Keep Strapontin |
+
+**Produced:** link check (all accessible), prototype v1 and identity guide v1. See D001–D014.
+
+---
+
+## P02 · Review of v1, and the documentation system
+
+> notes about the visual identity :
+>
+> * the logo does not look like a strapontain and looks way too much like the patreon logo
+> * I like the small interaction and feel of the website but you lost me on the identityt itself : it is very bold and has this cartoony feel to it; wheras the idea is to be in this film-grain-hazy-artsy identity inspired by the nostalgia of polaroids and polaroid frames and the feeling of oh these movies were shot on film and written by a tormented soul. I am obviously exxagerating to get the idea across. However I really like the clarity of the bold elements you introduced, their outlines and the designs such as the ones for the different "salles" ; but we really need to find a compromise because although this is functional, it is not aligned with the identity and targeted feeling
+> * the little red line around one word in the title is a bit awkward and disturbs readibility with no real usefulness
+> * the header is not sticky from what I have seen
+> * I am not fully convinced with the current usage of the palette, it could feel better.
+>
+> Overall, the feel and design creativity need to be boosted. The experience needs to privilege clarity and readability and trust but the identity is extremely important, bohemian Parisian feelings, lightness, dreaminess, feeling of discovery etc. This is very subjective and difficult to grasp so you should ask me questions on preferences or choices so that we can get a clearer identity first and work from there
+>
+> PS : for previous and past decision we should have documents detailing the arguments and supporting claims for them. And in a more general sense we should have a system to document all major knowledge used such as the hofstede dimensions or the audit etc as well as their concrete contribution to the project. push everything on my github and keep it private, I will only share it with my team mates
+
+**Client's answers to the follow-up questions**
+
+| Question | Answer |
+|---|---|
+| Closest mood-board pin | "beige grid sheet + the two videos (not the patterned one, the others)" |
+| How to picture films | Hazy film stills |
+| Where boldness stays | "only on actions but the outline should be adapted to the overall feeling, not simply keeping it the same" |
+| Palette dosage | "give me a quick snapshot of the main page in faded print and in dusk and I will decide" |
+| Logo direction | Line-drawn seat |
+| Typographic voice | Serif + typewriter |
+| Handwritten captions | No handwriting |
+| Homepage opening | "let's go with gallery first but this should be flagged as something that should be confronted to design goals instead of just an aesthetic choice, we need more profound grounding in the segment and what we want to convey or else this will be diffuse" |
+
+**Produced:** prototype and identity v2, sticky header fix, this `docs/` system, the private repository. See F001, D015–D020.
+
+---
+
+## P03 · Review of v2, with the grid-sheet reference
+
+> I am not satisfied by the design when I open it quickly there's too much information and textures and it is not guiding me to the essential. "les salles indépendante..." takes too much space for nothing, polaroid light and rendering are too heavy on the eye, bold aspects are still in an awkward in between not dreamy enough and not clear enough. replace polaroids by real movie images (pic random critic-awarded art house movies and their posters) this is only for the mockup and won't be published but I need a real view and let's boost the simpler gallery-like feeling that even the original version had more than this. the way of exploring visually is interesting, make the page open on a gallery like view of random movies available, with all the clear information etc as enacted before, and the user can use clear filters placed in the top to have a clearer view of the gallery, a voir toutes les séances or similar button sends to the more classic list view. make this refined. Also I dislike the font combo, it does not make much sense and feels weak, it should be bit bolder fonts, use inspiration from this particular element of the moodboard for fonts and for overall design please, keep in mind this concerns greatly mobile interfaces and the main goal is playful discovery of movies across theatres so the gallery view allows that while giving clear information as well as quick filter option (date, place, etc)
+
+**Attached:** an image of the mood board's beige grid-system brand sheet ("Here's another lockup with some Pretty photos").
+
+**Produced:** prototype and identity v3 (gallery home, grid-sheet identity, real films). See F002, D021–D023.
+
+---
+
+## P04 · Review of v3: lighter, less rigid, propositions first
+
+> this is better but our design can feel more light and moder, the grid should not necessarily be very rigid and lego-like ; I imagine it full screen, with more interesting size dimensions like a less exagerated mandrion painting with all the text and other elements sitting kind of on top instead of being in a seperate box, kind of similar to a cosmos preview but with more offset diemnsions and interesting feel, clicking one could actually make it bigger in the middle with all it's information and cta etc while the other shrink around it. I don't want you to code everything from the beginning again, just generate visual propositions based on this and I will choose from them, keep in mind lightness and space with great clarity, outlines shouldn't necesarrily be drawn, they can be implied by text lining etc I prefer this font. Make me propositions and we will go from there, use real movie posters in them and use a base of movies that allow for around 7 to 12 movies available today, although not all of them would be visible at the first glance, requiring some scrolling or exploration etc
+
+**Produced:** three clickable layout studies in `site/propositions.html` (A Mosaïque, B Dérive, C Accordéon). See F003, D024.
+
+---
+
+## P05 · Choice of the mosaic
+
+> mosaique is the best one but it could use a bit larger margins to breather more, margins shouldn't all be exactly the same too but not too different ; and it should also be more adapted to screen size, right now when a poster zooms in it's barely visible, we should also consider slightly sahding behind the text on the postters (the information that is) to garantee readibility ; the other challenge will be to actually nail the full page design with the filters and search and other buttons being clear and having a nice place.
+
+**Produced:** the mosaic built into the prototype, with varied margins, a screen-fitted opened film, gradients behind poster text and a text-style filter line. See F004, D024 (outcome).
+
+---
+
+## P06 · Floating search and filter bar, ideas to log
+
+> this is nice except that my problem is that the filtering and search are not automatically used here, so we should make them as a floating bar in the middle bottom part of the screen that sort of shows clearly in a modern layout that the user would go to diretly, same as in phone mode, the main navigation becomes visual > deliberate filtering ; putting the accent on playfulness on one side and internal motivation of the viewer on the other, these people love movies and are looking for something local
+>
+> log in the ideas and justifications that we could later on develop the idea of saving filters to the user profile that the page would automatically open to. we can also make a letterboxed integration that shows directly on the page if they already watched the movie, if it's in the to watch list and or if friends have seen it before
+> ps : make sure all movies have posters in the test, it's important
+
+**Produced:** the floating dock, a films-only test catalogue in which every title has a poster, and the ideas backlog. See F004, D025, D026, I001, I002.
+
+---
+
+## P07 · Light dock
+
+> yes updated it, but the floating bar should not be dark it's counter intuitive, let's make it light with a floating glow for now and later on we can refine it
+
+The "yes" answered the question of whether to update the identity guide.
+
+**Produced:** light dock with a soft glow; identity guide 3.1. See F005, D025 (update).
+
+---
+
+## P08 · Switching the enlarged film
+
+> when another movie is clicked while one is open on zoomed view, that one should get back to normal size and the other one increases
+
+**Produced:** the whole poster tile became clickable, so a second click swaps the enlarged film. See F005.
+
+---
+
+## P09 · Varied tile sizes
+
+> elements of the mosaique should not all have the same size, reemeber mandrian etc
+
+**Produced:** six tile sizes at rest, and mixed sizes kept around an opened film. See F005.
