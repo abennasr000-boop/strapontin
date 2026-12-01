@@ -1,10 +1,26 @@
 # Prompt log
 
-The main instructions the client (project owner) gave the AI design assistant during the Strapontin redesign, in order, quoted word for word with original spelling. Each entry says what the prompt produced and where its reasoning is recorded.
+The instructions the client (project owner) gave the AI design assistant, grouped by conversation, in order, quoted word for word with original spelling. Each entry says what the prompt produced and where its reasoning is recorded. Prompt numbers (P01, P02…) run on across conversations so each one has a single reference.
 
-**Period covered:** the first working session, 14 November 2026.
-**Left out:** an interrupted first send of P01 (re-sent in full), requests that only started the local preview server, and this request for the log itself.
-**Not covered:** work done in later sessions (for example D027 and D028). Add those prompts here as new entries.
+**How to add a conversation:** add a row to the conversation index, then a `# Conversation N` section with its own summary table and one entry per prompt.
+
+## Conversation index
+| # | Dates | Subject | Prompts | Main records |
+|---|---|---|---|---|
+| C1 | 14 Nov 2026 | Redesign: from the brief to the mosaic and the floating dock | P01–P09 | K01–K07, F001–F005, D001–D026, I001, I002 |
+| C2 | 16 Nov 2026 | Microsoft Clarity tracking tag | not logged | D027 |
+| C3 | 16 Nov 2026 | 20 critic-acclaimed art-house films added to the test catalogue | not logged | commit "Add 20 critic-acclaimed art-house films with screenings" |
+| C4 | 24 Nov 2026 | Google Analytics 4 tag | not logged | D028 |
+| C5 | 24 Nov – 1 Dec 2026 | Mobile audit, accessibility towards AAA, documentation of decisions | P10–P12 | F006, F007, K08, D029–D036, changelog, PRs #2 and #3 |
+| C6 | 1 Dec 2026 | First version of this prompt log; F005 added | not logged | `prompt-log.md`, F005 |
+
+**Not logged** means the prompts were given in another conversation and were not available when this log was organised. Add them word for word if they can be recovered. The dates come from the commits.
+
+---
+
+# Conversation 1 · 14 November 2026 · Redesign from the brief to the mosaic
+
+**Left out:** an interrupted first send of P01 (re-sent in full), requests that only started the local preview server, and the request for the log itself.
 
 | # | Stage | What it asked for, in short | Recorded in |
 |---|---|---|---|
@@ -147,3 +163,79 @@ The "yes" answered the question of whether to update the identity guide.
 > elements of the mosaique should not all have the same size, reemeber mandrian etc
 
 **Produced:** six tile sizes at rest, and mixed sizes kept around an opened film. See F005.
+
+---
+
+# Conversations 2, 3, 4 · 16 and 24 November 2026
+
+Prompts not available; see the conversation index. What they produced is recorded in D027 (Clarity), D028 (Google Analytics 4) and in the commit that added 20 films with screenings.
+
+---
+
+# Conversation 5 · 24 November – 1 December 2026 · Mobile audit, accessibility, documentation
+
+**Left out:** short operational requests (create a pull request, merge it, create and merge a pull request; they produced PRs #2 and #3), a question about whether Vercel deploys automatically (answered, no change), and the requests that built and trimmed this log.
+
+| # | Stage | What it asked for, in short | Recorded in |
+|---|---|---|---|
+| P10 | Audit | Full audit of navigation, content, presentation, interaction and mobile responsiveness; fix search lag, odd wrapping, labels like "tmrw"; plan, test, push | F006, D034, D035, D036, changelog |
+| P11 | Accessibility | Implement an external accessibility review (rated AA), going towards AAA | F007, K08, D029–D033, changelog |
+| P12 | Documentation | Log the changes and decisions in the repository, especially accessibility | K08, F007, D029–D036, changelog, CLAUDE.md |
+
+---
+
+## P10 · Full audit, with the search bar first
+
+> do a full audit of the website navigation - content - presentation - interaction and especially mobile responsiveness, a primary test showed a lot of lags linked to the search bar (not being able to type, a lot of glitches while scrolling or trying to filter, ...) and some illogical elements like the subheadings under "what's showing" wrapping weirdly on two lines in a non-logical way, some of the filters are not properly named like "tmrw". So you have to audit everything to identify mistakes and errors from things as simple as formatting all the way to glitches and problems of responsiveness, make a plan to fix the problems identified, then test, then push
+
+**Produced:** the audit and its causes, then the fixes:
+- search that keeps its text;
+- no re-rendering on scroll or keyboard resizes;
+- native 16px filters with whole-word labels;
+- a header that fits 320px;
+- lines that break only between items;
+- one name for the agenda page.
+
+Tested in phone and desktop emulation, then pushed. See F006, D034, D035, D036.
+
+---
+
+## P11 · Accessibility review, towards AAA
+
+> here is accessibility audit, implement these elements then we can push (going towards AAA) : ♿ Digital Accessibility Rating: AA (Standard Accessibility)
+> The website is well-structured and follows most standard practices for assistive technologies like screen readers, but falls short of the absolute highest criteria (AAA).
+> Detailed Breakdown
+> 🟢 Strengths (Meets Level A & AA Requirements)
+>
+> * Excellent Alternative Text: Every movie poster image explicitly includes a text description (e.g., ![Poster: Cléo from 5 to 7]). Screen readers can easily announce the image contents to visually impaired users.
+> • Clear Heading Hierarchy: The page uses sequential heading levels (## WHAT'S ON followed by ### WHAT'S SHOWING). This allows screen reader users to skip directly to sections using keyboard shortcuts.
+> • Descriptive Action Links: Links like [LIST VIEW] and [VIEW ALL SESSIONS IN THE LIST →] clearly state their destination or action, making navigation straightforward.
+>
+> 🟡 Room for Improvement (Barriers to Level AAA)
+>
+> * Ambiguous Standalone Labels: Controls at the top right like [FR], [IN], and [0] are very brief. Without hidden aria-labels giving full context (e.g., "Language: French" or "Bookmarks: 0"), a screen reader user may find them confusing.
+> • Complex Filter Controls: The interactive dropdown menus at the bottom (Today, Paris, Original Version + ...) rely heavily on custom styling. If they do not use standard keyboard focus indicators (like the tab key), users with motor disabilities who cannot use a mouse might struggle to select options.
+
+**Produced:**
+- full names for "FR", "EN" and the list counter;
+- filters that show keyboard focus and announce their result;
+- 7:1 colour values;
+- a two-tone focus ring;
+- panels that keep and return focus;
+- 44px targets;
+- heading order.
+
+axe-core reports no violations at AAA on every page and state. See F007, K08, D029–D033.
+
+---
+
+## P12 · Documentation of changes and decisions
+
+> log the changes we made and decisions taken in the repo as explanations and decisions, escpecially for accessibility updates
+
+**Produced:**
+- K08 (criteria, measurements, test method), F007 (the review) and eight decision records, D029–D036;
+- `changelog.md`;
+- pointers from D019, D022, D025 and F006;
+- README index and contribution matrix updated;
+- an accessibility rule in `CLAUDE.md`.
