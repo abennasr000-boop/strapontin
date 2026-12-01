@@ -9,7 +9,7 @@ Discovery and booking for the independent cinemas and pocket theatres of Paris. 
 | Earlier versions | `site/archive/` |
 | Original Lovable prototype (v0) | https://pocket-stage-passport.lovable.app/ |
 | Why things are the way they are | `docs/` (start with `docs/README.md`) |
-| The client's main prompts, word for word | `docs/prompt-log.md` |
+| The client's prompts, word for word, by conversation | `docs/prompt-log.md` |
 
 The published pages are private; the owner shares them from each page's Share menu.
 
