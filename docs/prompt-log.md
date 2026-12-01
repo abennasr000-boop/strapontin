@@ -264,7 +264,7 @@ Afterwards, on the client's own computer, both tracking scripts were still block
 |---|---|---|---|
 | P10 | Audit | Full audit of navigation, content, presentation, interaction and mobile responsiveness; fix search lag, odd wrapping, labels like "tmrw"; plan, test, push | F006, D034, D035, D036, changelog |
 | P11 | Accessibility | Implement an external accessibility review (rated AA), going towards AAA | F007, K08, D029–D033, changelog |
-| P12 | Documentation | Log the changes and decisions in the repository, especially accessibility | K08, F007, D029–D036, changelog, CLAUDE.md |
+| P12 | Documentation | Log the changes and decisions in the repository, especially accessibility | K08, F007, D029–D036, changelog, CONTRIBUTING.md |
 
 ---
 
@@ -322,4 +322,4 @@ axe-core reports no violations at AAA on every page and state. See F007, K08, D0
 - `changelog.md`;
 - pointers from D019, D022, D025 and F006;
 - README index and contribution matrix updated;
-- an accessibility rule in `CLAUDE.md`.
+- an accessibility rule in `CONTRIBUTING.md`.

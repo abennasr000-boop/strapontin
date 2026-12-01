@@ -4,14 +4,13 @@ Discovery and booking for the independent cinemas and pocket theatres of Paris. 
 
 | What | Where |
 |---|---|
-| Clickable prototype (current, v3) | `site/index.html` · published: https://claude.ai/artifact/PonDzd9ciVRLD6E3mTyGti |
-| Brand identity guide (current, v3) | `site/identity.html` · published: https://claude.ai/artifact/P9mTAtbzP8mSTFsCnnUL5U |
+| Clickable prototype (current, v3) | `site/index.html` |
+| Brand identity guide (current, v3) | `site/identity.html` |
 | Earlier versions | `site/archive/` |
 | Original Lovable prototype (v0) | https://pocket-stage-passport.lovable.app/ |
 | Why things are the way they are | `docs/` (start with `docs/README.md`) |
 | The client's prompts, word for word, by conversation | `docs/prompt-log.md` |
-
-The published pages are private; the owner shares them from each page's Share menu.
+| Working rules for contributors (tracking tags, accessibility) | `CONTRIBUTING.md` |
 
 ## Run locally
 
