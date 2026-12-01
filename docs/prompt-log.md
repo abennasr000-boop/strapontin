@@ -13,6 +13,7 @@ The instructions the client (project owner) gave the AI design assistant, groupe
 | C4 | 24 Nov – 1 Dec 2026 | Google Analytics 4 tag, consent banner fix | P13–P18 | D028, PR #1 |
 | C5 | 24 Nov – 1 Dec 2026 | Mobile audit, accessibility towards AAA, documentation of decisions | P10–P12 | F006, F007, K08, D029–D036, changelog, PRs #2 and #3 |
 | C6 | 1 Dec 2026 | First version of this prompt log; F005 added | not logged | `prompt-log.md`, F005 |
+| C7 | 1 Dec 2026 | More films, gallery motion, theatre page, legal page, site map | P19–P23 | F008–F010, D038–D044, PR #6 |
 
 **Not logged** means the prompts were given in another conversation and were not available when this log was organised. Add them word for word if they can be recovered. The dates come from the commits.
 
@@ -323,3 +324,56 @@ axe-core reports no violations at AAA on every page and state. See F007, K08, D0
 - pointers from D019, D022, D025 and F006;
 - README index and contribution matrix updated;
 - an accessibility rule in `CONTRIBUTING.md`.
+
+---
+
+# Conversation 7 · 1 December 2026 · More films, gallery motion, theatre and legal pages
+
+| # | Stage | What it asked for, in short | Recorded in |
+|---|---|---|---|
+| P19 | Content and motion | 16 more acclaimed films with posters; test on mobile; the gallery should open without popping | F008, D038, D039 |
+| P20 | Delivery | Open a pull request and push | PR #6 |
+| P21 | Review | Check posters; spread films across filters; fix the black-triangle filter; slower unfold with a grain fade | F009, D040, D041 |
+| P22 | Delivery | Merge the pull request | PR #6 (merged with main's D037) |
+| P23 | Theatre and legal | Theatre page on the same logic, fitting the header; classic theatre posters; legal page; test mobile first; push; shareable site map | F010, D042–D044 |
+
+---
+
+## P19 · More films, and a gallery that opens without popping
+
+> Add 16 more critique-acclaimed movies with posters to have interesting quantity of content THEN make a test on the current version for mobile, you will see that when a movie is opened in the gallery view the animation isn't so nice, I think we could a better feeling of it opening up amongst the others shrinking without the feeling of it popping. if you identify any other problems, fix them, or else focus on finding a solution to this design problem
+
+**Produced:** 16 films (D039); a new open and close motion with no stretched posters or text (D038); the bookmark back in the tile corner and a booking step bar that wraps (F008).
+
+---
+
+## P20 · Pull request
+
+> open a PR for this and push it
+
+**Produced:** PR #6.
+
+---
+
+## P21 · Review of the mobile version
+
+> I checked the new mobile version, it is better, double check for any missing poster if no poster available it's better to remove the movie. then Make sure that for the movies we have the searchable results are logically spread across tags to allow for a realistic test browsing. Also there is a small bug on the search bar on mobile once a category is selected it does a weird thing where the filter has a sort of black triangle and does not show the filtered for value. Also I prefer the new animation indeed, but it still feels a bit jumpy on mobile, i think it might be good to make it a little bit slower to unfold with maybe a slight grain fade on surrounding picture that wouldn't make it dash into an open space but move towards it elegantly
+
+**Produced:** every poster checked, Atlantique's link fixed, no film removed; English-friendly showtimes in every area, new seasons and events (D041); the filter hover fix; a slower unfold, gliding neighbours, a grain veil, and closing in place (D040). See F009.
+
+---
+
+## P22 · Merge
+
+> merge the PR
+
+**Produced:** main had moved on (20 films, D037). Both catalogues were combined into 44 films, every poster was checked, our records were renumbered D038–D041, and PR #6 was merged.
+
+---
+
+## P23 · Theatre page, legal page, site map
+
+> all good I tested it and it's validated, make theatre page now following the same logic and make sure it sits well in the heading, maybe you will have to move some elements around or to hide one of the current heading elements to have enough space. pull in some classic theatre posters shouldn't be too complicated, also add a legal mentions page for a full functional prototype. test everything priveleging mobile but this should be easy since you have all the stucture ready in the movie page now, then you can push and create a pro and easy to read full site map in a diagram ready to share
+
+**Produced:** the theatre page with public-domain posters (D042); a header with four destinations that fits from 320 px (D043); the legal information page (D044); a seat-map legend fix; a shareable site map. See F010.
+

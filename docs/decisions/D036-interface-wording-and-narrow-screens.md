@@ -1,6 +1,6 @@
 # D036 · Interface wording: one name per place, whole words, each language's own typography; header on narrow phones
 
-**Status:** Accepted
+**Status:** Accepted. The header part is refined by D043 (four destinations, 1 Dec 2026)
 **Date:** 24 Nov 2026
 
 ## Context

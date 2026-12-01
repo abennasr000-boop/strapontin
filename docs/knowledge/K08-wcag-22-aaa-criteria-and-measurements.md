@@ -51,6 +51,11 @@ Other measurements:
 - **Found:** `scrollable-region-focusable` on the booking step bar in phone emulation. It was there before; the bar scrolled sideways with only disabled buttons inside. It now wraps.
 - **After the fix:** no violations.
 
+## Automated results (1 Dec 2026, theatre and legal pages)
+- **Scope:** both galleries, all 44 film and 14 play pages, the legal page and theatre bookings with the seat map.
+- **Found:** `aria-allowed-attr` on the seat-map legend, whose "your choice" sample carried `aria-pressed` on a plain `span`. It is the first time a numbered-seat map was reachable (D042).
+- **Fixed:** the sample now uses a class, and the three samples are hidden from assistive technology, since the words beside them carry the meaning. No violations after the fix.
+
 ## Limits
 - No test with VoiceOver, TalkBack or NVDA, and no test on real devices.
 - The seat map (26px seats) does not meet 2.5.5; see D033.

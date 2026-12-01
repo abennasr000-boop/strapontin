@@ -1,6 +1,6 @@
 # D023 · Real film posters in the internal mockup
 
-**Status:** Accepted for internal review only
+**Status:** Accepted for internal review only. Applies to film posters; theatre artwork is public domain (D042, 1 Dec 2026)
 **Date:** 14 Nov 2026
 
 ## Context

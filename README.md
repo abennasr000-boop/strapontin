@@ -25,3 +25,4 @@ Then open http://localhost:4173. Both pages are single self-contained HTML files
 - v3: the home page is a filterable poster gallery with a list view (D021); identity follows the grid-sheet reference (D022).
 - The mockup shows real film posters looked up on Wikipedia when you run it locally. They are for internal review only, are not stored here, and their rights are not cleared (D023). The published page shows typographic tiles instead.
 - Venues, showtimes and prices are fictional. Payment is simulated. Nothing has been tested with users yet.
+- 1 December 2026: 44 films and a theatre page with 14 classic plays and public-domain posters (D042); a legal information page (D044). See `docs/changelog.md`.

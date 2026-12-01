@@ -2,6 +2,22 @@
 
 What changed in the prototype, newest first. Each line points to the records that explain why. Earlier history is in the decision records (D001–D028) and in git.
 
+## 1 Dec 2026 · Theatre page, legal page, header with four destinations
+Trigger: client request (F010).
+- **Theatre (D042):**
+  - `#theatre` is the same gallery, filters, motion, detail page and booking as cinema, for 14 classic plays at three fictional theatres;
+  - public-domain posters and illustrations from Wikimedia Commons (Mucha, Jarry, period engravings);
+  - wording follows the art form (performances, theatres, surtitles);
+  - two seasons and two after-show talks.
+- **Header (D043):** Cinéma · Théâtre · Agenda · Salles. Below 560 px Agenda moves to the footer and the end of each gallery. It fits from 320 px, in French and English.
+- **Legal information (D044):** legal notice, terms of sale, privacy and cookies, accessibility statement and poster credits, on one page linked from the footer.
+- **Seat map legend:** the "your choice" sample no longer misuses `aria-pressed` (axe `aria-allowed-attr`). It is first reachable now that theatres have numbered seats.
+- **Footer:** links to all four destinations and all five legal sections; two columns on phones.
+- **Checks:**
+  - axe-core with WCAG A/AA/AAA and best practice, in French and English, phone and desktop: both galleries (open, list, search, My list), all 44 film and 14 play pages, six seasons, agenda, venues, both bookings including the seat map, the five legal sections and the cookie banner. No violations after the legend fix.
+  - Header measured from 320 to 1280 px: no horizontal scroll.
+  - Open and close motion checked frame by frame on the theatre gallery.
+
 ## 1 Dec 2026 · Softer gallery motion, filter fix, programme spread (second round)
 Trigger: client review of the mobile version (F009).
 - **Motion:** the card unfolds more slowly (920 ms). The neighbouring tiles glide in on an ease-in-out curve, start slightly later the further they are from the film, and pass under a light grain veil. On closing, the film shrinks where it is and the gallery re-forms around it (D040).

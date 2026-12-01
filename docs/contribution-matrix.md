@@ -17,6 +17,7 @@ Read across: a source, and the concrete things in the product that exist because
 | **F006 First phone test and audit** | Search that keeps its text; resize and keyboard rules; native 16px filters with whole-word labels; lines that break between items; one name for the agenda page; header that fits 320px | D034, D035, D036 |
 | **F008 Client request: more films, gallery motion** | Films that open out of their tile with no stretched posters or text; 31 films; bookmark back in the tile corner | D038, D039 |
 | **F009 Client review of the mobile version** | Slower unfold with gliding neighbours and grain veil; closing in place; English-friendly showtimes in every area; Palmes d'or and critics' classics seasons; dock filter that keeps its value | D040, D041 |
+| **F010 Client request: theatre and legal pages** | Theatre gallery on the same engine with public-domain posters; four-destination header that fits 320 px; legal information page; seat-map legend fix | D042, D043, D044 |
 | **F007 External accessibility review** | Full names for "FR", "EN" and the list counter; keyboard-visible filters; the AAA target and its exception list | D029–D034 |
 
 ## Where the grounding is thin
