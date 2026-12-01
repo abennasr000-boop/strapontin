@@ -1,0 +1,202 @@
+<title>Strapontin Site Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Instrument+Serif:ital@0;1&family=Archivo:wdth,wght@62..125,400..700&display=swap">
+<style>
+/* Layout: the prototype's grid sheet. A root, five destination columns joined by hairlines, a shared booking strip, then the elements present on every page. */
+:root{
+  --bg:#D8D9CC; --card:#E5E6DB; --sunk:#CBCDBE;
+  --ink:#231417; --ink-2:#403736; --line:rgba(35,20,23,.32);
+  --accent:#9C2B0B; --accent-t:#6B1E07; --cine:#3F1921; --theatre:#7E2309; --note:#473803;
+  --display:"Playfair Display",Didot,Georgia,serif;
+  --italic:"Instrument Serif","Playfair Display",Georgia,serif;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1C1416; --card:#271D1F; --sunk:#130D0E; --ink:#ECE9DF; --ink-2:#C9C2B8; --line:rgba(236,233,223,.28);
+  --accent:#E07A52; --accent-t:#F0A07E; --cine:#E5B9A8; --theatre:#F0A07E; --note:#D9C78A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1C1416; --card:#271D1F; --sunk:#130D0E; --ink:#ECE9DF; --ink-2:#C9C2B8; --line:rgba(236,233,223,.28);
+  --accent:#E07A52; --accent-t:#F0A07E; --cine:#E5B9A8; --theatre:#F0A07E; --note:#D9C78A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans)}
+.page{max-width:1280px;margin:0 auto;padding-block:36px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:34px}
+h1,h2,h3{margin:0;text-wrap:balance}
+.lab{font:600 11px/1.3 var(--sans);font-stretch:118%;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+em{font:italic 400 1.08em/1 var(--italic);text-transform:none;letter-spacing:0}
+code{font:500 12.5px/1.3 var(--mono);color:var(--accent-t);overflow-wrap:anywhere}
+
+/* head */
+.top{display:grid;gap:10px;border-bottom:1px solid var(--ink);padding-bottom:22px}
+.top h1{font:700 clamp(30px,5vw,54px)/1.02 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.top p{max-width:68ch;color:var(--ink-2);margin:0}
+.keys{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}
+.key{display:inline-flex;align-items:center;gap:8px;font-size:13px}
+.sw{width:14px;height:14px;border:1.5px solid var(--ink);background:var(--card)}
+.sw.c{border-color:var(--cine);box-shadow:inset 4px 0 0 var(--cine)}
+.sw.t{border-color:var(--theatre);box-shadow:inset 4px 0 0 var(--theatre)}
+.sw.x{border-style:dashed;background:transparent}
+
+/* tree */
+.tree{display:grid;gap:0}
+.root{justify-self:center;display:grid;justify-items:center;gap:2px;background:var(--ink);color:var(--bg);padding:12px 22px;min-width:220px;text-align:center}
+.root b{font:700 22px/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.root span{font-size:12.5px;opacity:.9}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;position:relative;padding-top:30px;margin-top:0}
+.cols::before{content:"";position:absolute;top:0;left:calc(10% - 3px);right:calc(10% - 3px);height:15px;border:1px solid var(--line);border-bottom:0}
+.root+.cols{border-top:0}
+.trunk{justify-self:center;width:1px;height:15px;background:var(--line)}
+.col{display:grid;align-content:start;gap:0;min-width:0;position:relative}
+.col::before{content:"";position:absolute;top:-15px;left:50%;width:1px;height:15px;background:var(--line)}
+.node{position:relative;background:var(--card);border:1px solid var(--line);padding:12px 13px 13px;display:grid;gap:5px;min-width:0}
+.node+.node,.node+.fan,.fan+.node{margin-top:22px}
+.node+.node::before,.fan+.node::before,.node+.fan::before{content:"";position:absolute;top:-23px;left:50%;width:1px;height:22px;background:var(--line)}
+.node.dest{border:1.5px solid var(--ink)}
+.node.c{box-shadow:inset 4px 0 0 var(--cine)}
+.node.t{box-shadow:inset 4px 0 0 var(--theatre)}
+.node h2{font:700 17px/1.15 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.node h3{font:600 14.5px/1.25 var(--sans)}
+.node p,.node li{margin:0;font-size:13px;color:var(--ink-2)}
+.node ul{margin:2px 0 0;padding-left:16px;display:grid;gap:2px}
+.count{justify-self:start;font:600 11px/1 var(--sans);letter-spacing:.06em;background:var(--ink);color:var(--bg);padding:4px 7px;border-radius:99px;font-variant-numeric:tabular-nums}
+.fan{position:relative;display:grid;gap:6px}
+.fan .node{margin:0}
+.fan .node::before{display:none}
+.to{color:var(--note);font:italic 400 15px/1.2 var(--italic)}.to b{font:600 13px/1 var(--sans);font-style:normal;margin-right:4px}
+
+/* booking strip */
+.flow{border:1.5px solid var(--ink);background:var(--card);padding:16px;display:grid;gap:12px}
+.flow-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px}
+.flow-h h2{font:700 20px/1.1 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+.steps li{counter-increment:s;padding:10px 14px 4px 0;border-top:2px solid var(--ink);display:grid;gap:4px;min-width:0}
+.steps li::before{content:counter(s);font:700 22px/1 var(--display);color:var(--accent)}
+.steps b{font:600 14px/1.2 var(--sans)}
+.steps span{font-size:12.8px;color:var(--ink-2)}
+.split{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:12.8px}
+.split i{font-style:normal;font-weight:600}
+
+/* global */
+.global h2{font:700 20px/1.1 var(--display);text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px}
+.gl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gl .node{border-style:dashed;margin:0}.gl .node::before{display:none}
+.links{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.links h2{font:700 20px/1.1 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.links ul{margin:0;padding-left:18px;display:grid;gap:4px;max-width:90ch}
+.foot{font-size:12.5px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:14px}
+
+@media (max-width:1000px){
+ .cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+ .cols::before{display:none}.col::before{display:none}.trunk{display:none}
+ .root{justify-self:stretch}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+ .gl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+ .cols{grid-template-columns:1fr}
+ .col{padding-left:14px;border-left:1px solid var(--line)}
+ .node+.node::before,.fan+.node::before,.node+.fan::before{left:22px}
+ .steps,.gl{grid-template-columns:1fr}
+ .steps li{grid-template-columns:30px 1fr;align-items:start;column-gap:8px}
+ .steps li::before{grid-row:span 2}
+}
+</style>
+
+<main class="page">
+ <header class="top">
+  <p class="lab">Prototype map · 1 December 2026 · French by default, English toggle</p>
+  <h1>Strapontin <em>site map</em></h1>
+  <p>Every page of the clickable prototype and how a visitor moves between them: two catalogues, cinema and theatre, built on one gallery, one detail page and one five-step booking flow. Page addresses are shown as they appear after <code>#</code> in the link.</p>
+  <div class="keys" aria-label="Key">
+   <span class="key"><span class="sw c" aria-hidden="true"></span>Cinema journey</span>
+   <span class="key"><span class="sw t" aria-hidden="true"></span>Theatre journey</span>
+   <span class="key"><span class="sw" aria-hidden="true"></span>Page</span>
+   <span class="key"><span class="sw x" aria-hidden="true"></span>On every page</span>
+  </div>
+ </header>
+
+ <section class="tree" aria-label="Pages">
+  <div class="root"><b>Strapontin</b><span>Header: Cinéma · Théâtre · Agenda · Salles</span></div>
+  <div class="trunk" aria-hidden="true"></div>
+  <div class="cols">
+
+   <div class="col" aria-label="Cinéma">
+    <div class="node dest c"><p class="lab">Home</p><h2>Cinéma</h2><code>#home</code>
+     <ul><li>Poster gallery or list</li><li>Filters: when, area, version</li><li>A film opens in place, others shrink</li><li>Surprise me</li></ul></div>
+    <div class="node c"><span class="count">44 films</span><h3>Film page</h3><code>#film-{film}</code>
+     <ul><li>Synopsis, award, running time</li><li>Showtimes by cinema and day</li><li>Version, time of day, wheelchair access</li></ul></div>
+    <p class="to" style="margin-top:12px"><b aria-hidden="true">↓</b>any showtime leads to booking</p>
+   </div>
+
+   <div class="col" aria-label="Théâtre">
+    <div class="node dest t"><p class="lab">Gallery</p><h2>Théâtre</h2><code>#theatre</code>
+     <ul><li>Same gallery and list view</li><li>Filters: when, area, surtitles</li><li>Public-domain posters</li></ul></div>
+    <div class="node t"><span class="count">14 plays</span><h3>Play page</h3><code>#piece-{play}</code>
+     <ul><li>Playwright, genre, poster credit</li><li>Performances by theatre and day</li><li>English surtitles filter</li></ul></div>
+    <p class="to" style="margin-top:12px"><b aria-hidden="true">↓</b>any performance leads to booking</p>
+   </div>
+
+   <div class="col" aria-label="Agenda">
+    <div class="node dest"><p class="lab">Discovery</p><h2>Agenda</h2><code>#agenda</code>
+     <ul><li>11 special screenings and talks</li><li>6 seasons</li><li>3 programmers' favourites</li></ul>
+     <p>Phones: in the footer and at the end of each gallery.</p></div>
+    <div class="node"><span class="count">6 seasons</span><h3>Season page</h3><code>#cycle-{season}</code>
+     <ul><li>New Wave, Palmes d'or, critics' classics, Views from Asia, Varda</li><li>Sarah Bernhardt's roles, Grand Siècle</li></ul></div>
+    <p class="to" style="margin-top:12px"><b aria-hidden="true">→</b>film and play pages</p>
+   </div>
+
+   <div class="col" aria-label="Salles">
+    <div class="node dest"><p class="lab">Venues</p><h2>Salles</h2><code>#salles</code>
+     <ul><li>4 cinemas, 3 theatres</li><li>Follow a venue</li><li>5- and 10-ticket carnets</li></ul></div>
+    <div class="node"><span class="count">7 venues</span><h3>Venue page</h3><code>#salle-{venue}</code>
+     <ul><li>Programme by day</li><li>Prices, access, bar, métro</li><li>Follow for new showtimes</li></ul></div>
+    <p class="to" style="margin-top:12px"><b aria-hidden="true">→</b>film and play pages, booking</p>
+   </div>
+
+   <div class="col" aria-label="Informations légales">
+    <div class="node dest"><p class="lab">Footer</p><h2>Informations légales</h2><code>#mentions-legales</code><p>One page, five sections:</p></div>
+    <div class="fan">
+     <div class="node"><h3>Legal notice</h3><code>#mentions-legales</code></div>
+     <div class="node"><h3>Terms of sale</h3><code>#cgv</code></div>
+     <div class="node"><h3>Privacy and cookies</h3><code>#confidentialite</code></div>
+     <div class="node"><h3>Accessibility statement</h3><code>#accessibilite</code></div>
+     <div class="node"><h3>Poster credits</h3><code>#credits</code></div>
+    </div>
+   </div>
+
+  </div>
+ </section>
+
+ <section class="flow" aria-labelledby="flow-h">
+  <div class="flow-h"><h2 id="flow-h">Booking, shared by cinema and theatre</h2><code>#reserver-{showtime}</code></div>
+  <ol class="steps">
+   <li><b>Tarif</b><span>Full, reduced, child, carnet. All-in prices.</span></li>
+   <li><b>Places</b><span class="split"><i>Cinema</i><span>free seating, guaranteed</span><i>Theatre</i><span>seat map, numbered seats</span></span></li>
+   <li><b>Récapitulatif</b><span>Everything to be paid, on one page.</span></li>
+   <li><b>Paiement</b><span>Bank card via Stripe's hosted form, Pass Culture or carnet. Simulated.</span></li>
+   <li><b>E-billet</b><span>Ticket with code, kept in My list.</span></li>
+  </ol>
+ </section>
+
+ <section class="global" aria-labelledby="gl-h">
+  <h2 id="gl-h">On every page</h2>
+  <div class="gl">
+   <div class="node"><h3>Header</h3><p>Cinéma, Théâtre, Agenda, Salles. Language FR / EN. My list with its counter. Below 560 px Agenda moves to the footer.</p></div>
+   <div class="node"><h3>Floating dock</h3><p>Search with suggestions for films and plays (by title, director, playwright or cast), seasons and venues. On the galleries: filters, list or gallery view, surprise me.</p></div>
+   <div class="node"><h3>My list</h3><p>Saved films and plays, followed venues and seasons, with their next showtime. No account.</p></div>
+   <div class="node"><h3>Footer and consent</h3><p>Links to the four destinations and five legal sections. Cookie banner; Clarity and GA4 load only after consent.</p></div>
+  </div>
+ </section>
+
+ <section class="links" aria-labelledby="ln-h">
+  <h2 id="ln-h">Shortcuts between branches</h2>
+  <ul>
+   <li>Search, My list, season pages and venue pages lead straight to film and play pages.</li>
+   <li>Every showtime or performance ticket, wherever it appears, opens the booking flow at step 1.</li>
+   <li>Opening a poster in a gallery shows the next four showtimes and a link to the full page, without leaving the gallery.</li>
+   <li>The logo and "Cinéma" both lead home.</li>
+  </ul>
+ </section>
+
+ <p class="foot">Clickable prototype for a UX course project. Venues, companies, showtimes and prices are fictional; payment is simulated. Film posters are for internal review only; theatre posters are in the public domain.</p>
+</main>

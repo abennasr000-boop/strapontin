@@ -17,4 +17,4 @@
 - D042: theatre page.
 - D043: header with four destinations.
 - D044: legal information page.
-- A site map diagram, published as a shareable page (link in the changelog).
+- A site map diagram: `docs/site-map.html`, also published as a shareable page (link in the changelog).

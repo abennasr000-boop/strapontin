@@ -13,6 +13,7 @@ Trigger: client request (F010).
 - **Legal information (D044):** legal notice, terms of sale, privacy and cookies, accessibility statement and poster credits, on one page linked from the footer.
 - **Seat map legend:** the "your choice" sample no longer misuses `aria-pressed` (axe `aria-allowed-attr`). It is first reachable now that theatres have numbered seats.
 - **Footer:** links to all four destinations and all five legal sections; two columns on phones.
+- **Site map:** `docs/site-map.html`, also published as a shareable page: https://claude.ai/artifact/3QUjtXx8REbp3yTK218Lhy (private until shared).
 - **Checks:**
   - axe-core with WCAG A/AA/AAA and best practice, in French and English, phone and desktop: both galleries (open, list, search, My list), all 44 film and 14 play pages, six seasons, agenda, venues, both bookings including the seat map, the five legal sections and the cookie banner. No violations after the legend fix.
   - Header measured from 320 to 1280 px: no horizontal scroll.
