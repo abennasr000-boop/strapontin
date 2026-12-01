@@ -1,6 +1,6 @@
 # D037 · Gallery motion: a film opens out of its tile, nothing is stretched
 
-**Status:** Accepted; **checked in phone emulation only**
+**Status:** Accepted; **checked in phone emulation only**. Timing, curves and closing position refined by D039 (1 Dec 2026)
 **Date:** 1 Dec 2026
 
 ## Context

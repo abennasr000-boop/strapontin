@@ -67,5 +67,7 @@ Client and team reviews are logged in `feedback/`. Dated changes to the prototyp
 | D034 | Dock filters: native selects under a visible label, and their wording | Accepted |
 | D035 | Phone performance rules: what may re-render, what is too costly | Accepted; **not yet confirmed on real devices** |
 | D036 | Interface wording and the header on narrow phones | Accepted |
-| D037 | Gallery motion: a film opens out of its tile, nothing is stretched | Accepted; checked in phone emulation only |
+| D037 | Gallery motion: a film opens out of its tile, nothing is stretched | Accepted; refined by D039 |
 | D038 | The test catalogue grows to 31 films | Accepted for the test; extends D026 |
+| D039 | Gallery motion: slower unfold, gliding neighbours, grain veil | Accepted; refines D037; emulation only |
+| D040 | The test programme is spread across every filter | Accepted for the test |

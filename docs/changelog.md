@@ -2,6 +2,14 @@
 
 What changed in the prototype, newest first. Each line points to the records that explain why. Earlier history is in the decision records (D001–D028) and in git.
 
+## 1 Dec 2026 · Softer gallery motion, filter fix, programme spread (second round)
+Trigger: client review of the mobile version (F009).
+- **Motion:** the card unfolds more slowly (920 ms). The neighbouring tiles glide in on an ease-in-out curve, start slightly later the further they are from the film, and pass under a light grain veil. On closing, the film shrinks where it is and the gallery re-forms around it (D039).
+- **Dock filters:** an active filter no longer turns into a dark triangle hiding its value. iOS keeps hover after a tap, and the hover style reset the arrow's size and position (F009).
+- **Posters:** all 31 checked and downloadable. Atlantique's Wikipedia link fixed; no film removed (D038).
+- **Programme:** English-friendly showtimes in every area, four new special screenings around the new films, and two new seasons: the Palmes d'or and the critics' classics (D040).
+- **Checks:** axe-core, same method as below, on all 31 film pages and five seasons: no violations.
+
 ## 1 Dec 2026 · Gallery motion, 31 films, bookmark fix
 Trigger: client request for more films and a gallery that opens without popping (F008).
 - **Opening a film:** the card grows out of the tapped tile, and the poster starts exactly as the tile showed it. The other tiles shrink and move with their posters and text never stretched. The page reaches its final scroll position before the motion starts, so a scroll no longer runs on top of it. Closing reverses this, and the card fades out under the tiles moving in (D037).

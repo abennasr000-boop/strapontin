@@ -37,7 +37,8 @@ The New Wave season now includes Godard and Demy. The Views from Asia season add
 
 ## Risks / what would change our mind
 - **Rights are not cleared** (D023), exactly as for the first fifteen.
-- **Facts were written from memory**, then checked against Wikipedia: titles and poster availability for 13 of the 16. Running times and awards still need checking before any external use. Wikipedia rate-limited our checks of Roma, Timbuktu and Atlantique; their article names follow Wikipedia's usual pattern and should be confirmed on first load.
+- **Posters checked for all 31 films (1 Dec 2026, F009).** Each film's Wikipedia page was queried through the same endpoint the site uses, and each poster file was downloaded. Atlantique pointed to a page that does not exist ("Atlantics (2019 film)"); it now uses "Atlantique (film)", which redirects to Mati Diop's film and its poster. No film had to be removed.
+- **Facts were written from memory.** Running times and awards still need checking before any external use.
 - Thirty-one parallel poster requests on a visitor's first visit. They are cached in the browser afterwards (D035).
 
 ## Where it shows
