@@ -10,7 +10,7 @@ The instructions the client (project owner) gave the AI design assistant, groupe
 | C1 | 14 Nov 2026 | Redesign: from the brief to the mosaic and the floating dock | P01–P09 | K01–K07, F001–F005, D001–D026, I001, I002 |
 | C2 | 16 Nov 2026 | Microsoft Clarity tracking tag | not logged | D027 |
 | C3 | 16 Nov 2026 | 20 critic-acclaimed art-house films added to the test catalogue | not logged | commit "Add 20 critic-acclaimed art-house films with screenings" |
-| C4 | 24 Nov 2026 | Google Analytics 4 tag | not logged | D028 |
+| C4 | 24 Nov – 1 Dec 2026 | Google Analytics 4 tag, consent banner fix | P13–P18 | D028, PR #1 |
 | C5 | 24 Nov – 1 Dec 2026 | Mobile audit, accessibility towards AAA, documentation of decisions | P10–P12 | F006, F007, K08, D029–D036, changelog, PRs #2 and #3 |
 | C6 | 1 Dec 2026 | First version of this prompt log; F005 added | not logged | `prompt-log.md`, F005 |
 
@@ -166,9 +166,93 @@ The "yes" answered the question of whether to update the identity guide.
 
 ---
 
-# Conversations 2, 3, 4 · 16 and 24 November 2026
+# Conversations 2, 3 · 16 November 2026
 
-Prompts not available; see the conversation index. What they produced is recorded in D027 (Clarity), D028 (Google Analytics 4) and in the commit that added 20 films with screenings.
+Prompts not available; see the conversation index. What they produced is recorded in D027 (Clarity) and in the commit that added 20 films with screenings.
+
+---
+
+# Conversation 4 · 24 November – 1 December 2026 · Google Analytics 4
+
+**Numbering:** these prompts were logged after Conversation 5, so they take the next free numbers (P13–P18) rather than sitting between P09 and P10.
+
+**Left out:** a question about creating the GA4 property through Zapier (the connector could not reach the account; the client created the property), short operational requests (push, open the pull request, GitHub reconnected), a first report that the banner was missing (superseded by P17), the two DevTools screenshots used to diagnose why no data arrived, and the request for this log entry.
+
+| # | Stage | What it asked for, in short | Recorded in |
+|---|---|---|---|
+| P13 | Check | Are GA4 and Clarity installed on the site? | (answer only: Clarity yes, GA4 no) |
+| P14 | Request | Add GA4 with the same consent gating as Clarity, visible in the client's GA4 account | D028 |
+| P15 | Check | Is a Google Tag Manager snippet enough? | (answer only) |
+| P16 | Setting | Use measurement ID `G-437TB35RBD` and push | D028, PR #1 |
+| P17 | Bug | No cookie banner, and "Gérer les cookies" does nothing | PR #1 |
+| P18 | Delivery | Test, merge and deploy on the public link | PR #1 |
+
+---
+
+## P13 · Are the trackers installed?
+
+> are GA4 and Microsoft Clarity INtegrated in the website
+
+**Produced:** an answer only. Clarity was on `site/index.html`, loaded after cookie consent (D027). There was no GA4 or Tag Manager code anywhere in the repository.
+
+---
+
+## P14 · Add GA4 behind consent
+
+> add GA4 with consent gating like Clarity, I need to see it on a property in my GA4 account
+
+**Produced:**
+- `loadGA4()` and `revokeGA4()` in the same `<head>` script block as Clarity.
+- GA4 loads only after "Accepter", with advertising signals denied. "Refuser" never loads it, and a later refusal switches it off.
+- A placeholder measurement ID until the client supplied one.
+
+See D028.
+
+---
+
+## P15 · A Tag Manager snippet instead of a GA4 ID
+
+> here's the google tag, is it enough :
+> ```html
+> <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TXDS6ZLC"></script>
+> <script>
+>   window.dataLayer = window.dataLayer || [];
+>   function gtag(){dataLayer.push(arguments);}
+>   gtag('js', new Date());
+> </script>
+> ```
+
+**Produced:** an answer only. `GTM-…` is a Tag Manager container, not a GA4 measurement ID. The snippet mixed Tag Manager and `gtag.js` code and would have loaded before consent. The client was asked for the `G-…` ID instead.
+
+---
+
+## P16 · The measurement ID
+
+> here's the ID : G-437TB35RBD
+> update and push everything
+
+**Produced:** `GA4_ID` set to `G-437TB35RBD`; D028 and the README index updated. See D028, PR #1.
+
+---
+
+## P17 · Missing cookie banner
+
+> still no banner and "gérer les cookies" link just doesn't work too
+
+**Produced:** the diagnosis. The page code worked, but browser cookie-notice blockers hid the banner because of its class name (`cookie`) and label ("Cookies"). The same hiding made "Gérer les cookies" look broken.
+
+---
+
+## P18 · Test, merge and deploy
+
+> I don't care, just test yourself, merge and deploy on the public link, I just need it to be linked to GA4 and get me data, this is just for a class and it's taking too much time now
+
+**Produced:**
+- The banner's class was renamed to `optin`, with a neutral label, so blockers no longer hide it. Consent gating is unchanged.
+- Tested at desktop and phone sizes with a blocker rule active: nothing loads before a choice, "Accepter" loads Clarity and GA4, "Refuser" disables GA4, and "Gérer les cookies" reopens the banner.
+- PR #1 merged into `main` and deployed by Vercel.
+
+Afterwards, on the client's own computer, both tracking scripts were still blocked even in Incognito. That points to a network- or DNS-level blocker on that machine, not to the site's code.
 
 ---
 
