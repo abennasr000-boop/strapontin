@@ -46,6 +46,11 @@ Other measurements:
   - the new result is announced;
   - in the My list panel, Tab stays inside, Escape closes it, and focus returns to the "Ma liste" button.
 
+## Automated results (1 Dec 2026)
+- Same method, after the gallery motion change (D037) and the catalogue of 31 films (D038). All 31 film pages, in French and English, at 1280px and in iPhone 13 mini emulation.
+- **Found:** `scrollable-region-focusable` on the booking step bar in phone emulation. It was there before; the bar scrolled sideways with only disabled buttons inside. It now wraps.
+- **After the fix:** no violations.
+
 ## Limits
 - No test with VoiceOver, TalkBack or NVDA, and no test on real devices.
 - The seat map (26px seats) does not meet 2.5.5; see D033.

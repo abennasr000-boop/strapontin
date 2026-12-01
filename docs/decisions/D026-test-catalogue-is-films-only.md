@@ -1,6 +1,6 @@
 # D026 · The test catalogue is films only, every title with a poster
 
-**Status:** Accepted for the current test; to revisit
+**Status:** Accepted for the current test; to revisit. Extended to 31 films by D038 (1 Dec 2026)
 **Date:** 14 Nov 2026
 
 ## Context

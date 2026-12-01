@@ -54,9 +54,9 @@ Client and team reviews are logged in `feedback/`. Dated changes to the prototyp
 | D021 | Home page is a filterable poster gallery, with a list view | Accepted as goal; **untested** |
 | D022 | Identity v3: the grid sheet | Accepted (direction); colour values revised by D030 |
 | D023 | Real film posters in the internal mockup | Internal review only; **rights not cleared** |
-| D024 | Home gallery layout: mosaic, drift or accordion | Decided: Mosaïque, built |
+| D024 | Home gallery layout: mosaic, drift or accordion | Decided: Mosaïque, built; motion revised by D037 |
 | D025 | Search and filters in a floating dock at the bottom centre | Accepted; refined by D034, D035; first phone test F006 |
-| D026 | Test catalogue is films only, every title with a poster | Accepted for the test; theatre to return |
+| D026 | Test catalogue is films only, every title with a poster | Accepted for the test; theatre to return; extended to 31 films by D038 |
 | D027 | Microsoft Clarity tracking tag kept on the prototype | Accepted for the test; loads only after cookie consent |
 | D028 | Google Analytics 4 tag on the prototype | Accepted for the test; loads only after cookie consent |
 | D029 | Accessibility target: WCAG 2.2 AAA where it can be met, with named exceptions | Accepted; automated checks only |
@@ -67,3 +67,5 @@ Client and team reviews are logged in `feedback/`. Dated changes to the prototyp
 | D034 | Dock filters: native selects under a visible label, and their wording | Accepted |
 | D035 | Phone performance rules: what may re-render, what is too costly | Accepted; **not yet confirmed on real devices** |
 | D036 | Interface wording and the header on narrow phones | Accepted |
+| D037 | Gallery motion: a film opens out of its tile, nothing is stretched | Accepted; checked in phone emulation only |
+| D038 | The test catalogue grows to 31 films | Accepted for the test; extends D026 |

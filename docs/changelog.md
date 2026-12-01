@@ -2,6 +2,14 @@
 
 What changed in the prototype, newest first. Each line points to the records that explain why. Earlier history is in the decision records (D001–D028) and in git.
 
+## 1 Dec 2026 · Gallery motion, 31 films, bookmark fix
+Trigger: client request for more films and a gallery that opens without popping (F008).
+- **Opening a film:** the card grows out of the tapped tile, and the poster starts exactly as the tile showed it. The other tiles shrink and move with their posters and text never stretched. The page reaches its final scroll position before the motion starts, so a scroll no longer runs on top of it. Closing reverses this, and the card fades out under the tiles moving in (D037).
+- **Catalogue:** 16 more critically acclaimed films, 31 in all. About 18 are on show on a given day instead of 9. The New Wave and Views from Asia seasons are extended (D038).
+- **Bookmark on gallery tiles:** back in the top-right corner. A 44px-target rule (D033) had pushed it half outside the tile's top-left corner (F008).
+- **Booking step bar:** wraps onto two lines on small phones instead of scrolling sideways (F008).
+- **Checks:** axe-core 4.10.2 with the WCAG A/AA/AAA and best-practice rules, on every page and open state, in French and English, at 1280px and in iPhone 13 mini emulation (method in K08). The first run found one older violation: the booking step bar scrolled sideways on small phones, hiding steps 4 and 5 where the keyboard could not reach them. The bar now wraps onto two lines. After that fix, no violations.
+
 ## 24 Nov 2026 · Accessibility towards WCAG 2.2 AAA (PR #2, second commit)
 Trigger: external accessibility review rating the prototype AA (F007).
 - **Target:** AAA where it can be met, with a named exception list, checked with axe-core on every page and state (D029, K08).

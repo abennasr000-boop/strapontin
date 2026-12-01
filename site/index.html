@@ -220,7 +220,9 @@ main{display:block;min-height:70vh}
 .timg{position:absolute;inset:0;display:block}
 .timg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s var(--ease)}
 .t:not(.on):hover .timg img{transform:scale(1.045)}
-.t .sc{position:absolute;inset:auto 0 0 0;padding:64px 14px 13px;display:grid;gap:3px;background:linear-gradient(transparent,rgba(18,9,11,.55) 40%,rgba(18,9,11,.92));text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.t .sc{position:absolute;inset:auto 0 0 0;padding:64px 14px 13px;display:grid;gap:3px;isolation:isolate;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+/* the shade reaches past the right edge (clipped by the tile) so it still covers the tile while the text is counter-scaled during the gallery motion */
+.t .sc::before{content:"";position:absolute;inset:0 -300% 0 0;z-index:-1;background:linear-gradient(transparent,rgba(18,9,11,.55) 40%,rgba(18,9,11,.92))}
 .t .sc h3{font-size:clamp(13px,1.05vw,16px);line-height:1.15;overflow-wrap:anywhere}
 .t.c2 .sc{padding:90px 18px 16px}
 .t.c2 .sc h3{font-size:clamp(17px,1.9vw,27px)}
@@ -232,9 +234,9 @@ main{display:block;min-height:70vh}
 .t .sc .nx b{font-weight:700;font-variant-numeric:tabular-nums}
 .t .sc .mo{font-size:12px;opacity:.85}
 .t .bm{top:10px;right:10px}
-.t.on{grid-column:1/-1;grid-row:span 1;margin:0;background:var(--paper-2);color:var(--ink);overflow:visible;display:grid;scroll-margin-top:200px}
+.t.on{grid-column:1/-1;grid-row:span 1;margin:0;z-index:3;background:var(--paper-2);color:var(--ink);overflow:visible;display:grid;scroll-margin-top:200px}
 .t.on .timg{position:relative;inset:auto;height:min(52vh,120vw);background:var(--a)}
-.t.on .timg img{object-fit:contain}
+.t.on .timg{display:flex;justify-content:center}.t.on .timg img{width:auto;max-width:100%;margin:0 auto;object-fit:contain}
 .oi{position:relative;padding:18px 16px 20px;display:grid;gap:10px;align-content:start;min-width:0}
 .oi h2{font-size:clamp(22px,2.6vw,36px);padding-right:44px}
 .oi .by{font:italic 400 21px/1.2 var(--italic);color:var(--ink-2);margin-top:-4px}
@@ -242,7 +244,7 @@ main{display:block;min-height:70vh}
 .oi .x{position:absolute;top:14px;right:14px}
 .oi .tks{padding-top:0}
 @media(min-width:760px){.t.on{grid-row:span var(--or);grid-template-columns:auto minmax(0,1fr);height:calc(var(--or)*var(--u) + (var(--or) - 1)*var(--rg))}
- .t.on .timg{height:100%;aspect-ratio:2/3;max-width:46vw}.t.on .timg img{object-fit:cover}
+ .t.on .timg{height:100%;aspect-ratio:2/3;max-width:46vw}.t.on .timg img{width:100%;max-width:none;object-fit:cover}
  .oi{padding:28px clamp(22px,2.6vw,40px);align-content:center;overflow:auto}}
 @media(min-width:1180px){.t.on{grid-column:2/span 4}}
 .meta{padding-top:12px}
@@ -327,7 +329,7 @@ dl{margin:0}
 .tar small{display:block;color:var(--ink-2);font-size:13.5px}
 
 /* booking */
-.steps{display:flex;gap:6px;list-style:none;margin:0;padding:20px 0 26px;overflow-x:auto;scrollbar-width:none;counter-reset:s}
+.steps{display:flex;flex-wrap:wrap;gap:0 6px;list-style:none;margin:0;padding:20px 0 26px;counter-reset:s}
 .steps li{flex:1 0 auto;counter-increment:s}
 .steps button{width:100%;background:none;border:0;border-top:1px solid var(--line);padding:9px 14px 0 0;text-align:left;font:500 11.5px var(--sans);font-stretch:118%;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
 .steps button::before{content:counter(s) ". "}
@@ -469,7 +471,7 @@ footer .wrap{padding-bottom:120px}
 @media(max-width:360px){.dock{padding:4px;left:8px;right:8px}.dk-go{display:none}.dsel{font-size:12.5px;padding-left:7px;padding-right:17px;background-position:calc(100% - 9px) 55%,calc(100% - 4px) 55%}}
 /* target size: 44px minimum (WCAG 2.5.5). Small visual buttons get an invisible larger hit area. */
 .nav a,.lang button,.tbtn{min-height:44px;display:inline-flex;align-items:center}.lang button{min-width:44px;justify-content:center;padding:0 4px}
-.bm,.x{position:relative}.bm::before,.x::before{content:"";position:absolute;inset:-5px;border-radius:50%}
+.bm.inline,.x{position:relative}.bm::before,.x::before{content:"";position:absolute;inset:-5px;border-radius:50%}
 .x{width:40px;height:40px}.x::before{inset:-2px}
 .dk-so,.dk-go,.dk-sx{min-width:44px;min-height:44px}.dsel,.dk-b{min-height:44px}
 .chips button,.vt button,.fbtn,.days button{min-height:44px}.fbtn{padding:0 15px}
@@ -536,7 +538,23 @@ const W=[
  F('la-chimere','La Chimère','Alice Rohrwacher',"Josh O'Connor, Carol Duarte",{fr:'Italie',en:'Italy'},2023,130,'it',{fr:'Compétition officielle, Cannes 2023',en:'Competition, Cannes 2023'},{fr:"Dans l'Italie des années 80, un Anglais qui sent les tombes étrusques sous ses pieds rejoint une bande de pilleurs.",en:"In 1980s Italy, an Englishman who can sense Etruscan tombs under his feet joins a gang of grave robbers."},'La_chimera',['#8E6D06','#231417']),
  F('close','Close','Lukas Dhont','Eden Dambrine, Gustav De Waele',{fr:'Belgique',en:'Belgium'},2022,104,'fr',{fr:'Grand Prix, Cannes 2022',en:'Grand Prix, Cannes 2022'},{fr:"Léo et Rémi, treize ans, sont inséparables. Le regard des autres, à la rentrée, change tout.",en:"Léo and Rémi, thirteen, are inseparable. The way others look at them at the start of term changes everything."},'Close_(2022_film)',['#C8502F','#E5E6DB']),
  F('all-we-imagine-as-light','All We Imagine as Light','Payal Kapadia','Kani Kusruti, Divya Prabha',{fr:'Inde / France',en:'India / France'},2024,118,'ml',{fr:'Grand Prix, Cannes 2024',en:'Grand Prix, Cannes 2024'},{fr:"À Mumbai, deux infirmières colocataires et une amie quittent la ville le temps d'un voyage au bord de la mer.",en:"In Mumbai, two nurses who share a flat and a friend leave the city for a trip to the coast."},'All_We_Imagine_as_Light',['#90ADBF','#3F1921']),
- F('sans-toit-ni-loi','Sans toit ni loi','Agnès Varda','Sandrine Bonnaire',{fr:'France',en:'France'},1985,105,'fr',{fr:"Lion d'or, Venise 1985",en:'Golden Lion, Venice 1985'},{fr:"Une jeune vagabonde est retrouvée morte de froid. Ceux qui l'ont croisée racontent ses dernières semaines.",en:"A young drifter is found frozen to death. Those who crossed her path recount her last weeks."},'Vagabond_(1985_film)',['#574B49','#E5E6DB'])
+ F('sans-toit-ni-loi','Sans toit ni loi','Agnès Varda','Sandrine Bonnaire',{fr:'France',en:'France'},1985,105,'fr',{fr:"Lion d'or, Venise 1985",en:'Golden Lion, Venice 1985'},{fr:"Une jeune vagabonde est retrouvée morte de froid. Ceux qui l'ont croisée racontent ses dernières semaines.",en:"A young drifter is found frozen to death. Those who crossed her path recount her last weeks."},'Vagabond_(1985_film)',['#574B49','#E5E6DB']),
+ F('les-parapluies-de-cherbourg','Les Parapluies de Cherbourg','Jacques Demy','Catherine Deneuve, Nino Castelnuovo',{fr:'France',en:'France'},1964,91,'fr',{fr:'Grand Prix du Festival, Cannes 1964',en:'Grand Prix du Festival, Cannes 1964'},{fr:"Geneviève vend des parapluies, Guy part pour l'Algérie. Un film entièrement chanté, du premier mot au dernier.",en:"Geneviève sells umbrellas, Guy is sent to Algeria. A film sung from the first word to the last."},'The_Umbrellas_of_Cherbourg',['#90ADBF','#7D222F']),
+ F('une-affaire-de-famille','Une affaire de famille','Hirokazu Kore-eda','Lily Franky, Sakura Andō',{fr:'Japon',en:'Japan'},2018,121,'ja',{fr:"Palme d'or, Cannes 2018",en:"Palme d'Or, Cannes 2018"},{fr:"Une famille de Tokyo vit de petits vols. Un soir d'hiver, elle recueille une fillette laissée dehors.",en:"A Tokyo family gets by on shoplifting. One winter night, they take in a little girl left out in the cold."},'Shoplifters_(film)',['#C8502F','#E5E6DB']),
+ F('roma','Roma','Alfonso Cuarón','Yalitza Aparicio, Marina de Tavira',{fr:'Mexique',en:'Mexico'},2018,135,'es',{fr:"Lion d'or, Venise 2018",en:'Golden Lion, Venice 2018'},{fr:"Mexico, 1970-1971. Une année dans la vie de Cleo, employée de maison d'une famille du quartier de Roma.",en:"Mexico City, 1970–71. A year in the life of Cleo, housekeeper to a family in the Roma district."},'Roma_(2018_film)',['#231417','#E5E6DB']),
+ F('moonlight','Moonlight','Barry Jenkins','Trevante Rhodes, Mahershala Ali',{fr:'États-Unis',en:'USA'},2016,111,'en',{fr:'Oscar du meilleur film 2017',en:'Academy Award for Best Picture 2017'},{fr:"Chiron grandit à Miami. Trois âges de sa vie, trois acteurs, et la même question : qui il a le droit d'être.",en:"Chiron grows up in Miami. Three ages, three actors, and one question: who he is allowed to be."},'Moonlight_(2016_film)',['#3F1921','#90ADBF']),
+ F('une-separation','Une séparation','Asghar Farhadi','Leila Hatami, Peyman Moaadi',{fr:'Iran',en:'Iran'},2011,123,'fa',{fr:"Ours d'or, Berlinale 2011",en:'Golden Bear, Berlinale 2011'},{fr:"À Téhéran, Simin veut quitter le pays, Nader refuse de laisser son père malade. Une aide-soignante est engagée.",en:"In Tehran, Simin wants to leave the country and Nader will not leave his sick father. A carer is hired."},'A_Separation',['#E5E6DB','#3F1921']),
+ F('timbuktu','Timbuktu','Abderrahmane Sissako','Ibrahim Ahmed, Toulou Kiki',{fr:'Mauritanie / France',en:'Mauritania / France'},2014,97,'mul',{fr:'César du meilleur film 2015',en:'César for Best Film 2015'},{fr:"Près de Tombouctou occupée par des djihadistes, un éleveur vit avec sa famille sous la tente, jusqu'à une dispute au bord du fleuve.",en:"Near jihadist-occupied Timbuktu, a herder lives with his family in a tent, until a quarrel by the river."},'Timbuktu_(2014_film)',['#8E6D06','#E5E6DB']),
+ F('jeanne-dielman','Jeanne Dielman, 23 quai du Commerce, 1080 Bruxelles','Chantal Akerman','Delphine Seyrig',{fr:'Belgique / France',en:'Belgium / France'},1975,201,'fr',{fr:'N° 1 du sondage des critiques, Sight and Sound 2022',en:'No. 1 in the Sight and Sound critics’ poll, 2022'},{fr:"Trois jours dans la vie d'une veuve bruxelloise, réglée à la minute près. Puis un geste se dérègle.",en:"Three days in the life of a Brussels widow, ordered to the minute. Then one gesture slips."},'Jeanne_Dielman,_23_quai_du_Commerce,_1080_Bruxelles',['#7D222F','#D8D9CC']),
+ F('beau-travail','Beau travail','Claire Denis','Denis Lavant, Grégoire Colin',{fr:'France',en:'France'},1999,92,'fr',{fr:'7e du sondage des critiques, Sight and Sound 2022',en:'7th in the Sight and Sound critics’ poll, 2022'},{fr:"À Djibouti, un adjudant de la Légion étrangère se prend de jalousie pour une jeune recrue.",en:"In Djibouti, a Foreign Legion sergeant grows jealous of a young recruit."},'Beau_Travail',['#90ADBF','#231417']),
+ F('voyage-a-tokyo','Voyage à Tokyo','Yasujirō Ozu','Chishū Ryū, Setsuko Hara',{fr:'Japon',en:'Japan'},1953,136,'ja',{fr:'4e du sondage des critiques, Sight and Sound 2022',en:'4th in the Sight and Sound critics’ poll, 2022'},{fr:"Un couple âgé rend visite à ses enfants à Tokyo. Seule leur belle-fille, veuve, trouve le temps de les accueillir.",en:"An elderly couple visit their children in Tokyo. Only their widowed daughter-in-law makes time for them."},'Tokyo_Story',['#D8D9CC','#231417']),
+ F('mon-oncle','Mon oncle','Jacques Tati','Jacques Tati, Jean-Pierre Zola',{fr:'France',en:'France'},1958,117,'fr',{fr:'Oscar du meilleur film étranger 1959',en:'Academy Award for Best Foreign Language Film 1959'},{fr:"M. Hulot, son vieux quartier et son neveu, contre la villa ultramoderne de sa sœur et de son beau-frère.",en:"Monsieur Hulot, his old neighbourhood and his nephew, against his sister's ultra-modern villa."},'Mon_Oncle',['#C8502F','#231417']),
+ F('a-bout-de-souffle','À bout de souffle','Jean-Luc Godard','Jean-Paul Belmondo, Jean Seberg',{fr:'France',en:'France'},1960,90,'fr',{fr:"Ours d'argent de la meilleure réalisation, Berlinale 1960",en:'Silver Bear for Best Director, Berlinale 1960'},{fr:"Michel, petit voleur en fuite, retrouve à Paris Patricia, qui vend le New York Herald Tribune sur les Champs-Élysées.",en:"Michel, a small-time thief on the run, finds Patricia in Paris, selling the New York Herald Tribune on the Champs-Élysées."},'Breathless_(1960_film)',['#231417','#E5E6DB']),
+ F('decision-to-leave','Decision to Leave','Park Chan-wook','Tang Wei, Park Hae-il',{fr:'Corée du Sud',en:'South Korea'},2022,138,'ko',{fr:'Prix de la mise en scène, Cannes 2022',en:'Best Director, Cannes 2022'},{fr:"Un inspecteur insomniaque enquête sur la chute mortelle d'un homme en montagne, et s'éprend de sa veuve.",en:"An insomniac detective investigates a man's fatal fall from a mountain, and falls for his widow."},'Decision_to_Leave',['#8E6D06','#231417']),
+ F('anora','Anora','Sean Baker','Mikey Madison, Mark Eydelshteyn',{fr:'États-Unis',en:'USA'},2024,139,'en',{fr:"Palme d'or, Cannes 2024",en:"Palme d'Or, Cannes 2024"},{fr:"Ani, danseuse à Brooklyn, épouse sur un coup de tête le fils d'un oligarque russe. La famille débarque.",en:"Ani, a dancer in Brooklyn, impulsively marries the son of a Russian oligarch. His family arrives."},'Anora_(film)',['#7D222F','#E5E6DB']),
+ F('le-gout-de-la-cerise','Le Goût de la cerise','Abbas Kiarostami','Homayoun Ershadi',{fr:'Iran',en:'Iran'},1997,95,'fa',{fr:"Palme d'or, Cannes 1997",en:"Palme d'Or, Cannes 1997"},{fr:"Un homme roule dans les collines autour de Téhéran et cherche quelqu'un qui accepte de lui rendre un dernier service.",en:"A man drives the hills around Tehran looking for someone who will do him one last favour."},'Taste_of_Cherry',['#E5E6DB','#8E6D06']),
+ F('les-feuilles-mortes','Les Feuilles mortes','Aki Kaurismäki','Alma Pöysti, Jussi Vatanen',{fr:'Finlande',en:'Finland'},2023,81,'fi',{fr:'Prix du jury, Cannes 2023',en:'Jury Prize, Cannes 2023'},{fr:"À Helsinki, deux solitaires se croisent dans un karaoké. Un numéro de téléphone perdu, un cinéma, un chien.",en:"In Helsinki, two lonely people meet at a karaoke bar. A lost phone number, a cinema, a dog."},'Fallen_Leaves_(film)',['#3F1921','#C8502F']),
+ F('atlantique','Atlantique','Mati Diop','Mame Bineta Sane, Amadou Mbow',{fr:'Sénégal / France',en:'Senegal / France'},2019,105,'wo',{fr:'Grand Prix, Cannes 2019',en:'Grand Prix, Cannes 2019'},{fr:"À Dakar, des ouvriers impayés partent en mer vers l'Espagne. Ada, promise à un autre, attend Souleiman.",en:"In Dakar, unpaid workers set out to sea for Spain. Ada, promised to another man, waits for Souleiman."},'Atlantics_(2019_film)',['#231417','#90ADBF'])
 ];
 const T=h=>{const[a,b]=h.split(':');return a*60+ +b};
 const PROG=[
@@ -554,7 +572,23 @@ const PROG=[
  ['la-chimere','le-cinematographe',['15:30'],'VOSTFR'],['la-chimere','eden-menilmontant',['20:15'],'VOSTFR'],
  ['close','lucernaire-bleu',['16:15'],'VF'],['close','eden-menilmontant',['13:45'],'VF'],
  ['all-we-imagine-as-light','le-cinematographe',['18:30'],'VOSTFR'],['all-we-imagine-as-light','lucernaire-bleu',['20:45'],'VOSTFR'],
- ['sans-toit-ni-loi','lucernaire-bleu',['12:30'],'VF']
+ ['sans-toit-ni-loi','lucernaire-bleu',['12:30'],'VF'],
+ ['les-parapluies-de-cherbourg','lucernaire-bleu',['13:00','19:15'],'VF'],['les-parapluies-de-cherbourg','studio-des-abbesses',['15:45'],'VF'],
+ ['une-affaire-de-famille','eden-menilmontant',['14:30','19:00'],'VOSTFR'],['une-affaire-de-famille','le-cinematographe',['20:00'],'VOSTFR'],
+ ['roma','le-cinematographe',['12:00','17:45'],'VOSTFR'],['roma','lucernaire-bleu',['21:15'],'VOSTFR'],
+ ['moonlight','studio-des-abbesses',['19:30'],'VOSTFR'],['moonlight','eden-menilmontant',['16:45','21:30'],'VOSTFR'],
+ ['une-separation','lucernaire-bleu',['15:00'],'VOSTFR'],['une-separation','le-cinematographe',['18:15'],'VOSTFR'],
+ ['timbuktu','eden-menilmontant',['17:30'],'VOSTFR'],['timbuktu','studio-des-abbesses',['20:45'],'VOSTFR'],
+ ['jeanne-dielman','le-cinematographe',['14:15'],'VF'],
+ ['beau-travail','lucernaire-bleu',['17:30','22:10'],'VF'],['beau-travail','eden-menilmontant',['12:15'],'VFSTA'],
+ ['voyage-a-tokyo','studio-des-abbesses',['13:15','17:15'],'VOSTFR'],['voyage-a-tokyo','le-cinematographe',['10:30'],'VOSTFR'],
+ ['mon-oncle','eden-menilmontant',['10:45','15:00'],'VF'],['mon-oncle','lucernaire-bleu',['13:45'],'VF'],
+ ['a-bout-de-souffle','le-cinematographe',['16:00','22:00'],'VF'],['a-bout-de-souffle','studio-des-abbesses',['12:00'],'VFSTA'],
+ ['decision-to-leave','lucernaire-bleu',['19:45'],'VOSTFR'],['decision-to-leave','eden-menilmontant',['21:45'],'VOSTFR'],
+ ['anora','le-cinematographe',['19:40','22:20'],'VOSTFR'],['anora','eden-menilmontant',['18:40'],'VOSTFR'],
+ ['le-gout-de-la-cerise','studio-des-abbesses',['16:15'],'VOSTFR'],['le-gout-de-la-cerise','lucernaire-bleu',['11:00'],'VOSTFR'],
+ ['les-feuilles-mortes','eden-menilmontant',['12:45','20:00'],'VOSTFR'],['les-feuilles-mortes','studio-des-abbesses',['18:00'],'VOSTFR'],
+ ['atlantique','le-cinematographe',['13:00','20:30'],'VOSTFR'],['atlantique','lucernaire-bleu',['16:30'],'VOSTFR']
 ];
 const KIND={re:{fr:'Rencontre',en:'Q&A'},cd:{fr:'Ciné-débat',en:'Film & debate'},cl:{fr:'Ciné-club',en:'Film club'}};
 const SPEC=[
@@ -566,8 +600,8 @@ const SPEC=[
 ];
 const CYC=[
  {id:'retrospective-agnes-varda',t:{fr:'Rétrospective Agnès Varda',en:'Agnès Varda retrospective'},d:{fr:"De Cléo à Mona : un regard libre.",en:'From Cléo to Mona: a free gaze.'},w:['cleo-de-5-a-7','sans-toit-ni-loi']},
- {id:'cycle-nouvelle-vague',t:{fr:'Cycle Nouvelle Vague',en:'New Wave season'},d:{fr:'Truffaut et Varda en copies restaurées.',en:'Truffaut and Varda in restored prints.'},w:['les-quatre-cents-coups','cleo-de-5-a-7']},
- {id:'regards-d-asie',t:{fr:"Regards d'Asie",en:'Views from Asia'},d:{fr:"Tokyo, Séoul, Hong Kong, Mumbai.",en:'Tokyo, Seoul, Hong Kong, Mumbai.'},w:['drive-my-car','parasite','in-the-mood-for-love','perfect-days','all-we-imagine-as-light']}
+ {id:'cycle-nouvelle-vague',t:{fr:'Cycle Nouvelle Vague',en:'New Wave season'},d:{fr:'Truffaut, Godard, Varda et Demy en copies restaurées.',en:'Truffaut, Godard, Varda and Demy in restored prints.'},w:['les-quatre-cents-coups','a-bout-de-souffle','cleo-de-5-a-7','les-parapluies-de-cherbourg']},
+ {id:'regards-d-asie',t:{fr:"Regards d'Asie",en:'Views from Asia'},d:{fr:"Tokyo, Séoul, Hong Kong, Mumbai.",en:'Tokyo, Seoul, Hong Kong, Mumbai.'},w:['voyage-a-tokyo','drive-my-car','une-affaire-de-famille','parasite','decision-to-leave','in-the-mood-for-love','perfect-days','all-we-imagine-as-light']}
 ];
 const PICKS=[
  [{fr:"On en sort en regardant les arbres autrement. Allez-y en fin de journée.",en:"You leave looking at trees differently. Go at the end of the day."},'perfect-days','Mathilde Roux','le-cinematographe'],
@@ -821,9 +855,57 @@ function ac(){const q=norm(S.q.trim()),box=$('#acbox'),inp=$('#q');if(!box)retur
 const closeAc=()=>{S.q='';acSel=-1;const i=$('#q');if(i){i.value='';i.removeAttribute('aria-activedescendant')}ac()};
 
 /* ---------- events ---------- */
-function flip(change){const a=new Map([...document.querySelectorAll('#hb .t')].map(e=>[e.dataset.id,e.getBoundingClientRect()]));change();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- document.querySelectorAll('#hb .t').forEach(e=>{const p=a.get(e.dataset.id),n=e.getBoundingClientRect();if(!p||!n.width||!e.animate)return;e.animate([{transformOrigin:'0 0',transform:`translate(${p.left-n.left}px,${p.top-n.top}px) scale(${p.width/n.width},${p.height/n.height})`},{transformOrigin:'0 0',transform:'none'}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'})})}
-function openTile(id){flip(()=>{S.open=id;part('hb',homeBody())});const on=$('.t.on');if(on){const off=($('#hd').offsetHeight||58)+14;let y=0,e=on;while(e){y+=e.offsetTop;e=e.offsetParent}const ty=Math.max(0,y-off);scrollTo({top:ty,behavior:'smooth'});setTimeout(()=>{if(S.open===id&&Math.abs(scrollY-ty)>6)scrollTo({top:ty,behavior:'instant'})},900);const x=$('#tx');if(x)x.focus({preventScroll:true})}}
+/* Gallery motion (D037). Opening a film used to stretch every tile with a non-uniform scale, so posters turned oval,
+   text squeezed, and the opened card popped to its letterboxed poster while a smooth scroll ran on top.
+   Now: posters keep their <img> (no reload flash); the page jumps to its final scroll first, so there is one motion;
+   the chosen poster grows out of its tile and the card unfolds around it (clip-path); the other tiles move and resize
+   with their poster and text counter-scaled frame by frame, so nothing is ever distorted. */
+const bez=(x1,y1,x2,y2)=>t=>{let s=t;for(let i=0;i<8;i++){const x=3*(1-s)*(1-s)*s*x1+3*(1-s)*s*s*x2+s*s*s-t,dx=3*(1-s)*(1-s)*x1+6*(1-s)*s*(x2-x1)+3*s*s*(1-x2);if(Math.abs(x)<1e-4||!dx)break;s=Math.max(0,Math.min(1,s-x/dx))}return 3*(1-s)*(1-s)*s*y1+3*(1-s)*s*s*y2+s*s*s};
+const MO={dur:640,css:'cubic-bezier(.22,.8,.2,1)'};MO.ease=bez(.22,.8,.2,1);
+const posterBox=e=>{const im=e.querySelector('.timg img');return(e.classList.contains('on')?(im&&im.naturalWidth?im:e.querySelector('.timg')):e).getBoundingClientRect()};
+/* a fading copy of what is leaving (the tile caption, or the whole opened card without its poster), left where it was on screen;
+   the card goes under the tiles that move in over it, the caption over the card that grows under it */
+function ghost(g,r,ms,under){if(!r.width)return;g.setAttribute('aria-hidden','true');g.inert=true;g.removeAttribute('id');g.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+ Object.assign(g.style,{position:'absolute',left:r.left+scrollX+'px',top:r.top+scrollY+'px',width:r.width+'px',height:r.height+'px',margin:0,zIndex:under?0:4,pointerEvents:'none',clipPath:'none'});
+ under?document.body.prepend(g):document.body.appendChild(g);g.animate([{opacity:1},{opacity:0}],{duration:ms,easing:'ease-out',fill:'forwards'}).finished.then(()=>g.remove(),()=>g.remove())}
+function flip(change,place){const before=new Map(),keep=new Map(),gh=[];
+ document.querySelectorAll('#hb .t').forEach(e=>{const id=e.dataset.id,im=e.querySelector('.timg img');before.set(id,{r:posterBox(e),on:e.classList.contains('on')});if(im&&im.complete&&im.naturalWidth)keep.set(id,im);
+  const on=e.classList.contains('on'),r=e.getBoundingClientRect();let g=null;
+  if(on){g=e.cloneNode(true);const gi=g.querySelector('.timg img');if(gi)gi.style.visibility='hidden'}
+  else if(e.querySelector('.sc')){g=document.createElement('div');g.className='t';g.style.background='transparent';g.appendChild(e.querySelector('.sc').cloneNode(true))}
+  if(g)gh.push([id,g,r,on])});
+ keep.forEach(im=>{im.getAnimations().forEach(a=>a.cancel());im.removeAttribute('style')});
+ change();
+ /* reuse the decoded posters: a fresh <img> can paint blank for a frame on phones */
+ document.querySelectorAll('#hb .t').forEach(e=>{const im=keep.get(e.dataset.id),slot=e.querySelector('.timg');if(!im||!slot)return;const n=slot.querySelector('img');if(n){im.alt=n.alt;n.replaceWith(im)}else slot.appendChild(im)});
+ if(place)place();
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const vh=innerHeight,seen=r=>r.bottom>-80&&r.top<vh+80,N=18;
+ gh.forEach(([id,el,r,wasOn])=>{const now=$(`#hb .t[data-id="${id}"]`);if(seen(r)&&(wasOn||(now&&now.classList.contains('on'))))ghost(el,r,wasOn?260:180,wasOn)});
+ document.querySelectorAll('#hb .t').forEach(e=>{const b=before.get(e.dataset.id);if(!b||!e.animate)return;const p=b.r,n=e.getBoundingClientRect();if(!n.width||!(seen(p)||seen(n)))return;
+  if(e.classList.contains('on')){if(b.on)return;
+   /* the chosen film: the card is revealed from the tile's rectangle; the poster starts exactly as the tile showed it */
+   const ins=r=>`inset(${Math.max(0,r.top-n.top)}px ${Math.max(0,n.right-r.right)}px ${Math.max(0,n.bottom-r.bottom)}px ${Math.max(0,r.left-n.left)}px)`;
+   e.animate([{clipPath:ins(p)},{clipPath:'inset(0px 0px 0px 0px)'}],{duration:MO.dur,easing:MO.css});
+   const im=e.querySelector('.timg img'),I=(im&&im.naturalWidth?im:e.querySelector('.timg')).getBoundingClientRect();
+   if(im&&I.width){const s=Math.max(p.width/I.width,p.height/I.height),dx=p.left+p.width/2-(I.left+I.width/2),dy=p.top+p.height/2-(I.top+I.height/2);
+    im.animate([{transformOrigin:'50% 50%',transform:`translate(${dx}px,${dy}px) scale(${s})`},{transformOrigin:'50% 50%',transform:'none'}],{duration:MO.dur,easing:MO.css})}
+   const oi=e.querySelector('.oi');if(oi)oi.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:460,delay:180,easing:MO.css,fill:'backwards'});
+   return}
+  if(Math.abs(p.left-n.left)<.5&&Math.abs(p.top-n.top)<.5&&Math.abs(p.width-n.width)<.5&&Math.abs(p.height-n.height)<.5)return;
+  const im=e.querySelector('.timg img'),r=im&&im.naturalWidth?im.naturalWidth/im.naturalHeight:0,Fw=r?Math.max(n.width,n.height*r):0,Fh=Fw/(r||1);
+  const K={t:[],i:[],sc:[],bm:[]};
+  for(let k=0;k<=N;k++){const s=MO.ease(k/N),L=(a,c)=>a+(c-a)*s,bw=L(p.width,n.width),bh=L(p.height,n.height),sx=bw/n.width,sy=bh/n.height,o=k/N;
+   K.t.push({offset:o,transformOrigin:'0 0',transform:`translate(${L(p.left,n.left)-n.left}px,${L(p.top,n.top)-n.top}px) scale(${sx},${sy})`});
+   if(r){const Dw=Math.max(bw,bh*r),Dh=Dw/r;K.i.push({offset:o,transformOrigin:'50% 50%',transform:`scale(${Dw/(Fw*sx)},${Dh/(Fh*sy)})`})}
+   K.sc.push({offset:o,transformOrigin:'0 100%',transform:`scale(${1/sx},${1/sy})`});K.bm.push({offset:o,transformOrigin:'100% 0',transform:`scale(${1/sx},${1/sy})`})}
+  const opt={duration:MO.dur,easing:'linear'};e.animate(K.t,opt);
+  /* object-fit crops to the <img> box, which has the tile's final proportions: give the <img> the full covered poster size while it moves */
+  if(r){Object.assign(im.style,{position:'absolute',left:(n.width-Fw)/2+'px',top:(n.height-Fh)/2+'px',width:Fw+'px',height:Fh+'px',maxWidth:'none',objectFit:'fill'});im.animate(K.i,opt).finished.then(()=>im.removeAttribute('style'),()=>{})}
+  const sc=e.querySelector('.sc'),bm=e.querySelector('.bm');if(sc){sc.animate(K.sc,opt);if(b.on)sc.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:MO.dur})}if(bm)bm.animate(K.bm,opt)})}
+function openTile(id){let tx=null;
+ flip(()=>{S.open=id;part('hb',homeBody())},()=>{const on=$('.t.on');if(!on)return;const off=($('#hd').offsetHeight||58)+14;scrollTo({top:Math.max(0,on.getBoundingClientRect().top+scrollY-off),behavior:'instant'});tx=$('#tx')});
+ if(tx)tx.focus({preventScroll:true})}
 /* Phones fire 'resize' when the URL bar hides on scroll and when the keyboard opens. Rebuilding the dock or the gallery then
    destroyed the search field being typed in and redrew every poster mid-scroll. Only a real width change re-lays anything out. */
 const colsFor=w=>w>=1180?6:w>=760?4:2;let rz,lastW=innerWidth;
