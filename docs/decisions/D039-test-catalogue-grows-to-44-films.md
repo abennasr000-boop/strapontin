@@ -1,10 +1,10 @@
-# D038 · The test catalogue grows to 31 films
+# D039 · The test catalogue grows to 44 films (16 added, merged with D037)
 
-**Status:** Accepted for the test; extends D026
+**Status:** Accepted for the test; extends D026 and D037
 **Date:** 1 Dec 2026
 
 ## Context
-F008: with 15 films, the gallery shows about nine titles on a given day. That is too little to judge the mosaic, the filters or the motion of D037 with a realistic amount of content.
+F008: with 15 films, the gallery shows about nine titles on a given day. That is too little to judge the mosaic, the filters or the motion of D038 with a realistic amount of content.
 
 ## Decision
 Sixteen critically acclaimed films are added, bringing the catalogue to 31. Each has a poster on English Wikipedia, which is loaded at view time like the others (D023). Each also has one factual award or critics' ranking, and is screened at two of the four fictional cinemas, with fictional times.
@@ -40,6 +40,12 @@ The New Wave season now includes Godard and Demy. The Views from Asia season add
 - **Posters checked for all 31 films (1 Dec 2026, F009).** Each film's Wikipedia page was queried through the same endpoint the site uses, and each poster file was downloaded. Atlantique pointed to a page that does not exist ("Atlantics (2019 film)"); it now uses "Atlantique (film)", which redirects to Mati Diop's film and its poster. No film had to be removed.
 - **Facts were written from memory.** Running times and awards still need checking before any external use.
 - Thirty-one parallel poster requests on a visitor's first visit. They are cached in the browser afterwards (D035).
+
+## Merge with D037 (1 Dec 2026)
+D037, written on another branch, had added 20 films. Seven are in both lists: Jeanne Dielman, Voyage à Tokyo, Les Parapluies de Cherbourg, Le Goût de la cerise, Une affaire de famille, Atlantique and Anora. The merged catalogue keeps one entry for each, 44 films in all:
+- **The seven shared films:** this record's version, whose posters and Wikipedia links were checked here.
+- **D037's thirteen others,** with their showtimes: La Complainte du sentier, Yi Yi, Oncle Boonmee, Amour, Ida, Léviathan, Taxi Téhéran, Toni Erdmann, Burning, Cold War, Titane, Julie (en 12 chapitres), Un simple accident. Their posters were checked the same way: all load, and each Wikipedia page is the right film.
+- The Views from Asia season combines both lists.
 
 ## Where it shows
 `W`, `PROG` and `CYC` in `site/index.html`.

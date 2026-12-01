@@ -28,7 +28,6 @@ function revokeGA4(){
   if(window.__ga4Loaded)gtag('consent','update',{analytics_storage:'denied'});
 }
 </script>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Instrument+Serif:ital@0;1&family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <style>
 /* Layout concept: a grid sheet. Sage paper, hairline cells, wide serif capitals, one italic word, small extended sans labels. The home page is a gallery of posters with filters on top. Mobile first. Single committed look. */
@@ -218,7 +217,7 @@ main{display:block;min-height:70vh}
 .t:nth-child(3n+2){margin-top:10px}.t:nth-child(4n+3){margin-bottom:12px}.t:nth-child(5n+4){margin-right:10px}.t:nth-child(7n+1){margin-left:6px}
 .t:not(.on){cursor:pointer}
 .timg{position:absolute;inset:0;display:block}
-/* grain veil over the surrounding posters while the gallery moves (D039); opacity only, so it stays cheap on phones */
+/* grain veil over the surrounding posters while the gallery moves (D040); opacity only, so it stays cheap on phones */
 .timg::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .62s ease-out;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .97 0 0 0 0 .96 0 0 0 0 .93 0 0 0 .42 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),rgba(246,246,239,.12)}
 .mos.moving .t:not(.on) .timg::after{opacity:1;transition:opacity .26s ease-in}
 .t.on .timg::after{display:none}
@@ -559,7 +558,20 @@ const W=[
  F('anora','Anora','Sean Baker','Mikey Madison, Mark Eydelshteyn',{fr:'États-Unis',en:'USA'},2024,139,'en',{fr:"Palme d'or, Cannes 2024",en:"Palme d'Or, Cannes 2024"},{fr:"Ani, danseuse à Brooklyn, épouse sur un coup de tête le fils d'un oligarque russe. La famille débarque.",en:"Ani, a dancer in Brooklyn, impulsively marries the son of a Russian oligarch. His family arrives."},'Anora_(film)',['#7D222F','#E5E6DB']),
  F('le-gout-de-la-cerise','Le Goût de la cerise','Abbas Kiarostami','Homayoun Ershadi',{fr:'Iran',en:'Iran'},1997,95,'fa',{fr:"Palme d'or, Cannes 1997",en:"Palme d'Or, Cannes 1997"},{fr:"Un homme roule dans les collines autour de Téhéran et cherche quelqu'un qui accepte de lui rendre un dernier service.",en:"A man drives the hills around Tehran looking for someone who will do him one last favour."},'Taste_of_Cherry',['#E5E6DB','#8E6D06']),
  F('les-feuilles-mortes','Les Feuilles mortes','Aki Kaurismäki','Alma Pöysti, Jussi Vatanen',{fr:'Finlande',en:'Finland'},2023,81,'fi',{fr:'Prix du jury, Cannes 2023',en:'Jury Prize, Cannes 2023'},{fr:"À Helsinki, deux solitaires se croisent dans un karaoké. Un numéro de téléphone perdu, un cinéma, un chien.",en:"In Helsinki, two lonely people meet at a karaoke bar. A lost phone number, a cinema, a dog."},'Fallen_Leaves_(film)',['#3F1921','#C8502F']),
- F('atlantique','Atlantique','Mati Diop','Mame Bineta Sane, Amadou Mbow',{fr:'Sénégal / France',en:'Senegal / France'},2019,105,'wo',{fr:'Grand Prix, Cannes 2019',en:'Grand Prix, Cannes 2019'},{fr:"À Dakar, des ouvriers impayés partent en mer vers l'Espagne. Ada, promise à un autre, attend Souleiman.",en:"In Dakar, unpaid workers set out to sea for Spain. Ada, promised to another man, waits for Souleiman."},'Atlantique_(film)',['#231417','#90ADBF'])
+ F('atlantique','Atlantique','Mati Diop','Mame Bineta Sane, Amadou Mbow',{fr:'Sénégal / France',en:'Senegal / France'},2019,105,'wo',{fr:'Grand Prix, Cannes 2019',en:'Grand Prix, Cannes 2019'},{fr:"À Dakar, des ouvriers impayés partent en mer vers l'Espagne. Ada, promise à un autre, attend Souleiman.",en:"In Dakar, unpaid workers set out to sea for Spain. Ada, promised to another man, waits for Souleiman."},'Atlantique_(film)',['#231417','#90ADBF']),
+ F("la-complainte-du-sentier","La Complainte du sentier","Satyajit Ray","Subir Banerjee, Kanu Banerjee, Karuna Banerjee",{fr:"Inde",en:"India"},1955,125,"bn",{fr:"Meilleur document humain, Cannes 1956",en:"Best Human Document, Cannes 1956"},{fr:"Dans un village du Bengale, Apu grandit avec sa sœur Durga au sein d'une famille pauvre. Premier volet de la trilogie d'Apu.",en:"In a Bengal village, Apu grows up with his sister Durga in a poor family. First part of the Apu trilogy."},"Pather_Panchali",["#8E6D06","#231417"]),
+ F("yi-yi","Yi Yi","Edward Yang","Wu Nien-jen, Issey Ogata",{fr:"Taïwan / Japon",en:"Taiwan / Japan"},2000,173,"zh",{fr:"Prix de la mise en scène, Cannes 2000",en:"Best Director, Cannes 2000"},{fr:"À Taipei, NJ, ingénieur, et trois générations de sa famille traversent un mariage, un deuil et un été.",en:"In Taipei, NJ, an engineer, and three generations of his family live through a wedding, a death and a summer."},"Yi_Yi",["#574B49","#E5E6DB"]),
+ F("oncle-boonmee","Oncle Boonmee","Apichatpong Weerasethakul","Thanapat Saisaymar, Jenjira Pongpas",{fr:"Thaïlande",en:"Thailand"},2010,114,"th",{fr:"Palme d'or, Cannes 2010",en:"Palme d'Or, Cannes 2010"},{fr:"Atteint d'une maladie des reins, Boonmee se retire dans la jungle. Il y retrouve les fantômes de sa famille.",en:"Suffering from kidney failure, Boonmee retires to the jungle, where the ghosts of his family come to visit."},"Uncle_Boonmee_Who_Can_Recall_His_Past_Lives",["#3F1921","#8E6D06"]),
+ F("amour","Amour","Michael Haneke","Jean-Louis Trintignant, Emmanuelle Riva",{fr:"France / Autriche / Allemagne",en:"France / Austria / Germany"},2012,127,"fr",{fr:"Palme d'or, Cannes 2012",en:"Palme d'Or, Cannes 2012"},{fr:"Anne et Georges, octogénaires et anciens professeurs de musique, voient leur vie changer après l'attaque d'Anne.",en:"Anne and Georges, both in their eighties and retired music teachers, see their life change after Anne suffers a stroke."},"Amour_(2012_film)",["#D8D9CC","#3F1921"]),
+ F("ida","Ida","Paweł Pawlikowski","Agata Trzebuchowska, Agata Kulesza",{fr:"Pologne / Danemark",en:"Poland / Denmark"},2013,82,"pl",{fr:"Oscar du meilleur film international, 2015",en:"Academy Award, Best International Feature, 2015"},{fr:"Pologne, 1962. Une novice, sur le point de prononcer ses vœux, apprend de sa tante qu'elle est juive et orpheline de guerre.",en:"Poland, 1962. A novice about to take her vows learns from her aunt that she is Jewish and a war orphan."},"Ida_(film)",["#231417","#D8D9CC"]),
+ F("leviathan","Léviathan","Andreï Zviaguintsev","Aleksei Serebryakov, Elena Lyadova",{fr:"Russie",en:"Russia"},2014,141,"ru",{fr:"Prix du scénario, Cannes 2014",en:"Best Screenplay, Cannes 2014"},{fr:"Au bord de la mer de Barents, Kolia refuse de céder sa maison au maire de la ville. Il fait appel à un ami avocat.",en:"On the Barents Sea coast, Kolya refuses to give up his house to the town's mayor and calls on a lawyer friend."},"Leviathan_(2014_film)",["#574B49","#90ADBF"]),
+ F("taxi-teheran","Taxi Téhéran","Jafar Panahi","Jafar Panahi",{fr:"Iran",en:"Iran"},2015,82,"fa",{fr:"Ours d'or, Berlinale 2015",en:"Golden Bear, Berlinale 2015"},{fr:"Jafar Panahi, interdit de tourner, conduit un taxi dans Téhéran. Ses passagers, et une caméra sur le tableau de bord, font le reste.",en:"Jafar Panahi, banned from filmmaking, drives a taxi through Tehran. His passengers and a dashboard camera do the rest."},"Taxi_(2015_film)",["#8E6D06","#E5E6DB"]),
+ F("toni-erdmann","Toni Erdmann","Maren Ade","Peter Simonischek, Sandra Hüller",{fr:"Allemagne / Autriche",en:"Germany / Austria"},2016,162,"de",{fr:"Prix FIPRESCI, Cannes 2016",en:"FIPRESCI Prize, Cannes 2016"},{fr:"Un père farceur s'invite dans la vie de sa fille, cadre dans une société de conseil à Bucarest, sous les traits d'un personnage déguisé.",en:"A prankster father barges into the life of his daughter, a consultant in Bucharest, in the guise of a disguised alter ego."},"Toni_Erdmann",["#C8502F","#231417"]),
+ F("burning","Burning","Lee Chang-dong","Yoo Ah-in, Steven Yeun, Jeon Jong-seo",{fr:"Corée du Sud",en:"South Korea"},2018,148,"ko",{fr:"Prix FIPRESCI, Cannes 2018",en:"FIPRESCI Prize, Cannes 2018"},{fr:"Jong-su retrouve une ancienne voisine, qui lui confie son chat avant un voyage. Elle revient avec un homme riche et mystérieux.",en:"Jong-su meets a former neighbour, who asks him to feed her cat while she travels. She returns with a rich, mysterious man."},"Burning_(2018_film)",["#231417","#C8502F"]),
+ F("cold-war","Cold War","Paweł Pawlikowski","Joanna Kulig, Tomasz Kot",{fr:"Pologne / France / Royaume-Uni",en:"Poland / France / UK"},2018,88,"pl",{fr:"Prix de la mise en scène, Cannes 2018",en:"Best Director, Cannes 2018"},{fr:"Dans la Pologne et l'Europe des années 1950, un musicien et une jeune chanteuse s'aiment malgré le rideau de fer.",en:"In 1950s Poland and Europe, a musician and a young singer love each other across the Iron Curtain."},"Cold_War_(2018_film)",["#231417","#E5E6DB"]),
+ F("titane","Titane","Julia Ducournau","Agathe Rousselle, Vincent Lindon",{fr:"France / Belgique",en:"France / Belgium"},2021,108,"fr",{fr:"Palme d'or, Cannes 2021",en:"Palme d'Or, Cannes 2021"},{fr:"Alexia, qui a une plaque de titane dans le crâne depuis l'enfance, fuit la police. Elle se fait passer pour le fils disparu d'un chef pompier.",en:"Alexia, who has had a titanium plate in her skull since childhood, goes on the run. She passes herself off as a fire chief's missing son."},"Titane_(film)",["#7D222F","#231417"]),
+ F("julie-en-12-chapitres","Julie (en 12 chapitres)","Joachim Trier","Renate Reinsve, Anders Danielsen Lie",{fr:"Norvège",en:"Norway"},2021,128,"no",{fr:"Prix d'interprétation féminine, Cannes 2021",en:"Best Actress, Cannes 2021"},{fr:"À Oslo, Julie a presque trente ans. Elle change d'études, de carrière et d'amour, en douze chapitres.",en:"In Oslo, Julie is nearly thirty. She changes studies, career and partner, across twelve chapters."},"The_Worst_Person_in_the_World_(film)",["#E5E6DB","#C8502F"]),
+ F("un-simple-accident","Un simple accident","Jafar Panahi","Vahid Mobasseri, Mariam Afshari",{fr:"Iran / France / Luxembourg",en:"Iran / France / Luxembourg"},2025,104,"fa",{fr:"Palme d'or, Cannes 2025",en:"Palme d'Or, Cannes 2025"},{fr:"Un homme croit reconnaître son ancien tortionnaire dans un inconnu. Il l'enlève, puis cherche d'autres anciens prisonniers pour confirmer.",en:"A man believes he recognises his former torturer in a stranger. He abducts him, then seeks out other ex-prisoners to confirm."},"It_Was_Just_an_Accident",["#574B49","#D8D9CC"])
 ];
 const T=h=>{const[a,b]=h.split(':');return a*60+ +b};
 const PROG=[
@@ -593,7 +605,32 @@ const PROG=[
  ['anora','le-cinematographe',['19:40','22:20'],'VOSTFR'],['anora','eden-menilmontant',['18:40'],'VOSTFR'],
  ['le-gout-de-la-cerise','studio-des-abbesses',['16:15'],'VOSTFR'],['le-gout-de-la-cerise','lucernaire-bleu',['11:00'],'VOSTFR'],
  ['les-feuilles-mortes','eden-menilmontant',['12:45','20:00'],'VOSTFR'],['les-feuilles-mortes','studio-des-abbesses',['18:00'],'VOSTFR'],
- ['atlantique','le-cinematographe',['13:00','20:30'],'VOSTFR'],['atlantique','lucernaire-bleu',['16:30'],'VOSTFR']
+ ['atlantique','le-cinematographe',['13:00','20:30'],'VOSTFR'],['atlantique','lucernaire-bleu',['16:30'],'VOSTFR'],
+ ['la-complainte-du-sentier','studio-des-abbesses',['16:00'],'VOSTFR'],
+ ['la-complainte-du-sentier','lucernaire-bleu',['21:00'],'VOSTFR'],
+ ['yi-yi','le-cinematographe',['14:30'],'VOSTFR'],
+ ['yi-yi','lucernaire-bleu',['11:15'],'VOSTFR'],
+ ['oncle-boonmee','studio-des-abbesses',['13:30'],'VOSTFR'],
+ ['oncle-boonmee','eden-menilmontant',['19:00'],'VOSTFR'],
+ ['amour','le-cinematographe',['18:45'],'VF'],
+ ['amour','eden-menilmontant',['11:30'],'VF'],
+ ['ida','studio-des-abbesses',['12:15','19:45'],'VOSTFR'],
+ ['leviathan','le-cinematographe',['20:45'],'VOSTFR'],
+ ['leviathan','lucernaire-bleu',['15:30'],'VOSTFR'],
+ ['taxi-teheran','studio-des-abbesses',['15:15'],'VOSTFR'],
+ ['taxi-teheran','eden-menilmontant',['17:30'],'VOSTFR'],
+ ['toni-erdmann','lucernaire-bleu',['17:00'],'VOSTFR'],
+ ['toni-erdmann','eden-menilmontant',['21:15'],'VOSTFR'],
+ ['burning','eden-menilmontant',['14:45'],'VOSTFR'],
+ ['burning','le-cinematographe',['21:00'],'VOSTFR'],
+ ['cold-war','studio-des-abbesses',['21:15'],'VOSTFR'],
+ ['cold-war','le-cinematographe',['12:30'],'VOSTFR'],
+ ['titane','eden-menilmontant',['22:30'],'VF'],
+ ['titane','lucernaire-bleu',['22:15'],'VF'],
+ ['julie-en-12-chapitres','le-cinematographe',['16:45'],'VOSTFR'],
+ ['julie-en-12-chapitres','eden-menilmontant',['16:30'],'VOSTFR'],
+ ['un-simple-accident','lucernaire-bleu',['18:00'],'VOSTFR'],
+ ['un-simple-accident','le-cinematographe',['10:30'],'VOSTFR']
 ];
 const KIND={re:{fr:'Rencontre',en:'Q&A'},cd:{fr:'Ciné-débat',en:'Film & debate'},cl:{fr:'Ciné-club',en:'Film club'}};
 const SPEC=[
@@ -612,7 +649,7 @@ const CYC=[
  {id:'cycle-nouvelle-vague',t:{fr:'Cycle Nouvelle Vague',en:'New Wave season'},d:{fr:'Truffaut, Godard, Varda et Demy en copies restaurées.',en:'Truffaut, Godard, Varda and Demy in restored prints.'},w:['les-quatre-cents-coups','a-bout-de-souffle','cleo-de-5-a-7','les-parapluies-de-cherbourg']},
  {id:'palmes-d-or',t:{fr:"Les Palmes d'or",en:"Palme d'Or winners"},d:{fr:"Six Palmes, de Téhéran à Brooklyn.",en:'Six Palmes, from Tehran to Brooklyn.'},w:['le-gout-de-la-cerise','une-affaire-de-famille','parasite','anatomie-d-une-chute','anora','les-parapluies-de-cherbourg']},
  {id:'sight-and-sound',t:{fr:'Les classiques des critiques',en:'The critics’ classics'},d:{fr:"Quatre films du haut du sondage Sight and Sound 2022.",en:'Four films from the top of the 2022 Sight and Sound poll.'},w:['jeanne-dielman','voyage-a-tokyo','in-the-mood-for-love','beau-travail']},
- {id:'regards-d-asie',t:{fr:"Regards d'Asie",en:'Views from Asia'},d:{fr:"Tokyo, Séoul, Hong Kong, Mumbai.",en:'Tokyo, Seoul, Hong Kong, Mumbai.'},w:['voyage-a-tokyo','drive-my-car','une-affaire-de-famille','parasite','decision-to-leave','in-the-mood-for-love','perfect-days','all-we-imagine-as-light']}
+ {id:'regards-d-asie',t:{fr:"Regards d'Asie",en:'Views from Asia'},d:{fr:"Tokyo, Séoul, Hong Kong, Mumbai, Calcutta, Taipei.",en:'Tokyo, Seoul, Hong Kong, Mumbai, Calcutta, Taipei.'},w:['voyage-a-tokyo','la-complainte-du-sentier','yi-yi','drive-my-car','une-affaire-de-famille','burning','parasite','decision-to-leave','in-the-mood-for-love','perfect-days','all-we-imagine-as-light']}
 ];
 const PICKS=[
  [{fr:"On en sort en regardant les arbres autrement. Allez-y en fin de journée.",en:"You leave looking at trees differently. Go at the end of the day."},'perfect-days','Mathilde Roux','le-cinematographe'],
@@ -866,7 +903,7 @@ function ac(){const q=norm(S.q.trim()),box=$('#acbox'),inp=$('#q');if(!box)retur
 const closeAc=()=>{S.q='';acSel=-1;const i=$('#q');if(i){i.value='';i.removeAttribute('aria-activedescendant')}ac()};
 
 /* ---------- events ---------- */
-/* Gallery motion (D037). Opening a film used to stretch every tile with a non-uniform scale, so posters turned oval,
+/* Gallery motion (D038). Opening a film used to stretch every tile with a non-uniform scale, so posters turned oval,
    text squeezed, and the opened card popped to its letterboxed poster while a smooth scroll ran on top.
    Now: posters keep their <img> (no reload flash); the page jumps to its final scroll first, so there is one motion;
    the chosen poster grows out of its tile and the card unfolds around it (clip-path); the other tiles move and resize

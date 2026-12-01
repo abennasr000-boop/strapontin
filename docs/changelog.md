@@ -4,19 +4,25 @@ What changed in the prototype, newest first. Each line points to the records tha
 
 ## 1 Dec 2026 · Softer gallery motion, filter fix, programme spread (second round)
 Trigger: client review of the mobile version (F009).
-- **Motion:** the card unfolds more slowly (920 ms). The neighbouring tiles glide in on an ease-in-out curve, start slightly later the further they are from the film, and pass under a light grain veil. On closing, the film shrinks where it is and the gallery re-forms around it (D039).
+- **Motion:** the card unfolds more slowly (920 ms). The neighbouring tiles glide in on an ease-in-out curve, start slightly later the further they are from the film, and pass under a light grain veil. On closing, the film shrinks where it is and the gallery re-forms around it (D040).
 - **Dock filters:** an active filter no longer turns into a dark triangle hiding its value. iOS keeps hover after a tap, and the hover style reset the arrow's size and position (F009).
-- **Posters:** all 31 checked and downloadable. Atlantique's Wikipedia link fixed; no film removed (D038).
-- **Programme:** English-friendly showtimes in every area, four new special screenings around the new films, and two new seasons: the Palmes d'or and the critics' classics (D040).
-- **Checks:** axe-core, same method as below, on all 31 film pages and five seasons: no violations.
+- **Posters:** all checked and downloadable. Atlantique's Wikipedia link fixed; no film removed (D039).
+- **Merged with the D037 catalogue:** 44 films in all, seven shared films kept once, every poster checked (D039).
+- **Programme:** English-friendly showtimes in every area, four new special screenings around the new films, and two new seasons: the Palmes d'or and the critics' classics (D041).
+- **Checks:** axe-core, same method as below, on all film pages (44 after the merge) and five seasons: no violations.
 
 ## 1 Dec 2026 · Gallery motion, 31 films, bookmark fix
 Trigger: client request for more films and a gallery that opens without popping (F008).
-- **Opening a film:** the card grows out of the tapped tile, and the poster starts exactly as the tile showed it. The other tiles shrink and move with their posters and text never stretched. The page reaches its final scroll position before the motion starts, so a scroll no longer runs on top of it. Closing reverses this, and the card fades out under the tiles moving in (D037).
-- **Catalogue:** 16 more critically acclaimed films, 31 in all. About 18 are on show on a given day instead of 9. The New Wave and Views from Asia seasons are extended (D038).
+- **Opening a film:** the card grows out of the tapped tile, and the poster starts exactly as the tile showed it. The other tiles shrink and move with their posters and text never stretched. The page reaches its final scroll position before the motion starts, so a scroll no longer runs on top of it. Closing reverses this, and the card fades out under the tiles moving in (D038).
+- **Catalogue:** 16 more critically acclaimed films, 31 in all. About 18 are on show on a given day instead of 9. The New Wave and Views from Asia seasons are extended (D039).
 - **Bookmark on gallery tiles:** back in the top-right corner. A 44px-target rule (D033) had pushed it half outside the tile's top-left corner (F008).
 - **Booking step bar:** wraps onto two lines on small phones instead of scrolling sideways (F008).
 - **Checks:** axe-core 4.10.2 with the WCAG A/AA/AAA and best-practice rules, on every page and open state, in French and English, at 1280px and in iPhone 13 mini emulation (method in K08). The first run found one older violation: the booking step bar scrolled sideways on small phones, hiding steps 4 and 5 where the keyboard could not reach them. The bar now wraps onto two lines. After that fix, no violations.
+
+## 1 Dec 2026 · Repository clean-up
+- Contributor rules now live in `CONTRIBUTING.md`; the run command is in the README.
+- Editor-specific files and meta tags removed; no visible change in a browser.
+- README no longer lists hosted preview links; pages are run locally.
 
 ## 24 Nov 2026 · Accessibility towards WCAG 2.2 AAA (PR #2, second commit)
 Trigger: external accessibility review rating the prototype AA (F007).

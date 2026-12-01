@@ -1,10 +1,10 @@
-# D039 · Gallery motion: a slower unfold, gliding neighbours and a grain veil
+# D040 · Gallery motion: a slower unfold, gliding neighbours and a grain veil
 
-**Status:** Accepted; refines D037; **checked in phone emulation only**
+**Status:** Accepted; refines D038; **checked in phone emulation only**
 **Date:** 1 Dec 2026
 
 ## Context
-F009: the client prefers D037's motion, but it still felt a bit jumpy on a phone. Tiles dashed into the free space. On closing, the film's tile went far up the page, leaving the screen nearly empty mid-way.
+F009: the client prefers D038's motion, but it still felt a bit jumpy on a phone. Tiles dashed into the free space. On closing, the film's tile went far up the page, leaving the screen nearly empty mid-way.
 
 ## Decision
 1. **Slower unfold:** 920 ms instead of 640 ms. The card uses a softer curve, `cubic-bezier(.32,.62,.16,1)`. Its text panel arrives later (from 320 ms, over 640 ms) and rises less (14 px).

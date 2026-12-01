@@ -5,7 +5,7 @@ This folder is the project's memory. It answers two questions for anyone on the 
 1. **What do we know, and where does it come from?** → `knowledge/`
 2. **What did we decide, on what grounds, and is it still valid?** → `decisions/`
 
-Client and team reviews are logged in `feedback/`. Dated changes to the prototype, with links to the records behind them, are in `changelog.md`. Ideas raised but not built live in `ideas/`. The `contribution-matrix.md` file links the two: for each piece of knowledge, the concrete things it changed in the product.
+Client and team reviews are logged in `feedback/`; the client's prompts, word for word and grouped by conversation, are in `prompt-log.md`. Dated changes to the prototype, with links to the records behind them, are in `changelog.md`. Ideas raised but not built live in `ideas/`. The `contribution-matrix.md` file links the two: for each piece of knowledge, the concrete things it changed in the product.
 
 ## How the system works
 
@@ -54,9 +54,9 @@ Client and team reviews are logged in `feedback/`. Dated changes to the prototyp
 | D021 | Home page is a filterable poster gallery, with a list view | Accepted as goal; **untested** |
 | D022 | Identity v3: the grid sheet | Accepted (direction); colour values revised by D030 |
 | D023 | Real film posters in the internal mockup | Internal review only; **rights not cleared** |
-| D024 | Home gallery layout: mosaic, drift or accordion | Decided: Mosaïque, built; motion revised by D037 |
+| D024 | Home gallery layout: mosaic, drift or accordion | Decided: Mosaïque, built; motion revised by D038 |
 | D025 | Search and filters in a floating dock at the bottom centre | Accepted; refined by D034, D035; first phone test F006 |
-| D026 | Test catalogue is films only, every title with a poster | Accepted for the test; theatre to return; extended to 31 films by D038 |
+| D026 | Test catalogue is films only, every title with a poster | Accepted for the test; theatre to return; extended by D037 and D039 (44 films) |
 | D027 | Microsoft Clarity tracking tag kept on the prototype | Accepted for the test; loads only after cookie consent |
 | D028 | Google Analytics 4 tag on the prototype | Accepted for the test; loads only after cookie consent |
 | D029 | Accessibility target: WCAG 2.2 AAA where it can be met, with named exceptions | Accepted; automated checks only |
@@ -67,7 +67,8 @@ Client and team reviews are logged in `feedback/`. Dated changes to the prototyp
 | D034 | Dock filters: native selects under a visible label, and their wording | Accepted |
 | D035 | Phone performance rules: what may re-render, what is too costly | Accepted; **not yet confirmed on real devices** |
 | D036 | Interface wording and the header on narrow phones | Accepted |
-| D037 | Gallery motion: a film opens out of its tile, nothing is stretched | Accepted; refined by D039 |
-| D038 | The test catalogue grows to 31 films | Accepted for the test; extends D026 |
-| D039 | Gallery motion: slower unfold, gliding neighbours, grain veil | Accepted; refines D037; emulation only |
-| D040 | The test programme is spread across every filter | Accepted for the test |
+| D037 | Catalogue extended to 35 films; Wikipedia poster limit confirmed | Accepted for the test |
+| D038 | Gallery motion: a film opens out of its tile, nothing is stretched | Accepted; refined by D040 |
+| D039 | The test catalogue grows to 44 films (16 added, merged with D037) | Accepted for the test; extends D026 and D037 |
+| D040 | Gallery motion: slower unfold, gliding neighbours, grain veil | Accepted; refines D038; emulation only |
+| D041 | The test programme is spread across every filter | Accepted for the test |
