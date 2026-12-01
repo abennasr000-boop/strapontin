@@ -1,6 +1,6 @@
 # D024 · Home gallery layout: mosaic, drift or accordion
 
-**Status:** Decided: A · Mosaïque (client, 14 Nov 2026), built into `site/index.html`
+**Status:** Decided: A · Mosaïque (client, 14 Nov 2026), built into `site/index.html`. The open/close motion is revised by D038 (1 Dec 2026)
 **Date:** 14 Nov 2026
 
 ## Context

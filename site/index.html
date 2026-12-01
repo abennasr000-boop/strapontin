@@ -217,9 +217,15 @@ main{display:block;min-height:70vh}
 .t:nth-child(3n+2){margin-top:10px}.t:nth-child(4n+3){margin-bottom:12px}.t:nth-child(5n+4){margin-right:10px}.t:nth-child(7n+1){margin-left:6px}
 .t:not(.on){cursor:pointer}
 .timg{position:absolute;inset:0;display:block}
+/* grain veil over the surrounding posters while the gallery moves (D040); opacity only, so it stays cheap on phones */
+.timg::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .62s ease-out;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .97 0 0 0 0 .96 0 0 0 0 .93 0 0 0 .42 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),rgba(246,246,239,.12)}
+.mos.moving .t:not(.on) .timg::after{opacity:1;transition:opacity .26s ease-in}
+.t.on .timg::after{display:none}
 .timg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s var(--ease)}
 .t:not(.on):hover .timg img{transform:scale(1.045)}
-.t .sc{position:absolute;inset:auto 0 0 0;padding:64px 14px 13px;display:grid;gap:3px;background:linear-gradient(transparent,rgba(18,9,11,.55) 40%,rgba(18,9,11,.92));text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.t .sc{position:absolute;inset:auto 0 0 0;padding:64px 14px 13px;display:grid;gap:3px;isolation:isolate;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+/* the shade reaches past the right edge (clipped by the tile) so it still covers the tile while the text is counter-scaled during the gallery motion */
+.t .sc::before{content:"";position:absolute;inset:0 -300% 0 0;z-index:-1;background:linear-gradient(transparent,rgba(18,9,11,.55) 40%,rgba(18,9,11,.92))}
 .t .sc h3{font-size:clamp(13px,1.05vw,16px);line-height:1.15;overflow-wrap:anywhere}
 .t.c2 .sc{padding:90px 18px 16px}
 .t.c2 .sc h3{font-size:clamp(17px,1.9vw,27px)}
@@ -231,9 +237,9 @@ main{display:block;min-height:70vh}
 .t .sc .nx b{font-weight:700;font-variant-numeric:tabular-nums}
 .t .sc .mo{font-size:12px;opacity:.85}
 .t .bm{top:10px;right:10px}
-.t.on{grid-column:1/-1;grid-row:span 1;margin:0;background:var(--paper-2);color:var(--ink);overflow:visible;display:grid;scroll-margin-top:200px}
+.t.on{grid-column:1/-1;grid-row:span 1;margin:0;z-index:3;background:var(--paper-2);color:var(--ink);overflow:visible;display:grid;scroll-margin-top:200px}
 .t.on .timg{position:relative;inset:auto;height:min(52vh,120vw);background:var(--a)}
-.t.on .timg img{object-fit:contain}
+.t.on .timg{display:flex;justify-content:center}.t.on .timg img{width:auto;max-width:100%;margin:0 auto;object-fit:contain}
 .oi{position:relative;padding:18px 16px 20px;display:grid;gap:10px;align-content:start;min-width:0}
 .oi h2{font-size:clamp(22px,2.6vw,36px);padding-right:44px}
 .oi .by{font:italic 400 21px/1.2 var(--italic);color:var(--ink-2);margin-top:-4px}
@@ -241,7 +247,7 @@ main{display:block;min-height:70vh}
 .oi .x{position:absolute;top:14px;right:14px}
 .oi .tks{padding-top:0}
 @media(min-width:760px){.t.on{grid-row:span var(--or);grid-template-columns:auto minmax(0,1fr);height:calc(var(--or)*var(--u) + (var(--or) - 1)*var(--rg))}
- .t.on .timg{height:100%;aspect-ratio:2/3;max-width:46vw}.t.on .timg img{object-fit:cover}
+ .t.on .timg{height:100%;aspect-ratio:2/3;max-width:46vw}.t.on .timg img{width:100%;max-width:none;object-fit:cover}
  .oi{padding:28px clamp(22px,2.6vw,40px);align-content:center;overflow:auto}}
 @media(min-width:1180px){.t.on{grid-column:2/span 4}}
 .meta{padding-top:12px}
@@ -326,7 +332,7 @@ dl{margin:0}
 .tar small{display:block;color:var(--ink-2);font-size:13.5px}
 
 /* booking */
-.steps{display:flex;gap:6px;list-style:none;margin:0;padding:20px 0 26px;overflow-x:auto;scrollbar-width:none;counter-reset:s}
+.steps{display:flex;flex-wrap:wrap;gap:0 6px;list-style:none;margin:0;padding:20px 0 26px;counter-reset:s}
 .steps li{flex:1 0 auto;counter-increment:s}
 .steps button{width:100%;background:none;border:0;border-top:1px solid var(--line);padding:9px 14px 0 0;text-align:left;font:500 11.5px var(--sans);font-stretch:118%;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
 .steps button::before{content:counter(s) ". "}
@@ -431,7 +437,8 @@ body{padding-bottom:0}
 .dock #q::-webkit-search-cancel-button{display:none}
 .dk-sep{width:1px;height:22px;background:rgba(35,20,23,.2);margin:0 6px;flex:none}
 .dk-b,.dsel{flex:none;background:transparent;border:0;color:inherit;font:500 14px var(--sans);padding:10px 13px;border-radius:99px;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;transition:background .2s}
-.dk-b:hover,.dsel:hover{background:rgba(35,20,23,.07)}
+/* background-color only: the shorthand reset the arrow's size and position, and iOS keeps :hover after a tap, so an active filter became a dark triangle with no readable value (F009) */
+.dk-b:hover,.dsel:hover{background-color:rgba(35,20,23,.07)}
 .dsel{position:relative;padding-right:28px;max-width:200px;min-width:0;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#231417 50%),linear-gradient(135deg,#231417 50%,transparent 50%);background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px;background-repeat:no-repeat}
 .dsel-t{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .dsel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;appearance:none;-webkit-appearance:none;border:0;margin:0;padding:0;font-size:16px;cursor:pointer}
@@ -468,7 +475,7 @@ footer .wrap{padding-bottom:120px}
 @media(max-width:360px){.dock{padding:4px;left:8px;right:8px}.dk-go{display:none}.dsel{font-size:12.5px;padding-left:7px;padding-right:17px;background-position:calc(100% - 9px) 55%,calc(100% - 4px) 55%}}
 /* target size: 44px minimum (WCAG 2.5.5). Small visual buttons get an invisible larger hit area. */
 .nav a,.lang button,.tbtn{min-height:44px;display:inline-flex;align-items:center}.lang button{min-width:44px;justify-content:center;padding:0 4px}
-.bm,.x{position:relative}.bm::before,.x::before{content:"";position:absolute;inset:-5px;border-radius:50%}
+.bm.inline,.x{position:relative}.bm::before,.x::before{content:"";position:absolute;inset:-5px;border-radius:50%}
 .x{width:40px;height:40px}.x::before{inset:-2px}
 .dk-so,.dk-go,.dk-sx{min-width:44px;min-height:44px}.dsel,.dk-b{min-height:44px}
 .chips button,.vt button,.fbtn,.days button{min-height:44px}.fbtn{padding:0 15px}
@@ -536,11 +543,23 @@ const W=[
  F('close','Close','Lukas Dhont','Eden Dambrine, Gustav De Waele',{fr:'Belgique',en:'Belgium'},2022,104,'fr',{fr:'Grand Prix, Cannes 2022',en:'Grand Prix, Cannes 2022'},{fr:"Léo et Rémi, treize ans, sont inséparables. Le regard des autres, à la rentrée, change tout.",en:"Léo and Rémi, thirteen, are inseparable. The way others look at them at the start of term changes everything."},'Close_(2022_film)',['#C8502F','#E5E6DB']),
  F('all-we-imagine-as-light','All We Imagine as Light','Payal Kapadia','Kani Kusruti, Divya Prabha',{fr:'Inde / France',en:'India / France'},2024,118,'ml',{fr:'Grand Prix, Cannes 2024',en:'Grand Prix, Cannes 2024'},{fr:"À Mumbai, deux infirmières colocataires et une amie quittent la ville le temps d'un voyage au bord de la mer.",en:"In Mumbai, two nurses who share a flat and a friend leave the city for a trip to the coast."},'All_We_Imagine_as_Light',['#90ADBF','#3F1921']),
  F('sans-toit-ni-loi','Sans toit ni loi','Agnès Varda','Sandrine Bonnaire',{fr:'France',en:'France'},1985,105,'fr',{fr:"Lion d'or, Venise 1985",en:'Golden Lion, Venice 1985'},{fr:"Une jeune vagabonde est retrouvée morte de froid. Ceux qui l'ont croisée racontent ses dernières semaines.",en:"A young drifter is found frozen to death. Those who crossed her path recount her last weeks."},'Vagabond_(1985_film)',['#574B49','#E5E6DB']),
- F("jeanne-dielman","Jeanne Dielman","Chantal Akerman","Delphine Seyrig",{fr:"Belgique / France",en:"Belgium / France"},1975,201,"fr",{fr:"1er du classement Sight and Sound 2022",en:"No. 1, Sight and Sound critics' poll 2022"},{fr:"Trois jours dans la vie d'une veuve de Bruxelles : les gestes du ménage, les repas, un rendez-vous de l'après-midi. Plan fixe après plan fixe, le quotidien se fissure.",en:"Three days in the life of a Brussels widow: housework, meals, an afternoon appointment. Shot after static shot, the routine starts to crack."},"Jeanne_Dielman,_23_quai_du_Commerce,_1080_Bruxelles",["#E5E6DB","#7D222F"]),
- F("voyage-a-tokyo","Voyage à Tokyo","Yasujirō Ozu","Chishū Ryū, Chieko Higashiyama",{fr:"Japon",en:"Japan"},1953,136,"ja",{fr:"4e du classement Sight and Sound 2022",en:"No. 4, Sight and Sound critics' poll 2022"},{fr:"Un couple de retraités rend visite à ses enfants à Tokyo. Ceux-ci n'ont guère de temps à leur consacrer.",en:"An elderly couple visit their grown children in Tokyo. The children have little time for them."},"Tokyo_Story",["#D8D9CC","#231417"]),
+ F('les-parapluies-de-cherbourg','Les Parapluies de Cherbourg','Jacques Demy','Catherine Deneuve, Nino Castelnuovo',{fr:'France',en:'France'},1964,91,'fr',{fr:'Grand Prix du Festival, Cannes 1964',en:'Grand Prix du Festival, Cannes 1964'},{fr:"Geneviève vend des parapluies, Guy part pour l'Algérie. Un film entièrement chanté, du premier mot au dernier.",en:"Geneviève sells umbrellas, Guy is sent to Algeria. A film sung from the first word to the last."},'The_Umbrellas_of_Cherbourg',['#90ADBF','#7D222F']),
+ F('une-affaire-de-famille','Une affaire de famille','Hirokazu Kore-eda','Lily Franky, Sakura Andō',{fr:'Japon',en:'Japan'},2018,121,'ja',{fr:"Palme d'or, Cannes 2018",en:"Palme d'Or, Cannes 2018"},{fr:"Une famille de Tokyo vit de petits vols. Un soir d'hiver, elle recueille une fillette laissée dehors.",en:"A Tokyo family gets by on shoplifting. One winter night, they take in a little girl left out in the cold."},'Shoplifters_(film)',['#C8502F','#E5E6DB']),
+ F('roma','Roma','Alfonso Cuarón','Yalitza Aparicio, Marina de Tavira',{fr:'Mexique',en:'Mexico'},2018,135,'es',{fr:"Lion d'or, Venise 2018",en:'Golden Lion, Venice 2018'},{fr:"Mexico, 1970-1971. Une année dans la vie de Cleo, employée de maison d'une famille du quartier de Roma.",en:"Mexico City, 1970–71. A year in the life of Cleo, housekeeper to a family in the Roma district."},'Roma_(2018_film)',['#231417','#E5E6DB']),
+ F('moonlight','Moonlight','Barry Jenkins','Trevante Rhodes, Mahershala Ali',{fr:'États-Unis',en:'USA'},2016,111,'en',{fr:'Oscar du meilleur film 2017',en:'Academy Award for Best Picture 2017'},{fr:"Chiron grandit à Miami. Trois âges de sa vie, trois acteurs, et la même question : qui il a le droit d'être.",en:"Chiron grows up in Miami. Three ages, three actors, and one question: who he is allowed to be."},'Moonlight_(2016_film)',['#3F1921','#90ADBF']),
+ F('une-separation','Une séparation','Asghar Farhadi','Leila Hatami, Peyman Moaadi',{fr:'Iran',en:'Iran'},2011,123,'fa',{fr:"Ours d'or, Berlinale 2011",en:'Golden Bear, Berlinale 2011'},{fr:"À Téhéran, Simin veut quitter le pays, Nader refuse de laisser son père malade. Une aide-soignante est engagée.",en:"In Tehran, Simin wants to leave the country and Nader will not leave his sick father. A carer is hired."},'A_Separation',['#E5E6DB','#3F1921']),
+ F('timbuktu','Timbuktu','Abderrahmane Sissako','Ibrahim Ahmed, Toulou Kiki',{fr:'Mauritanie / France',en:'Mauritania / France'},2014,97,'mul',{fr:'César du meilleur film 2015',en:'César for Best Film 2015'},{fr:"Près de Tombouctou occupée par des djihadistes, un éleveur vit avec sa famille sous la tente, jusqu'à une dispute au bord du fleuve.",en:"Near jihadist-occupied Timbuktu, a herder lives with his family in a tent, until a quarrel by the river."},'Timbuktu_(2014_film)',['#8E6D06','#E5E6DB']),
+ F('jeanne-dielman','Jeanne Dielman, 23 quai du Commerce, 1080 Bruxelles','Chantal Akerman','Delphine Seyrig',{fr:'Belgique / France',en:'Belgium / France'},1975,201,'fr',{fr:'N° 1 du sondage des critiques, Sight and Sound 2022',en:'No. 1 in the Sight and Sound critics’ poll, 2022'},{fr:"Trois jours dans la vie d'une veuve bruxelloise, réglée à la minute près. Puis un geste se dérègle.",en:"Three days in the life of a Brussels widow, ordered to the minute. Then one gesture slips."},'Jeanne_Dielman,_23_quai_du_Commerce,_1080_Bruxelles',['#7D222F','#D8D9CC']),
+ F('beau-travail','Beau travail','Claire Denis','Denis Lavant, Grégoire Colin',{fr:'France',en:'France'},1999,92,'fr',{fr:'7e du sondage des critiques, Sight and Sound 2022',en:'7th in the Sight and Sound critics’ poll, 2022'},{fr:"À Djibouti, un adjudant de la Légion étrangère se prend de jalousie pour une jeune recrue.",en:"In Djibouti, a Foreign Legion sergeant grows jealous of a young recruit."},'Beau_Travail',['#90ADBF','#231417']),
+ F('voyage-a-tokyo','Voyage à Tokyo','Yasujirō Ozu','Chishū Ryū, Setsuko Hara',{fr:'Japon',en:'Japan'},1953,136,'ja',{fr:'4e du sondage des critiques, Sight and Sound 2022',en:'4th in the Sight and Sound critics’ poll, 2022'},{fr:"Un couple âgé rend visite à ses enfants à Tokyo. Seule leur belle-fille, veuve, trouve le temps de les accueillir.",en:"An elderly couple visit their children in Tokyo. Only their widowed daughter-in-law makes time for them."},'Tokyo_Story',['#D8D9CC','#231417']),
+ F('mon-oncle','Mon oncle','Jacques Tati','Jacques Tati, Jean-Pierre Zola',{fr:'France',en:'France'},1958,117,'fr',{fr:'Oscar du meilleur film étranger 1959',en:'Academy Award for Best Foreign Language Film 1959'},{fr:"M. Hulot, son vieux quartier et son neveu, contre la villa ultramoderne de sa sœur et de son beau-frère.",en:"Monsieur Hulot, his old neighbourhood and his nephew, against his sister's ultra-modern villa."},'Mon_Oncle',['#C8502F','#231417']),
+ F('a-bout-de-souffle','À bout de souffle','Jean-Luc Godard','Jean-Paul Belmondo, Jean Seberg',{fr:'France',en:'France'},1960,90,'fr',{fr:"Ours d'argent de la meilleure réalisation, Berlinale 1960",en:'Silver Bear for Best Director, Berlinale 1960'},{fr:"Michel, petit voleur en fuite, retrouve à Paris Patricia, qui vend le New York Herald Tribune sur les Champs-Élysées.",en:"Michel, a small-time thief on the run, finds Patricia in Paris, selling the New York Herald Tribune on the Champs-Élysées."},'Breathless_(1960_film)',['#231417','#E5E6DB']),
+ F('decision-to-leave','Decision to Leave','Park Chan-wook','Tang Wei, Park Hae-il',{fr:'Corée du Sud',en:'South Korea'},2022,138,'ko',{fr:'Prix de la mise en scène, Cannes 2022',en:'Best Director, Cannes 2022'},{fr:"Un inspecteur insomniaque enquête sur la chute mortelle d'un homme en montagne, et s'éprend de sa veuve.",en:"An insomniac detective investigates a man's fatal fall from a mountain, and falls for his widow."},'Decision_to_Leave',['#8E6D06','#231417']),
+ F('anora','Anora','Sean Baker','Mikey Madison, Mark Eydelshteyn',{fr:'États-Unis',en:'USA'},2024,139,'en',{fr:"Palme d'or, Cannes 2024",en:"Palme d'Or, Cannes 2024"},{fr:"Ani, danseuse à Brooklyn, épouse sur un coup de tête le fils d'un oligarque russe. La famille débarque.",en:"Ani, a dancer in Brooklyn, impulsively marries the son of a Russian oligarch. His family arrives."},'Anora_(film)',['#7D222F','#E5E6DB']),
+ F('le-gout-de-la-cerise','Le Goût de la cerise','Abbas Kiarostami','Homayoun Ershadi',{fr:'Iran',en:'Iran'},1997,95,'fa',{fr:"Palme d'or, Cannes 1997",en:"Palme d'Or, Cannes 1997"},{fr:"Un homme roule dans les collines autour de Téhéran et cherche quelqu'un qui accepte de lui rendre un dernier service.",en:"A man drives the hills around Tehran looking for someone who will do him one last favour."},'Taste_of_Cherry',['#E5E6DB','#8E6D06']),
+ F('les-feuilles-mortes','Les Feuilles mortes','Aki Kaurismäki','Alma Pöysti, Jussi Vatanen',{fr:'Finlande',en:'Finland'},2023,81,'fi',{fr:'Prix du jury, Cannes 2023',en:'Jury Prize, Cannes 2023'},{fr:"À Helsinki, deux solitaires se croisent dans un karaoké. Un numéro de téléphone perdu, un cinéma, un chien.",en:"In Helsinki, two lonely people meet at a karaoke bar. A lost phone number, a cinema, a dog."},'Fallen_Leaves_(film)',['#3F1921','#C8502F']),
+ F('atlantique','Atlantique','Mati Diop','Mame Bineta Sane, Amadou Mbow',{fr:'Sénégal / France',en:'Senegal / France'},2019,105,'wo',{fr:'Grand Prix, Cannes 2019',en:'Grand Prix, Cannes 2019'},{fr:"À Dakar, des ouvriers impayés partent en mer vers l'Espagne. Ada, promise à un autre, attend Souleiman.",en:"In Dakar, unpaid workers set out to sea for Spain. Ada, promised to another man, waits for Souleiman."},'Atlantique_(film)',['#231417','#90ADBF']),
  F("la-complainte-du-sentier","La Complainte du sentier","Satyajit Ray","Subir Banerjee, Kanu Banerjee, Karuna Banerjee",{fr:"Inde",en:"India"},1955,125,"bn",{fr:"Meilleur document humain, Cannes 1956",en:"Best Human Document, Cannes 1956"},{fr:"Dans un village du Bengale, Apu grandit avec sa sœur Durga au sein d'une famille pauvre. Premier volet de la trilogie d'Apu.",en:"In a Bengal village, Apu grows up with his sister Durga in a poor family. First part of the Apu trilogy."},"Pather_Panchali",["#8E6D06","#231417"]),
- F("les-parapluies-de-cherbourg","Les Parapluies de Cherbourg","Jacques Demy","Catherine Deneuve, Nino Castelnuovo",{fr:"France",en:"France"},1964,91,"fr",{fr:"Palme d'or, Cannes 1964",en:"Palme d'Or, Cannes 1964"},{fr:"Geneviève, dix-sept ans, vend des parapluies avec sa mère. Guy part pour la guerre d'Algérie. Tout est chanté.",en:"Geneviève, seventeen, sells umbrellas with her mother. Guy leaves for the Algerian war. Every line is sung."},"The_Umbrellas_of_Cherbourg",["#90ADBF","#C8502F"]),
- F("le-gout-de-la-cerise","Le Goût de la cerise","Abbas Kiarostami","Homayoun Ershadi",{fr:"Iran",en:"Iran"},1997,99,"fa",{fr:"Palme d'or, Cannes 1997",en:"Palme d'Or, Cannes 1997"},{fr:"Un homme parcourt en voiture les collines de Téhéran et cherche quelqu'un qui accepte de l'enterrer, le lendemain matin.",en:"A man drives through the hills around Tehran looking for someone who will bury him the next morning."},"Taste_of_Cherry",["#C8502F","#E5E6DB"]),
  F("yi-yi","Yi Yi","Edward Yang","Wu Nien-jen, Issey Ogata",{fr:"Taïwan / Japon",en:"Taiwan / Japan"},2000,173,"zh",{fr:"Prix de la mise en scène, Cannes 2000",en:"Best Director, Cannes 2000"},{fr:"À Taipei, NJ, ingénieur, et trois générations de sa famille traversent un mariage, un deuil et un été.",en:"In Taipei, NJ, an engineer, and three generations of his family live through a wedding, a death and a summer."},"Yi_Yi",["#574B49","#E5E6DB"]),
  F("oncle-boonmee","Oncle Boonmee","Apichatpong Weerasethakul","Thanapat Saisaymar, Jenjira Pongpas",{fr:"Thaïlande",en:"Thailand"},2010,114,"th",{fr:"Palme d'or, Cannes 2010",en:"Palme d'Or, Cannes 2010"},{fr:"Atteint d'une maladie des reins, Boonmee se retire dans la jungle. Il y retrouve les fantômes de sa famille.",en:"Suffering from kidney failure, Boonmee retires to the jungle, where the ghosts of his family come to visit."},"Uncle_Boonmee_Who_Can_Recall_His_Past_Lives",["#3F1921","#8E6D06"]),
  F("amour","Amour","Michael Haneke","Jean-Louis Trintignant, Emmanuelle Riva",{fr:"France / Autriche / Allemagne",en:"France / Austria / Germany"},2012,127,"fr",{fr:"Palme d'or, Cannes 2012",en:"Palme d'Or, Cannes 2012"},{fr:"Anne et Georges, octogénaires et anciens professeurs de musique, voient leur vie changer après l'attaque d'Anne.",en:"Anne and Georges, both in their eighties and retired music teachers, see their life change after Anne suffers a stroke."},"Amour_(2012_film)",["#D8D9CC","#3F1921"]),
@@ -549,12 +568,9 @@ const W=[
  F("taxi-teheran","Taxi Téhéran","Jafar Panahi","Jafar Panahi",{fr:"Iran",en:"Iran"},2015,82,"fa",{fr:"Ours d'or, Berlinale 2015",en:"Golden Bear, Berlinale 2015"},{fr:"Jafar Panahi, interdit de tourner, conduit un taxi dans Téhéran. Ses passagers, et une caméra sur le tableau de bord, font le reste.",en:"Jafar Panahi, banned from filmmaking, drives a taxi through Tehran. His passengers and a dashboard camera do the rest."},"Taxi_(2015_film)",["#8E6D06","#E5E6DB"]),
  F("toni-erdmann","Toni Erdmann","Maren Ade","Peter Simonischek, Sandra Hüller",{fr:"Allemagne / Autriche",en:"Germany / Austria"},2016,162,"de",{fr:"Prix FIPRESCI, Cannes 2016",en:"FIPRESCI Prize, Cannes 2016"},{fr:"Un père farceur s'invite dans la vie de sa fille, cadre dans une société de conseil à Bucarest, sous les traits d'un personnage déguisé.",en:"A prankster father barges into the life of his daughter, a consultant in Bucharest, in the guise of a disguised alter ego."},"Toni_Erdmann",["#C8502F","#231417"]),
  F("burning","Burning","Lee Chang-dong","Yoo Ah-in, Steven Yeun, Jeon Jong-seo",{fr:"Corée du Sud",en:"South Korea"},2018,148,"ko",{fr:"Prix FIPRESCI, Cannes 2018",en:"FIPRESCI Prize, Cannes 2018"},{fr:"Jong-su retrouve une ancienne voisine, qui lui confie son chat avant un voyage. Elle revient avec un homme riche et mystérieux.",en:"Jong-su meets a former neighbour, who asks him to feed her cat while she travels. She returns with a rich, mysterious man."},"Burning_(2018_film)",["#231417","#C8502F"]),
- F("une-affaire-de-famille","Une affaire de famille","Hirokazu Kore-eda","Lily Franky, Sakura Andō",{fr:"Japon",en:"Japan"},2018,121,"ja",{fr:"Palme d'or, Cannes 2018",en:"Palme d'Or, Cannes 2018"},{fr:"Une famille vit de petits larcins dans un appartement exigu de Tokyo. Un soir d'hiver, elle recueille une petite fille.",en:"A family lives on petty theft in a cramped Tokyo flat. One winter night, they take in a little girl."},"Shoplifters_(film)",["#90ADBF","#7D222F"]),
  F("cold-war","Cold War","Paweł Pawlikowski","Joanna Kulig, Tomasz Kot",{fr:"Pologne / France / Royaume-Uni",en:"Poland / France / UK"},2018,88,"pl",{fr:"Prix de la mise en scène, Cannes 2018",en:"Best Director, Cannes 2018"},{fr:"Dans la Pologne et l'Europe des années 1950, un musicien et une jeune chanteuse s'aiment malgré le rideau de fer.",en:"In 1950s Poland and Europe, a musician and a young singer love each other across the Iron Curtain."},"Cold_War_(2018_film)",["#231417","#E5E6DB"]),
- F("atlantique","Atlantique","Mati Diop","Mame Bineta Sané, Amadou Mbow",{fr:"Sénégal / France / Belgique",en:"Senegal / France / Belgium"},2019,104,"wo",{fr:"Grand Prix, Cannes 2019",en:"Grand Prix, Cannes 2019"},{fr:"À Dakar, des ouvriers partis en mer ne reviennent pas. Ada, qui devait épouser un autre homme, sent leur présence.",en:"In Dakar, construction workers who set out to sea do not come back. Ada, promised to another man, senses their presence."},"Atlantics",["#3F1921","#90ADBF"]),
  F("titane","Titane","Julia Ducournau","Agathe Rousselle, Vincent Lindon",{fr:"France / Belgique",en:"France / Belgium"},2021,108,"fr",{fr:"Palme d'or, Cannes 2021",en:"Palme d'Or, Cannes 2021"},{fr:"Alexia, qui a une plaque de titane dans le crâne depuis l'enfance, fuit la police. Elle se fait passer pour le fils disparu d'un chef pompier.",en:"Alexia, who has had a titanium plate in her skull since childhood, goes on the run. She passes herself off as a fire chief's missing son."},"Titane_(film)",["#7D222F","#231417"]),
  F("julie-en-12-chapitres","Julie (en 12 chapitres)","Joachim Trier","Renate Reinsve, Anders Danielsen Lie",{fr:"Norvège",en:"Norway"},2021,128,"no",{fr:"Prix d'interprétation féminine, Cannes 2021",en:"Best Actress, Cannes 2021"},{fr:"À Oslo, Julie a presque trente ans. Elle change d'études, de carrière et d'amour, en douze chapitres.",en:"In Oslo, Julie is nearly thirty. She changes studies, career and partner, across twelve chapters."},"The_Worst_Person_in_the_World_(film)",["#E5E6DB","#C8502F"]),
- F("anora","Anora","Sean Baker","Mikey Madison, Mark Eydelshteyn",{fr:"États-Unis",en:"USA"},2024,139,"en",{fr:"Palme d'or, Cannes 2024",en:"Palme d'Or, Cannes 2024"},{fr:"Ani, strip-teaseuse à Brooklyn, épouse sur un coup de tête le fils d'un oligarque russe. Sa famille arrive à New York.",en:"Ani, a Brooklyn dancer, impulsively marries the son of a Russian oligarch. His family arrives in New York."},"Anora_(film)",["#C8502F","#3F1921"]),
  F("un-simple-accident","Un simple accident","Jafar Panahi","Vahid Mobasseri, Mariam Afshari",{fr:"Iran / France / Luxembourg",en:"Iran / France / Luxembourg"},2025,104,"fa",{fr:"Palme d'or, Cannes 2025",en:"Palme d'Or, Cannes 2025"},{fr:"Un homme croit reconnaître son ancien tortionnaire dans un inconnu. Il l'enlève, puis cherche d'autres anciens prisonniers pour confirmer.",en:"A man believes he recognises his former torturer in a stranger. He abducts him, then seeks out other ex-prisoners to confirm."},"It_Was_Just_an_Accident",["#574B49","#D8D9CC"])
 ];
 const T=h=>{const[a,b]=h.split(':');return a*60+ +b};
@@ -563,37 +579,58 @@ const PROG=[
  ['perfect-days','studio-des-abbesses',['11:00','18:30'],'VOSTFR'],['perfect-days','le-cinematographe',['13:45','21:10'],'VOSTFR'],
  ['la-zone-d-interet','le-cinematographe',['19:00'],'VOSTFR'],['la-zone-d-interet','lucernaire-bleu',['22:00'],'VOSTFR'],
  ['past-lives','eden-menilmontant',['16:00','20:40'],'VOSTFR'],['past-lives','studio-des-abbesses',['14:00'],'VOSTFR'],
- ['aftersun','eden-menilmontant',['22:15'],'VOSTFR'],['aftersun','le-cinematographe',['11:15'],'VOSTFR'],
+ ['aftersun','eden-menilmontant',['22:15'],'VOSTFR'],['aftersun','le-cinematographe',['11:15'],'VOSTFR'],['aftersun','lucernaire-bleu',['20:00'],'VOSTFR'],
  ['drive-my-car','lucernaire-bleu',['10:45'],'VOSTFR'],['drive-my-car','eden-menilmontant',['13:30'],'VOSTFR'],
  ['portrait-de-la-jeune-fille-en-feu','eden-menilmontant',['11:00','18:00'],['VF','VFSTA']],['portrait-de-la-jeune-fille-en-feu','studio-des-abbesses',['21:00'],'VF'],
  ['parasite','le-cinematographe',['21:30'],'VOSTFR'],['parasite','eden-menilmontant',['15:45'],'VOSTFR'],
  ['in-the-mood-for-love','lucernaire-bleu',['18:45'],'VOSTFR'],['in-the-mood-for-love','studio-des-abbesses',['16:30'],'VOSTFR'],
- ['cleo-de-5-a-7','lucernaire-bleu',['11:30','16:45'],'VF'],['cleo-de-5-a-7','le-cinematographe',['14:00'],'VF'],
+ ['cleo-de-5-a-7','lucernaire-bleu',['11:30','16:45'],['VF','VFSTA']],['cleo-de-5-a-7','le-cinematographe',['14:00'],'VF'],
  ['les-quatre-cents-coups','lucernaire-bleu',['14:15'],'VF'],['les-quatre-cents-coups','le-cinematographe',['17:00'],'VF'],
  ['la-chimere','le-cinematographe',['15:30'],'VOSTFR'],['la-chimere','eden-menilmontant',['20:15'],'VOSTFR'],
  ['close','lucernaire-bleu',['16:15'],'VF'],['close','eden-menilmontant',['13:45'],'VF'],
  ['all-we-imagine-as-light','le-cinematographe',['18:30'],'VOSTFR'],['all-we-imagine-as-light','lucernaire-bleu',['20:45'],'VOSTFR'],
  ['sans-toit-ni-loi','lucernaire-bleu',['12:30'],'VF'],
- ['jeanne-dielman','lucernaire-bleu',['14:00'],'VF'],['jeanne-dielman','le-cinematographe',['17:30'],'VF'],
- ['voyage-a-tokyo','le-cinematographe',['11:00'],'VOSTFR'],['voyage-a-tokyo','lucernaire-bleu',['17:15'],'VOSTFR'],
- ['la-complainte-du-sentier','studio-des-abbesses',['16:00'],'VOSTFR'],['la-complainte-du-sentier','lucernaire-bleu',['21:00'],'VOSTFR'],
- ['les-parapluies-de-cherbourg','lucernaire-bleu',['19:30'],'VF'],['les-parapluies-de-cherbourg','studio-des-abbesses',['20:30'],'VF'],
- ['le-gout-de-la-cerise','studio-des-abbesses',['18:30'],'VOSTFR'],
- ['yi-yi','le-cinematographe',['14:30'],'VOSTFR'],['yi-yi','lucernaire-bleu',['11:15'],'VOSTFR'],
- ['oncle-boonmee','studio-des-abbesses',['13:30'],'VOSTFR'],['oncle-boonmee','eden-menilmontant',['19:00'],'VOSTFR'],
- ['amour','le-cinematographe',['18:45'],'VF'],['amour','eden-menilmontant',['11:30'],'VF'],
+ ['les-parapluies-de-cherbourg','lucernaire-bleu',['13:00','19:15'],'VF'],['les-parapluies-de-cherbourg','studio-des-abbesses',['15:45'],'VFSTA'],
+ ['une-affaire-de-famille','eden-menilmontant',['14:30','19:00'],'VOSTFR'],['une-affaire-de-famille','le-cinematographe',['20:00'],'VOSTFR'],
+ ['roma','le-cinematographe',['12:00','17:45'],'VOSTFR'],['roma','lucernaire-bleu',['21:15'],'VOSTFR'],
+ ['moonlight','studio-des-abbesses',['19:30'],'VOSTFR'],['moonlight','eden-menilmontant',['16:45','21:30'],'VOSTFR'],
+ ['une-separation','lucernaire-bleu',['15:00'],'VOSTFR'],['une-separation','le-cinematographe',['18:15'],'VOSTFR'],
+ ['timbuktu','eden-menilmontant',['17:30'],'VOSTFR'],['timbuktu','studio-des-abbesses',['20:45'],'VOSTFR'],
+ ['jeanne-dielman','le-cinematographe',['14:15'],'VFSTA'],
+ ['beau-travail','lucernaire-bleu',['17:30','22:10'],'VF'],['beau-travail','eden-menilmontant',['12:15'],'VFSTA'],
+ ['voyage-a-tokyo','studio-des-abbesses',['13:15','17:15'],'VOSTFR'],['voyage-a-tokyo','le-cinematographe',['10:30'],'VOSTFR'],
+ ['mon-oncle','eden-menilmontant',['10:45','15:00'],'VF'],['mon-oncle','lucernaire-bleu',['13:45','18:10'],['VF','VFSTA']],
+ ['a-bout-de-souffle','le-cinematographe',['16:00','22:00'],['VF','VFSTA']],['a-bout-de-souffle','studio-des-abbesses',['12:00'],'VFSTA'],
+ ['decision-to-leave','lucernaire-bleu',['19:45'],'VOSTFR'],['decision-to-leave','eden-menilmontant',['21:45'],'VOSTFR'],
+ ['anora','le-cinematographe',['19:40','22:20'],'VOSTFR'],['anora','eden-menilmontant',['18:40'],'VOSTFR'],
+ ['le-gout-de-la-cerise','studio-des-abbesses',['16:15'],'VOSTFR'],['le-gout-de-la-cerise','lucernaire-bleu',['11:00'],'VOSTFR'],
+ ['les-feuilles-mortes','eden-menilmontant',['12:45','20:00'],'VOSTFR'],['les-feuilles-mortes','studio-des-abbesses',['18:00'],'VOSTFR'],
+ ['atlantique','le-cinematographe',['13:00','20:30'],'VOSTFR'],['atlantique','lucernaire-bleu',['16:30'],'VOSTFR'],
+ ['la-complainte-du-sentier','studio-des-abbesses',['16:00'],'VOSTFR'],
+ ['la-complainte-du-sentier','lucernaire-bleu',['21:00'],'VOSTFR'],
+ ['yi-yi','le-cinematographe',['14:30'],'VOSTFR'],
+ ['yi-yi','lucernaire-bleu',['11:15'],'VOSTFR'],
+ ['oncle-boonmee','studio-des-abbesses',['13:30'],'VOSTFR'],
+ ['oncle-boonmee','eden-menilmontant',['19:00'],'VOSTFR'],
+ ['amour','le-cinematographe',['18:45'],'VF'],
+ ['amour','eden-menilmontant',['11:30'],'VF'],
  ['ida','studio-des-abbesses',['12:15','19:45'],'VOSTFR'],
- ['leviathan','le-cinematographe',['20:45'],'VOSTFR'],['leviathan','lucernaire-bleu',['15:30'],'VOSTFR'],
- ['taxi-teheran','studio-des-abbesses',['15:15'],'VOSTFR'],['taxi-teheran','eden-menilmontant',['17:30'],'VOSTFR'],
- ['toni-erdmann','lucernaire-bleu',['17:00'],'VOSTFR'],['toni-erdmann','eden-menilmontant',['21:15'],'VOSTFR'],
- ['burning','eden-menilmontant',['14:45'],'VOSTFR'],['burning','le-cinematographe',['21:00'],'VOSTFR'],
- ['une-affaire-de-famille','lucernaire-bleu',['13:15'],'VOSTFR'],['une-affaire-de-famille','studio-des-abbesses',['17:00'],'VOSTFR'],
- ['cold-war','studio-des-abbesses',['21:15'],'VOSTFR'],['cold-war','le-cinematographe',['12:30'],'VOSTFR'],
- ['atlantique','eden-menilmontant',['12:00'],'VOSTFR'],['atlantique','studio-des-abbesses',['11:00'],'VOSTFR'],
- ['titane','eden-menilmontant',['22:30'],'VF'],['titane','lucernaire-bleu',['22:15'],'VF'],
- ['julie-en-12-chapitres','le-cinematographe',['16:45'],'VOSTFR'],['julie-en-12-chapitres','eden-menilmontant',['16:30'],'VOSTFR'],
- ['anora','eden-menilmontant',['19:30'],'VOSTFR'],['anora','le-cinematographe',['10:30'],'VOSTFR'],
- ['un-simple-accident','lucernaire-bleu',['18:00'],'VOSTFR'],['un-simple-accident','le-cinematographe',['10:30'],'VOSTFR']
+ ['leviathan','le-cinematographe',['20:45'],'VOSTFR'],
+ ['leviathan','lucernaire-bleu',['15:30'],'VOSTFR'],
+ ['taxi-teheran','studio-des-abbesses',['15:15'],'VOSTFR'],
+ ['taxi-teheran','eden-menilmontant',['17:30'],'VOSTFR'],
+ ['toni-erdmann','lucernaire-bleu',['17:00'],'VOSTFR'],
+ ['toni-erdmann','eden-menilmontant',['21:15'],'VOSTFR'],
+ ['burning','eden-menilmontant',['14:45'],'VOSTFR'],
+ ['burning','le-cinematographe',['21:00'],'VOSTFR'],
+ ['cold-war','studio-des-abbesses',['21:15'],'VOSTFR'],
+ ['cold-war','le-cinematographe',['12:30'],'VOSTFR'],
+ ['titane','eden-menilmontant',['22:30'],'VF'],
+ ['titane','lucernaire-bleu',['22:15'],'VF'],
+ ['julie-en-12-chapitres','le-cinematographe',['16:45'],'VOSTFR'],
+ ['julie-en-12-chapitres','eden-menilmontant',['16:30'],'VOSTFR'],
+ ['un-simple-accident','lucernaire-bleu',['18:00'],'VOSTFR'],
+ ['un-simple-accident','le-cinematographe',['10:30'],'VOSTFR']
 ];
 const KIND={re:{fr:'Rencontre',en:'Q&A'},cd:{fr:'Ciné-débat',en:'Film & debate'},cl:{fr:'Ciné-club',en:'Film club'}};
 const SPEC=[
@@ -601,12 +638,18 @@ const SPEC=[
  [2,'anatomie-d-une-chute','eden-menilmontant','20:15','cd','VFSTA',{fr:'Ciné-débat : le procès au cinéma',en:'Debate: the trial on screen'}],
  [3,'les-quatre-cents-coups','studio-des-abbesses','19:00','cl','VF',{fr:'Présenté par le ciné-club du quartier',en:'Introduced by the neighbourhood film club'}],
  [4,'in-the-mood-for-love','lucernaire-bleu','20:30','cl','VOSTFR',{fr:'Ciné-club : présentation et discussion',en:'Film club: introduction and discussion'}],
- [6,'aftersun','le-cinematographe','19:30','cd','VOSTFR',{fr:'Débat en anglais avec le ciné-club Lost in Paris',en:'Debate in English with the Lost in Paris film club'}]
+ [6,'aftersun','le-cinematographe','19:30','cd','VOSTFR',{fr:'Débat en anglais avec le ciné-club Lost in Paris',en:'Debate in English with the Lost in Paris film club'}],
+ [0,'moonlight','studio-des-abbesses','20:30','cl','VOSTFR',{fr:'Ciné-club en anglais : présentation et discussion',en:'Film club in English: introduction and discussion'}],
+ [2,'mon-oncle','lucernaire-bleu','14:30','cl','VF',{fr:'Ciné-club jeune public, à partir de 7 ans',en:'Family film club, ages 7 and up'}],
+ [3,'jeanne-dielman','le-cinematographe','17:30','cl','VFSTA',{fr:'Ciné-club : présentation avant la séance',en:'Film club: introduction before the screening'}],
+ [5,'atlantique','eden-menilmontant','20:00','cd','VOSTFR',{fr:'Ciné-débat : partir, rester',en:'Film & debate: leaving, staying'}]
 ];
 const CYC=[
  {id:'retrospective-agnes-varda',t:{fr:'Rétrospective Agnès Varda',en:'Agnès Varda retrospective'},d:{fr:"De Cléo à Mona : un regard libre.",en:'From Cléo to Mona: a free gaze.'},w:['cleo-de-5-a-7','sans-toit-ni-loi']},
- {id:'cycle-nouvelle-vague',t:{fr:'Cycle Nouvelle Vague',en:'New Wave season'},d:{fr:'Truffaut et Varda en copies restaurées.',en:'Truffaut and Varda in restored prints.'},w:['les-quatre-cents-coups','cleo-de-5-a-7']},
- {id:'regards-d-asie',t:{fr:"Regards d'Asie",en:'Views from Asia'},d:{fr:"Tokyo, Séoul, Hong Kong, Mumbai, Calcutta, Taipei.",en:'Tokyo, Seoul, Hong Kong, Mumbai, Calcutta, Taipei.'},w:['drive-my-car','parasite','in-the-mood-for-love','perfect-days','all-we-imagine-as-light','voyage-a-tokyo','la-complainte-du-sentier','yi-yi','burning','une-affaire-de-famille']}
+ {id:'cycle-nouvelle-vague',t:{fr:'Cycle Nouvelle Vague',en:'New Wave season'},d:{fr:'Truffaut, Godard, Varda et Demy en copies restaurées.',en:'Truffaut, Godard, Varda and Demy in restored prints.'},w:['les-quatre-cents-coups','a-bout-de-souffle','cleo-de-5-a-7','les-parapluies-de-cherbourg']},
+ {id:'palmes-d-or',t:{fr:"Les Palmes d'or",en:"Palme d'Or winners"},d:{fr:"Six Palmes, de Téhéran à Brooklyn.",en:'Six Palmes, from Tehran to Brooklyn.'},w:['le-gout-de-la-cerise','une-affaire-de-famille','parasite','anatomie-d-une-chute','anora','les-parapluies-de-cherbourg']},
+ {id:'sight-and-sound',t:{fr:'Les classiques des critiques',en:'The critics’ classics'},d:{fr:"Quatre films du haut du sondage Sight and Sound 2022.",en:'Four films from the top of the 2022 Sight and Sound poll.'},w:['jeanne-dielman','voyage-a-tokyo','in-the-mood-for-love','beau-travail']},
+ {id:'regards-d-asie',t:{fr:"Regards d'Asie",en:'Views from Asia'},d:{fr:"Tokyo, Séoul, Hong Kong, Mumbai, Calcutta, Taipei.",en:'Tokyo, Seoul, Hong Kong, Mumbai, Calcutta, Taipei.'},w:['voyage-a-tokyo','la-complainte-du-sentier','yi-yi','drive-my-car','une-affaire-de-famille','burning','parasite','decision-to-leave','in-the-mood-for-love','perfect-days','all-we-imagine-as-light']}
 ];
 const PICKS=[
  [{fr:"On en sort en regardant les arbres autrement. Allez-y en fin de journée.",en:"You leave looking at trees differently. Go at the end of the day."},'perfect-days','Mathilde Roux','le-cinematographe'],
@@ -860,9 +903,64 @@ function ac(){const q=norm(S.q.trim()),box=$('#acbox'),inp=$('#q');if(!box)retur
 const closeAc=()=>{S.q='';acSel=-1;const i=$('#q');if(i){i.value='';i.removeAttribute('aria-activedescendant')}ac()};
 
 /* ---------- events ---------- */
-function flip(change){const a=new Map([...document.querySelectorAll('#hb .t')].map(e=>[e.dataset.id,e.getBoundingClientRect()]));change();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- document.querySelectorAll('#hb .t').forEach(e=>{const p=a.get(e.dataset.id),n=e.getBoundingClientRect();if(!p||!n.width||!e.animate)return;e.animate([{transformOrigin:'0 0',transform:`translate(${p.left-n.left}px,${p.top-n.top}px) scale(${p.width/n.width},${p.height/n.height})`},{transformOrigin:'0 0',transform:'none'}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'})})}
-function openTile(id){flip(()=>{S.open=id;part('hb',homeBody())});const on=$('.t.on');if(on){const off=($('#hd').offsetHeight||58)+14;let y=0,e=on;while(e){y+=e.offsetTop;e=e.offsetParent}const ty=Math.max(0,y-off);scrollTo({top:ty,behavior:'smooth'});setTimeout(()=>{if(S.open===id&&Math.abs(scrollY-ty)>6)scrollTo({top:ty,behavior:'instant'})},900);const x=$('#tx');if(x)x.focus({preventScroll:true})}}
+/* Gallery motion (D038). Opening a film used to stretch every tile with a non-uniform scale, so posters turned oval,
+   text squeezed, and the opened card popped to its letterboxed poster while a smooth scroll ran on top.
+   Now: posters keep their <img> (no reload flash); the page jumps to its final scroll first, so there is one motion;
+   the chosen poster grows out of its tile and the card unfolds around it (clip-path); the other tiles move and resize
+   with their poster and text counter-scaled frame by frame, so nothing is ever distorted. */
+const bez=(x1,y1,x2,y2)=>t=>{let s=t;for(let i=0;i<8;i++){const x=3*(1-s)*(1-s)*s*x1+3*(1-s)*s*s*x2+s*s*s-t,dx=3*(1-s)*(1-s)*x1+6*(1-s)*s*(x2-x1)+3*s*s*(1-x2);if(Math.abs(x)<1e-4||!dx)break;s=Math.max(0,Math.min(1,s-x/dx))}return 3*(1-s)*(1-s)*s*y1+3*(1-s)*s*s*y2+s*s*s};
+/* the card unfolds on a soft curve; the tiles around it glide on an ease-in-out so they never dash into the space,
+   start a little later the further they are from the film, and pass under a light grain veil while they move */
+const MO={dur:920,css:'cubic-bezier(.32,.62,.16,1)',tile:bez(.34,.04,.16,1),veil:.5};
+const posterBox=e=>{const im=e.querySelector('.timg img');return(e.classList.contains('on')?(im&&im.naturalWidth?im:e.querySelector('.timg')):e).getBoundingClientRect()};
+/* a fading copy of what is leaving (the tile caption, or the whole opened card without its poster), left where it was on screen;
+   the card goes under the tiles that move in over it, the caption over the card that grows under it */
+function ghost(g,r,ms,under){if(!r.width)return;g.setAttribute('aria-hidden','true');g.inert=true;g.removeAttribute('id');g.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+ Object.assign(g.style,{position:'absolute',left:r.left+scrollX+'px',top:r.top+scrollY+'px',width:r.width+'px',height:r.height+'px',margin:0,zIndex:under?0:4,pointerEvents:'none',clipPath:'none'});
+ under?document.body.prepend(g):document.body.appendChild(g);g.animate([{opacity:1},{opacity:0}],{duration:ms,easing:'ease-out',fill:'forwards'}).finished.then(()=>g.remove(),()=>g.remove())}
+function flip(change,place){const before=new Map(),keep=new Map(),gh=[];
+ document.querySelectorAll('#hb .t').forEach(e=>{const id=e.dataset.id,im=e.querySelector('.timg img');before.set(id,{r:posterBox(e),on:e.classList.contains('on')});if(im&&im.complete&&im.naturalWidth)keep.set(id,im);
+  const on=e.classList.contains('on'),r=e.getBoundingClientRect();let g=null;
+  if(on){g=e.cloneNode(true);const gi=g.querySelector('.timg img');if(gi)gi.style.visibility='hidden'}
+  else if(e.querySelector('.sc')){g=document.createElement('div');g.className='t';g.style.background='transparent';g.appendChild(e.querySelector('.sc').cloneNode(true))}
+  if(g)gh.push([id,g,r,on])});
+ keep.forEach(im=>{im.getAnimations().forEach(a=>a.cancel());im.removeAttribute('style')});
+ change();
+ /* reuse the decoded posters: a fresh <img> can paint blank for a frame on phones */
+ document.querySelectorAll('#hb .t').forEach(e=>{const im=keep.get(e.dataset.id),slot=e.querySelector('.timg');if(!im||!slot)return;const n=slot.querySelector('img');if(n){im.alt=n.alt;n.replaceWith(im)}else slot.appendChild(im)});
+ if(place)place();
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const vh=innerHeight,seen=r=>r.bottom>-80&&r.top<vh+80,N=24;
+ const fc=$('#hb .t.on')||(()=>{const o=[...before].find(([,v])=>v.on);return o&&$(`#hb .t[data-id="${o[0]}"]`)})(),fr=fc?fc.getBoundingClientRect():{left:innerWidth/2,top:vh/2,width:0,height:0},fx=fr.left+fr.width/2,fy=fr.top+Math.min(fr.height,vh)/2;
+ const mos=$('#hb .mos');if(mos){mos.classList.add('moving');setTimeout(()=>mos.classList.remove('moving'),MO.dur*MO.veil)}
+ gh.forEach(([id,el,r,wasOn])=>{const now=$(`#hb .t[data-id="${id}"]`);if(seen(r)&&(wasOn||(now&&now.classList.contains('on'))))ghost(el,r,wasOn?380:260,wasOn)});
+ document.querySelectorAll('#hb .t').forEach(e=>{const b=before.get(e.dataset.id);if(!b||!e.animate)return;const p=b.r,n=e.getBoundingClientRect();if(!n.width||!(seen(p)||seen(n)))return;
+  if(e.classList.contains('on')){if(b.on)return;
+   /* the chosen film: the card is revealed from the tile's rectangle; the poster starts exactly as the tile showed it */
+   const ins=r=>`inset(${Math.max(0,r.top-n.top)}px ${Math.max(0,n.right-r.right)}px ${Math.max(0,n.bottom-r.bottom)}px ${Math.max(0,r.left-n.left)}px)`;
+   e.animate([{clipPath:ins(p)},{clipPath:'inset(0px 0px 0px 0px)'}],{duration:MO.dur,easing:MO.css});
+   const im=e.querySelector('.timg img'),I=(im&&im.naturalWidth?im:e.querySelector('.timg')).getBoundingClientRect();
+   if(im&&I.width){const s=Math.max(p.width/I.width,p.height/I.height),dx=p.left+p.width/2-(I.left+I.width/2),dy=p.top+p.height/2-(I.top+I.height/2);
+    im.animate([{transformOrigin:'50% 50%',transform:`translate(${dx}px,${dy}px) scale(${s})`},{transformOrigin:'50% 50%',transform:'none'}],{duration:MO.dur,easing:MO.css})}
+   const oi=e.querySelector('.oi');if(oi)oi.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:640,delay:320,easing:MO.css,fill:'backwards'});
+   return}
+  if(Math.abs(p.left-n.left)<.5&&Math.abs(p.top-n.top)<.5&&Math.abs(p.width-n.width)<.5&&Math.abs(p.height-n.height)<.5)return;
+  const im=e.querySelector('.timg img'),r=im&&im.naturalWidth?im.naturalWidth/im.naturalHeight:0,Fw=r?Math.max(n.width,n.height*r):0,Fh=Fw/(r||1);
+  const K={t:[],i:[],sc:[],bm:[]};
+  for(let k=0;k<=N;k++){const s=MO.tile(k/N),L=(a,c)=>a+(c-a)*s,bw=L(p.width,n.width),bh=L(p.height,n.height),sx=bw/n.width,sy=bh/n.height,o=k/N;
+   K.t.push({offset:o,transformOrigin:'0 0',transform:`translate(${L(p.left,n.left)-n.left}px,${L(p.top,n.top)-n.top}px) scale(${sx},${sy})`});
+   if(r){const Dw=Math.max(bw,bh*r),Dh=Dw/r;K.i.push({offset:o,transformOrigin:'50% 50%',transform:`scale(${Dw/(Fw*sx)},${Dh/(Fh*sy)})`})}
+   K.sc.push({offset:o,transformOrigin:'0 100%',transform:`scale(${1/sx},${1/sy})`});K.bm.push({offset:o,transformOrigin:'100% 0',transform:`scale(${1/sx},${1/sy})`})}
+  const d=Math.hypot(n.left+n.width/2-fx,n.top+n.height/2-fy),opt={duration:MO.dur,delay:Math.min(120,d*.14),easing:'linear',fill:'backwards'};e.animate(K.t,opt);
+  /* object-fit crops to the <img> box, which has the tile's final proportions: give the <img> the full covered poster size while it moves */
+  if(r){Object.assign(im.style,{position:'absolute',left:(n.width-Fw)/2+'px',top:(n.height-Fh)/2+'px',width:Fw+'px',height:Fh+'px',maxWidth:'none',objectFit:'fill'});im.animate(K.i,opt).finished.then(()=>im.removeAttribute('style'),()=>{})}
+  const sc=e.querySelector('.sc'),bm=e.querySelector('.bm');if(sc){sc.animate(K.sc,opt);if(b.on)sc.animate([{opacity:0},{opacity:0,offset:.5},{opacity:1}],{duration:MO.dur,delay:opt.delay,fill:'backwards'})}if(bm)bm.animate(K.bm,opt)})}
+function openTile(id){let tx=null;const hd=()=>($('#hd').offsetHeight||58)+14,was=$('#hb .t.on'),wasTop=was?Math.max(hd(),posterBox(was).top):0,wasId=was&&was.dataset.id;
+ flip(()=>{S.open=id;part('hb',homeBody())},()=>{const on=$('.t.on');
+  /* opening: the card goes just under the header. Closing: the film's tile lands where its poster was, so it shrinks in place and the gallery re-forms around it */
+  if(on){scrollTo({top:Math.max(0,on.getBoundingClientRect().top+scrollY-hd()),behavior:'instant'});tx=$('#tx')}
+  else if(wasId){const t=$(`#hb .t[data-id="${wasId}"]`);if(t)scrollTo({top:Math.max(0,scrollY+t.getBoundingClientRect().top-wasTop),behavior:'instant'})}});
+ if(tx)tx.focus({preventScroll:true})}
 /* Phones fire 'resize' when the URL bar hides on scroll and when the keyboard opens. Rebuilding the dock or the gallery then
    destroyed the search field being typed in and redrew every poster mid-scroll. Only a real width change re-lays anything out. */
 const colsFor=w=>w>=1180?6:w>=760?4:2;let rz,lastW=innerWidth;

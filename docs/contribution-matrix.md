@@ -15,6 +15,8 @@ Read across: a source, and the concrete things in the product that exist because
 | **F001 Client review of v1** | The whole v2 identity; removal of the circled word; new logo; palette study; sticky fix; this documentation | D015–D018, D020 |
 | **K08 WCAG 2.2 AAA criteria and measurements** | 7:1 colour values; 44px targets; two-tone focus ring; hidden context on links and buttons; one status region; heading order; the axe test method | D029, D030, D031, D032, D033 |
 | **F006 First phone test and audit** | Search that keeps its text; resize and keyboard rules; native 16px filters with whole-word labels; lines that break between items; one name for the agenda page; header that fits 320px | D034, D035, D036 |
+| **F008 Client request: more films, gallery motion** | Films that open out of their tile with no stretched posters or text; 31 films; bookmark back in the tile corner | D038, D039 |
+| **F009 Client review of the mobile version** | Slower unfold with gliding neighbours and grain veil; closing in place; English-friendly showtimes in every area; Palmes d'or and critics' classics seasons; dock filter that keeps its value | D040, D041 |
 | **F007 External accessibility review** | Full names for "FR", "EN" and the list counter; keyboard-visible filters; the AAA target and its exception list | D029–D034 |
 
 ## Where the grounding is thin
