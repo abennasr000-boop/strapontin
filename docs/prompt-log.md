@@ -11,7 +11,7 @@ The instructions the client (project owner) gave the AI design assistant, groupe
 | C2 | 16 Nov 2026 | Microsoft Clarity tracking tag | not logged | D027 |
 | C3 | 16 Nov 2026 | 20 critic-acclaimed art-house films added to the test catalogue | not logged | commit "Add 20 critic-acclaimed art-house films with screenings" |
 | C4 | 24 Nov 2026 | Google Analytics 4 tag | not logged | D028 |
-| C5 | 24 Nov – 1 Dec 2026 | Mobile audit, accessibility towards AAA, pull requests, documentation, this log by conversation | P10–P17 | F006, F007, K08, D029–D036, changelog, PRs #2 and #3 |
+| C5 | 24 Nov – 1 Dec 2026 | Mobile audit, accessibility towards AAA, documentation of decisions | P10–P12 | F006, F007, K08, D029–D036, changelog, PRs #2 and #3 |
 | C6 | 1 Dec 2026 | First version of this prompt log; F005 added | not logged | `prompt-log.md`, F005 |
 
 **Not logged** means the prompts were given in another conversation and were not available when this log was organised. Add them word for word if they can be recovered. The dates come from the commits.
@@ -172,20 +172,15 @@ Prompts not available; see the conversation index. What they produced is recorde
 
 ---
 
-# Conversation 5 · 24 November – 1 December 2026 · Mobile audit, accessibility, pull requests, documentation
+# Conversation 5 · 24 November – 1 December 2026 · Mobile audit, accessibility, documentation
 
-Everything the client sent in this conversation is quoted, including short requests.
+**Left out:** short operational requests (create a pull request, merge it, create and merge a pull request; they produced PRs #2 and #3), a question about whether Vercel deploys automatically (answered, no change), and the requests that built and trimmed this log.
 
 | # | Stage | What it asked for, in short | Recorded in |
 |---|---|---|---|
 | P10 | Audit | Full audit of navigation, content, presentation, interaction and mobile responsiveness; fix search lag, odd wrapping, labels like "tmrw"; plan, test, push | F006, D034, D035, D036, changelog |
 | P11 | Accessibility | Implement an external accessibility review (rated AA), going towards AAA | F007, K08, D029–D033, changelog |
-| P12 | Publishing | Create a pull request | PR #2 |
-| P13 | Publishing | Merge it | PR #2 merged into `main` |
-| P14 | Documentation | Log the changes and decisions in the repository, especially accessibility | K08, F007, D029–D036, changelog, CLAUDE.md |
-| P15 | Question | Is the Vercel site updated automatically? | Answer only (see below) |
-| P16 | Publishing | Create a pull request and merge it | PR #3 merged into `main` |
-| P17 | Documentation | Add all the prompts from this conversation to the prompt log, classified by conversation | this file |
+| P12 | Documentation | Log the changes and decisions in the repository, especially accessibility | K08, F007, D029–D036, changelog, CLAUDE.md |
 
 ---
 
@@ -234,23 +229,7 @@ axe-core reports no violations at AAA on every page and state. See F007, K08, D0
 
 ---
 
-## P12 · Pull request
-
-> create a pull request
-
-**Produced:** [PR #2](https://github.com/abennasr000-boop/strapontin/pull/2), with the audit fixes and the accessibility work.
-
----
-
-## P13 · Merge
-
-> merge it
-
-**Produced:** PR #2 squash-merged into `main`; Vercel deployed it.
-
----
-
-## P14 · Documentation of changes and decisions
+## P12 · Documentation of changes and decisions
 
 > log the changes we made and decisions taken in the repo as explanations and decisions, escpecially for accessibility updates
 
@@ -260,30 +239,3 @@ axe-core reports no violations at AAA on every page and state. See F007, K08, D0
 - pointers from D019, D022, D025 and F006;
 - README index and contribution matrix updated;
 - an accessibility rule in `CLAUDE.md`.
-
----
-
-## P15 · Question about the published site
-
-> so the vercel published site is also automatically updated ?
-
-**Produced:** an answer, no change.
-- Vercel is connected to the repository and built PR #2 successfully.
-- Pushes to `main` normally deploy to production, while other branches only get preview links.
-- The production deploy could not be confirmed from the assistant's environment; check the Vercel Deployments tab.
-
----
-
-## P16 · Pull request and merge
-
-> create a pull request and merge it
-
-**Produced:** [PR #3](https://github.com/abennasr000-boop/strapontin/pull/3), documentation only, squash-merged into `main`.
-
----
-
-## P17 · This log, by conversation
-
-> add all the prompts I sent you in this chat to the prompt log docs on the git and push ; classify it by conversation
-
-**Produced:** this file reorganised by conversation, with the conversation index, and P10–P17 added.
