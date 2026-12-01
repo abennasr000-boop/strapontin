@@ -2,6 +2,11 @@
 
 What changed in the prototype, newest first. Each line points to the records that explain why. Earlier history is in the decision records (D001–D028) and in git.
 
+## 1 Dec 2026 · Repository clean-up
+- Contributor rules now live in `CONTRIBUTING.md`; the run command is in the README.
+- Editor-specific files and meta tags removed; no visible change in a browser.
+- README no longer lists hosted preview links; pages are run locally.
+
 ## 24 Nov 2026 · Accessibility towards WCAG 2.2 AAA (PR #2, second commit)
 Trigger: external accessibility review rating the prototype AA (F007).
 - **Target:** AAA where it can be met, with a named exception list, checked with axe-core on every page and state (D029, K08).

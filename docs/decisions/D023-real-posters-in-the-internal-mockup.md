@@ -16,7 +16,7 @@ The catalogue now lists fifteen real films (title, director, year, running time,
 
 ## Risks / what would change our mind
 - **Rights are not cleared.** Do not publish this mockup publicly or present the posters as licensed.
-- The published review page (claude.ai artifact) blocks outside images, so it shows typographic tiles; the real posters are visible when the site is run locally.
+- The published review page blocks outside images, so it shows typographic tiles; the real posters are visible when the site is run locally.
 - Wikipedia poster files are about 250 px wide and look soft at large sizes.
 - Film facts were written from memory and should be checked before any external use.
 - Depends on an outside service at view time; offline, tiles fall back to typography.
