@@ -14,7 +14,7 @@ The instructions the client (project owner) gave the AI design assistant, groupe
 | C5 | 24 Nov – 1 Dec 2026 | Mobile audit, accessibility towards AAA, documentation of decisions | P10–P12 | F006, F007, K08, D029–D036, changelog, PRs #2 and #3 |
 | C6 | 1 Dec 2026 | First version of this prompt log; F005 added | not logged | `prompt-log.md`, F005 |
 | C7 | 1 Dec 2026 | More films, gallery motion, theatre page, legal page, site map | P19–P23 | F008, F009, F011, D038–D041, D048–D050, PR #6 |
-| C8 | 8 Dec 2026 | Research review and update plan; dark mode, red "Réserver", no "ce soir", Letterboxd mock; theatre branch merged | P24–P27 | K09, F010, D042–D047, D051, I003, `update-plan-2026-12-research.md`, PRs #8 and #9 |
+| C8 | 8 Dec 2026 | Research review and update plan; dark mode, red "Réserver", no "ce soir", Letterboxd mock; theatre branch merged | P24–P31 | K09, F010, D042–D047, D051, D052, I003, `update-plan-2026-12-research.md`, PRs #8–#11 |
 
 **Not logged** means the prompts were given in another conversation and were not available when this log was organised. Add them word for word if they can be recovered. The dates come from the commits.
 
@@ -555,4 +555,37 @@ The prompt then gave the executive summaries of research parts 1, 2, 3, 4, 6 and
 - play poster addresses fixed;
 - checks rerun;
 - PR #9.
+
+---
+
+## P28 · Update the site map
+
+> update the site map with the new features
+
+**Produced:** `docs/site-map.html` and its shareable page, showing the 8 Dec features marked "new". It was merged as PR #10.
+
+---
+
+## P29 · Push everything
+
+> yes, create the pull request and merge it and check for any earlier commits, I need everything pushed
+
+**Produced:**
+- PR #10 merged.
+- A check of every branch. `claude/awesome-planck-klpfre` held a text site map that was never merged: it was merged, refreshed (`docs/sitemap.md`) and pushed as PR #11.
+- The other branches' differences were older versions of files already updated on `main`.
+
+---
+
+## P30 · Header tools and date picker
+
+> just two more updates :
+>
+> * move the icons of langage, dark mode and list to the right of the top bar
+> * add an option for date choice : select date > opens a small calendar pop-up to select a specific day, if a day does not have any movie, it is not clickable.
+
+**Produced:**
+- language, dark mode and My list at the right end of the top bar;
+- "Choisir une date…" in the dock's "Quand" filter, opening a calendar where days with nothing to show are disabled;
+- D052, changelog, site maps, identity guide; axe-core: no violations.
 

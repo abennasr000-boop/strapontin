@@ -38,7 +38,8 @@ flowchart TD
   B --- B1
 
   subgraph Everywhere["On every page"]
-    N[Header: Cinéma · Théâtre · Agenda · Salles · FR/EN · dark mode on desktop · Ma liste]
+    N[Header: Cinéma · Théâtre · Agenda · Salles, then at the right end FR/EN · dark mode on desktop · Ma liste]
+    CAL[Calendar pop-up: pick a day; days with nothing showing are disabled]
     D[Ma liste drawer: saved films and plays, followed venues and seasons, Letterboxd watchlist now showing, dark mode on phones]
     K[Dock: search films, plays, people, countries, seasons, venues; day · time · area · version or surtitles; gallery ⇄ list<br/>hidden on booking]
     LB[Letterboxd link dialog, mock]
@@ -64,7 +65,8 @@ flowchart TD
 
 ## Overlays and global elements (no URL of their own)
 
-- **Header:** logo → `#home`; nav (Cinéma, Théâtre, Agenda, Salles); FR/EN; dark mode switch (desktop); **Ma liste** button.
+- **Header:** logo → `#home` and nav (Cinéma, Théâtre, Agenda, Salles) on the left; at the right end FR/EN, the dark mode switch (desktop) and the **Ma liste** button.
+- **Calendar pop-up** (dialog, D052): opened from the dock's "Choisir une date…".
 - **Ma liste drawer** (dialog):
   - To see (saved films and plays);
   - followed venues and seasons;
@@ -72,7 +74,7 @@ flowchart TD
   - "Affichage" dark mode switch.
 - **Dock** (bottom centre, all pages except booking):
   - search with autocomplete, grouped Films/Plays · Seasons · Venues, up to 9 results. It matches title, director or playwright, cast and country.
-  - filters *Quand* (today, tomorrow, weekend, 7 days), *Heure* (any time, in the next 2 hours, morning, afternoon, evening), *Quartier*, *Version* (or *Surtitres* on the theatre page);
+  - filters *Quand* (today, tomorrow, weekend, 7 days, or "Choisir une date…", which opens a calendar where days with nothing to show under the other filters are disabled), *Heure* (any time, in the next 2 hours, morning, afternoon, evening), *Quartier*, *Version* (or *Surtitres* on the theatre page);
   - gallery/list switch.
 - **Letterboxd link dialog** (mock, D046): what is read, nothing posted, equal "Annuler" / "Relier (démo)".
 - **Cookie banner** and "Gérer les cookies": Clarity (D027) and GA4 (D028) load only after acceptance.

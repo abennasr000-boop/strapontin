@@ -82,3 +82,4 @@ Client and team reviews are logged in `feedback/`; the client's prompts, word fo
 | D049 | Header with four destinations: Cinéma, Théâtre, Agenda, Salles | Accepted; refines D036 |
 | D050 | One legal information page | Accepted for the prototype; publisher details to complete |
 | D051 | Theatre branch merged into the main site; the opened card's poster column sized from its height | Accepted |
+| D052 | Header tools on the right; a calendar to pick a specific day | Accepted; **untested** |
