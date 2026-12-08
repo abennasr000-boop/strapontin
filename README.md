@@ -8,7 +8,7 @@ Discovery and booking for the independent cinemas and pocket theatres of Paris. 
 | Brand identity guide (current, v3) | `site/identity.html` |
 | Earlier versions | `site/archive/` |
 | Original Lovable prototype (v0) | https://pocket-stage-passport.lovable.app/ |
-| Site map of the prototype | `docs/site-map.html` |
+| Site map of the prototype | `docs/site-map.html` (visual), `docs/sitemap.md` (text, every route) |
 | Why things are the way they are | `docs/` (start with `docs/README.md`) |
 | Research review and update plan (Dec 2026) | `docs/update-plan-2026-12-research.md` |
 | The client's prompts, word for word, by conversation | `docs/prompt-log.md` |
