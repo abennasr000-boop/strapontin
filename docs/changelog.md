@@ -2,6 +2,19 @@
 
 What changed in the prototype, newest first. Each line points to the records that explain why. Earlier history is in the decision records (D001–D028) and in git.
 
+## 8 Dec 2026 · Site map updated
+- `docs/site-map.html`, and its shareable page, now shows the 8 Dec features, each marked "new":
+  - the time filter;
+  - the Letterboxd mock (tiles, opened film, My list, linking dialog);
+  - dark mode;
+  - plain-word facts and sold-out pages;
+  - the new summary and payment steps;
+  - legal page additions;
+  - address and métro on venue cards;
+  - country search;
+  - filters carried into film pages.
+- Season count corrected to 7.
+
 ## 8 Dec 2026 · Theatre page merged back into the site
 Trigger: the client noticed the plays had disappeared. They never had: the theatre work of 1 Dec (now D048–D050, F011) was committed after its pull request was merged, and never reached `main`. This entry merges it with the 8 Dec update (D051).
 - **Theatre is back:** 14 plays at three theatres, at `#theatre` and `#piece-…`, with the 8 Dec features:
