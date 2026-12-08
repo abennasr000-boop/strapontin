@@ -1,6 +1,6 @@
 # D026 · The test catalogue is films only, every title with a poster
 
-**Status:** Accepted for the current test; to revisit. Extended by D037 and D039 to 44 films (1 Dec 2026)
+**Status:** Accepted for the current test; to revisit. Extended by D037 and D039 to 44 films (1 Dec 2026). The films-only scope is superseded by D048: theatre returns with public-domain artwork (1 Dec 2026)
 **Date:** 14 Nov 2026
 
 ## Context
@@ -19,3 +19,6 @@ The test catalogue contains fifteen real films, all with a poster found on Wikip
 
 ## Research update (8 Dec 2026)
 **For when theatre returns.** K09 part 1 sampled theatre routes. Théâtre de la Huchette showed a €0.99 per-ticket fee, non-exchangeable tickets and ID rules. Billet Réduc' distinguished a customer's change from an organiser's cancellation. These rules must be written out the same way for plays (D045, D047).
+
+## Update (8 Dec 2026, merge)
+Theatre has returned (D048, merged by D051). The plays use the plain-word rules (D045) and the checkout (D047). D050's terms include the late-arrival rule for theatres.

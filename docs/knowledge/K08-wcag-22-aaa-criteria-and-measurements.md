@@ -51,6 +51,11 @@ Other measurements:
 - **Found:** `scrollable-region-focusable` on the booking step bar in phone emulation. It was there before; the bar scrolled sideways with only disabled buttons inside. It now wraps.
 - **After the fix:** no violations.
 
+## Automated results (1 Dec 2026, theatre and legal pages)
+- **Scope:** both galleries, all 44 film and 14 play pages, the legal page and theatre bookings with the seat map.
+- **Found:** `aria-allowed-attr` on the seat-map legend, whose "your choice" sample carried `aria-pressed` on a plain `span`. It is the first time a numbered-seat map was reachable (D042).
+- **Fixed:** the sample now uses a class, and the three samples are hidden from assistive technology, since the words beside them carry the meaning. No violations after the fix.
+
 ## Dark mode colours (8 Dec 2026, D044)
 Dark backgrounds: paper #1B1416, paper-2 #251C1E, paper-3 #30262A.
 
@@ -84,7 +89,17 @@ Orangeade #9C2B0B against the dark paper is 2.39:1. That is acceptable for butto
   - the theme switch keeps focus after a press.
 - **Phone dock:** the four filters fit without being cut, each at least 44px wide, at 320–414px, in French and English, for every combination of values.
 
-## Limits
+## Automated results (8 Dec 2026, after merging the theatre page, D051)
+- **Method:** same as above, 378 runs. It added to the 8 Dec scope:
+  - the theatre gallery (opened play, filters set, list view);
+  - a theatre venue and the "Grand Siècle" season;
+  - all five legal sections and the old `#infos-cgv` address;
+  - a theatre booking on the seat map and its summary;
+  - all 44 film and 14 play pages.
+- **Result:** no violations.
+- **Layout check (not axe):** every tile in both galleries opened at 800, 1024, 1280, 1440 and 1920 px. No ticket, button or bookmark of the opened card is covered by a neighbouring tile. Before the D051 fix, the Médée and Lorenzaccio cards failed this check.
+- **Phone dock on the theatre page:** four filters, uncut, at 320–360 px in English with every combination of values.
+
 - No test with VoiceOver, TalkBack or NVDA, and no test on real devices.
 - The seat map (26px seats) does not meet 2.5.5; see D033.
 - Contrast of text over poster photographs cannot be measured automatically. The dark gradient behind tile text is our judgement, not a measurement.

@@ -19,6 +19,8 @@ Read across: a source, and the concrete things in the product that exist because
 | **F009 Client review of the mobile version** | Slower unfold with gliding neighbours and grain veil; closing in place; English-friendly showtimes in every area; Palmes d'or and critics' classics seasons; dock filter that keeps its value | D040, D041 |
 | **K09 Team research (parts 1, 2, 3, 4, 6, 8)** | Separate day and time filters with "dans les 2 heures"; filters carried to the film page; price line by fare; version legend in words; Paris time; access and entry proof in the summary; address and métro on the Venues list; sold-out state with alternatives; country in search; no pre-selected payment; separate card area; help on payment; seller and next steps; legal page. Also a research update on 16 earlier decisions (see K09) | D042, D045, D047; updates to D003–D013, D019, D021, D023, D025, D026, D034 |
 | **F010 Client requests, 8 Dec 2026** | No "ce soir" date; "Réserver" orangeade at rest; dark mode; Letterboxd mock | D042, D043, D044, D046 |
+| **F011 Client request: theatre and legal pages** | Theatre gallery on the same engine with public-domain posters; four-destination header that fits 320 px; legal information page; seat-map legend fix | D048, D049, D050 |
+| **K09 part 4 (R27) and the merge of 8 Dec** | Opened card's poster column sized from its height, so large artwork no longer covers the text and Réserver | D051 |
 | **F007 External accessibility review** | Full names for "FR", "EN" and the list counter; keyboard-visible filters; the AAA target and its exception list | D029–D034 |
 
 ## Where the grounding is thin

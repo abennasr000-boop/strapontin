@@ -2,6 +2,22 @@
 
 What changed in the prototype, newest first. Each line points to the records that explain why. Earlier history is in the decision records (D001–D028) and in git.
 
+## 8 Dec 2026 · Theatre page merged back into the site
+Trigger: the client noticed the plays had disappeared. They never had: the theatre work of 1 Dec (now D048–D050, F011) was committed after its pull request was merged, and never reached `main`. This entry merges it with the 8 Dec update (D051).
+- **Theatre is back:** 14 plays at three theatres, at `#theatre` and `#piece-…`, with the 8 Dec features:
+  - the time filter;
+  - the orangeade "Réserver";
+  - dark mode;
+  - plain-word facts (a version line for plays: "Jouée en français", English surtitles);
+  - sold-out performances;
+  - the new checkout.
+  Letterboxd is a film service, so plays show no Letterboxd marks.
+- **Header:** Cinéma · Théâtre · Agenda · Salles (D049), plus the dark mode switch on desktop (D044).
+- **One legal page:** the 1 Dec page (D050: legal notice, terms, privacy and cookies, accessibility, credits) replaces the 8 Dec summary page. The 8 Dec additions moved into it: the seller, what is not refunded, the theme setting, Letterboxd. Old `#infos-…` links still work.
+- **Bug fixed (research R27):** in an opened film or play on desktop, the poster column took the width of the image file. Large images (the Mucha posters) pushed the text and "Réserver" under the next tile. The column is now sized from the card's height at 2:3. This is the "poster covers Réserver" bug from K09 part 4 (D051).
+- **Posters:** seven play images pointed to `thumb.wikimedia.org`, which did not load; they now use Wikimedia's standard image address. An image that fails to load leaves the coloured tile instead of a broken-image box.
+- **Records renumbered:** the 1 Dec theatre records were D042–D044 and F010, which clashed with the 8 Dec records, so they are now D048–D050 and F011. In the prompt log, conversations are now in date order: the 1 Dec conversation keeps C7 (P19–P23), and the 8 Dec one becomes C8 (P24–P27).
+
 ## 8 Dec 2026 · Research review, dark mode, Letterboxd mock, checkout trust
 Trigger: the team's research summaries (K09) and the client's requests (F010). Review and plan: `update-plan-2026-12-research.md`.
 - **Filters:**
@@ -36,6 +52,22 @@ Trigger: the team's research summaries (K09) and the client's requests (F010). R
 - **Not reproduced:** the film pop-up bug reported in K09 part 4 (all 28 tiles showing today, six desktop widths).
 - **Documentation:** K09, F010, D042–D047, I003, and research updates appended to 16 earlier decisions; the identity guide's ticket, dock and header notes.
 - **Checks:** axe-core 4.10.2, 260 runs (FR/EN, light/dark, desktop/phone, every page and state, 44 film pages): no violations after the two fixes above (K08).
+## 1 Dec 2026 · Theatre page, legal page, header with four destinations
+Trigger: client request (F011).
+- **Theatre (D048):**
+  - `#theatre` is the same gallery, filters, motion, detail page and booking as cinema, for 14 classic plays at three fictional theatres;
+  - public-domain posters and illustrations from Wikimedia Commons (Mucha, Jarry, period engravings);
+  - wording follows the art form (performances, theatres, surtitles);
+  - two seasons and two after-show talks.
+- **Header (D049):** Cinéma · Théâtre · Agenda · Salles. Below 560 px Agenda moves to the footer and the end of each gallery. It fits from 320 px, in French and English.
+- **Legal information (D050):** legal notice, terms of sale, privacy and cookies, accessibility statement and poster credits, on one page linked from the footer.
+- **Seat map legend:** the "your choice" sample no longer misuses `aria-pressed` (axe `aria-allowed-attr`). It is first reachable now that theatres have numbered seats.
+- **Footer:** links to all four destinations and all five legal sections; two columns on phones.
+- **Site map:** `docs/site-map.html`, also published as a shareable page: https://claude.ai/artifact/3QUjtXx8REbp3yTK218Lhy (private until shared).
+- **Checks:**
+  - axe-core with WCAG A/AA/AAA and best practice, in French and English, phone and desktop: both galleries (open, list, search, My list), all 44 film and 14 play pages, six seasons, agenda, venues, both bookings including the seat map, the five legal sections and the cookie banner. No violations after the legend fix.
+  - Header measured from 320 to 1280 px: no horizontal scroll.
+  - Open and close motion checked frame by frame on the theatre gallery.
 
 ## 1 Dec 2026 · Softer gallery motion, filter fix, programme spread (second round)
 Trigger: client review of the mobile version (F009).
