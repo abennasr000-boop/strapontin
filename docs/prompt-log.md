@@ -13,7 +13,8 @@ The instructions the client (project owner) gave the AI design assistant, groupe
 | C4 | 24 Nov – 1 Dec 2026 | Google Analytics 4 tag, consent banner fix | P13–P18 | D028, PR #1 |
 | C5 | 24 Nov – 1 Dec 2026 | Mobile audit, accessibility towards AAA, documentation of decisions | P10–P12 | F006, F007, K08, D029–D036, changelog, PRs #2 and #3 |
 | C6 | 1 Dec 2026 | First version of this prompt log; F005 added | not logged | `prompt-log.md`, F005 |
-| C7 | 8 Dec 2026 | Research review and update plan; dark mode, red "Réserver", no "ce soir", Letterboxd mock | P19 | K09, F010, D042–D047, I003, `update-plan-2026-12-research.md` |
+| C7 | 1 Dec 2026 | More films, gallery motion, theatre page, legal page, site map | P19–P23 | F008, F009, F011, D038–D041, D048–D050, PR #6 |
+| C8 | 8 Dec 2026 | Research review and update plan; dark mode, red "Réserver", no "ce soir", Letterboxd mock; theatre branch merged | P24–P27 | K09, F010, D042–D047, D051, I003, `update-plan-2026-12-research.md`, PRs #8 and #9 |
 
 **Not logged** means the prompts were given in another conversation and were not available when this log was organised. Add them word for word if they can be recovered. The dates come from the commits.
 
@@ -327,15 +328,67 @@ axe-core reports no violations at AAA on every page and state. See F007, K08, D0
 
 ---
 
-# Conversation 7 · 8 December 2026 · Research review, update plan, direct changes
+# Conversation 7 · 1 December 2026 · More films, gallery motion, theatre and legal pages
 
 | # | Stage | What it asked for, in short | Recorded in |
 |---|---|---|---|
-| P19 | Research and changes | Compile the research summaries without repeats, review the site against them, plan the update and complete the justifications. Remove "tonight", add dark mode, make "Réserver" always red, add a mock Letterboxd API | K09, F010, D042–D047, I003, `update-plan-2026-12-research.md` |
+| P19 | Content and motion | 16 more acclaimed films with posters; test on mobile; the gallery should open without popping | F008, D038, D039 |
+| P20 | Delivery | Open a pull request and push | PR #6 |
+| P21 | Review | Check posters; spread films across filters; fix the black-triangle filter; slower unfold with a grain fade | F009, D040, D041 |
+| P22 | Delivery | Merge the pull request | PR #6 (merged with main's D037) |
+| P23 | Theatre and legal | Theatre page on the same logic, fitting the header; classic theatre posters; legal page; test mobile first; push; shareable site map | F011, D048–D050 |
 
 ---
 
-## P19 · Research summaries, review, plan and direct changes
+## P19 · More films, and a gallery that opens without popping
+
+> Add 16 more critique-acclaimed movies with posters to have interesting quantity of content THEN make a test on the current version for mobile, you will see that when a movie is opened in the gallery view the animation isn't so nice, I think we could a better feeling of it opening up amongst the others shrinking without the feeling of it popping. if you identify any other problems, fix them, or else focus on finding a solution to this design problem
+
+**Produced:** 16 films (D039); a new open and close motion with no stretched posters or text (D038); the bookmark back in the tile corner and a booking step bar that wraps (F008).
+
+---
+
+## P20 · Pull request
+
+> open a PR for this and push it
+
+**Produced:** PR #6.
+
+---
+
+## P21 · Review of the mobile version
+
+> I checked the new mobile version, it is better, double check for any missing poster if no poster available it's better to remove the movie. then Make sure that for the movies we have the searchable results are logically spread across tags to allow for a realistic test browsing. Also there is a small bug on the search bar on mobile once a category is selected it does a weird thing where the filter has a sort of black triangle and does not show the filtered for value. Also I prefer the new animation indeed, but it still feels a bit jumpy on mobile, i think it might be good to make it a little bit slower to unfold with maybe a slight grain fade on surrounding picture that wouldn't make it dash into an open space but move towards it elegantly
+
+**Produced:** every poster checked, Atlantique's link fixed, no film removed; English-friendly showtimes in every area, new seasons and events (D041); the filter hover fix; a slower unfold, gliding neighbours, a grain veil, and closing in place (D040). See F009.
+
+---
+
+## P22 · Merge
+
+> merge the PR
+
+**Produced:** main had moved on (20 films, D037). Both catalogues were combined into 44 films, every poster was checked, our records were renumbered D038–D041, and PR #6 was merged.
+
+---
+
+## P23 · Theatre page, legal page, site map
+
+> all good I tested it and it's validated, make theatre page now following the same logic and make sure it sits well in the heading, maybe you will have to move some elements around or to hide one of the current heading elements to have enough space. pull in some classic theatre posters shouldn't be too complicated, also add a legal mentions page for a full functional prototype. test everything priveleging mobile but this should be easy since you have all the stucture ready in the movie page now, then you can push and create a pro and easy to read full site map in a diagram ready to share
+
+**Produced:** the theatre page with public-domain posters (D048); a header with four destinations that fits from 320 px (D049); the legal information page (D050); a seat-map legend fix; a shareable site map. See F011.
+
+---
+
+# Conversation 8 · 8 December 2026 · Research review, update plan, direct changes
+
+| # | Stage | What it asked for, in short | Recorded in |
+|---|---|---|---|
+| P24 | Research and changes | Compile the research summaries without repeats, review the site against them, plan the update and complete the justifications. Remove "tonight", add dark mode, make "Réserver" always red, add a mock Letterboxd API | K09, F010, D042–D047, I003, `update-plan-2026-12-research.md` |
+
+---
+
+## P24 · Research summaries, review, plan and direct changes
 
 > a lot of market and user research has been conducted about the project. I have executive summaries containing the key points that we need to improve based on the research that has been conducted. I need you to read through the exec summaries I will give you, compile the feedback in order to have a clear list of the recommendations and avoid recurrent elements. then, review the current website against the compiled feedbacks to validate which are obsolete and which are legitimate for implementation. then, the goal is to structure a clear update plan in order to from one side improve the website based on the research and on the other side, have a clear completion of the design justifications file (including old decisions, in the light of these reports) that way I can have a clean website and a clear tracing of why it is good the way it is.
 > apart from that, I have direct changes that need to be made as well :
@@ -471,4 +524,35 @@ The prompt then gave the executive summaries of research parts 1, 2, 3, 4, 6 and
 - a separate time filter in place of "ce soir", the orangeade "Réserver" stub, dark mode and the Letterboxd mock;
 - plain-word facts, a sold-out state, and checkout trust changes;
 - axe-core: no violations in 260 runs.
+
+---
+
+## P25 · Pull request and merge
+
+> create a pull request and merge it
+
+**Produced:** PR #8, merged into `main`.
+
+---
+
+## P26 · Where did the theatre plays go?
+
+> at some point, we made an update that added theatre plays in the website, I don't see it anymore, do you know if you changed that now or where that was lost
+
+**Produced:** the diagnosis. The theatre work of P23 (commit `535bb6c`) was made on its branch after PR #6 had merged and was never opened as a pull request, so it never reached `main`. Nothing removed it.
+
+---
+
+## P27 · Merge the theatre work
+
+> yes, merge it and open the pull request
+
+**Produced:**
+- the theatre branch merged with the 8 Dec update;
+- its records renumbered (D048–D050, F011; its conversation stays C7, this one becomes C8);
+- one legal page;
+- the opened-card poster bug fixed (D051);
+- play poster addresses fixed;
+- checks rerun;
+- PR #9.
 

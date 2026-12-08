@@ -56,7 +56,7 @@ Client and team reviews are logged in `feedback/`; the client's prompts, word fo
 | D023 | Real film posters in the internal mockup | Internal review only; **rights not cleared** |
 | D024 | Home gallery layout: mosaic, drift or accordion | Decided: Mosaïque, built; motion revised by D038 |
 | D025 | Search and filters in a floating dock at the bottom centre | Accepted; refined by D034, D035; first phone test F006 |
-| D026 | Test catalogue is films only, every title with a poster | Accepted for the test; theatre to return; extended by D037 and D039 (44 films) |
+| D026 | Test catalogue is films only, every title with a poster | Films extended by D037 and D039 (44 films); films-only scope superseded by D042 |
 | D027 | Microsoft Clarity tracking tag kept on the prototype | Accepted for the test; loads only after cookie consent |
 | D028 | Google Analytics 4 tag on the prototype | Accepted for the test; loads only after cookie consent |
 | D029 | Accessibility target: WCAG 2.2 AAA where it can be met, with named exceptions | Accepted; automated checks only |
@@ -66,7 +66,7 @@ Client and team reviews are logged in `feedback/`; the client's prompts, word fo
 | D033 | Targets of at least 44 × 44 px | Accepted; seat map excepted |
 | D034 | Dock filters: native selects under a visible label, and their wording | Accepted |
 | D035 | Phone performance rules: what may re-render, what is too costly | Accepted; **not yet confirmed on real devices** |
-| D036 | Interface wording and the header on narrow phones | Accepted |
+| D036 | Interface wording and the header on narrow phones | Accepted; header refined by D043 |
 | D037 | Catalogue extended to 35 films; Wikipedia poster limit confirmed | Accepted for the test |
 | D038 | Gallery motion: a film opens out of its tile, nothing is stretched | Accepted; refined by D040 |
 | D039 | The test catalogue grows to 44 films (16 added, merged with D037) | Accepted for the test; extends D026 and D037 |
@@ -78,3 +78,7 @@ Client and team reviews are logged in `feedback/`; the client's prompts, word fo
 | D045 | Practical facts in plain words: prices, versions, access, entry, Paris time, sold out | Accepted; **untested** |
 | D046 | Letterboxd as a mock: watchlist, ratings, friends | Accepted as a mock; **real feasibility unchecked** |
 | D047 | Checkout trust: no default payment method, card area, help, seller, next steps, legal pages | Accepted; to be tested (K09 part 4 protocol) |
+| D048 | A theatre page built on the cinema gallery | Accepted for the test; supersedes D026's films-only scope |
+| D049 | Header with four destinations: Cinéma, Théâtre, Agenda, Salles | Accepted; refines D036 |
+| D050 | One legal information page | Accepted for the prototype; publisher details to complete |
+| D051 | Theatre branch merged into the main site; the opened card's poster column sized from its height | Accepted |

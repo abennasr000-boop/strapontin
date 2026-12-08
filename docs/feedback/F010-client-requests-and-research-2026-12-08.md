@@ -19,3 +19,6 @@
 - `docs/update-plan-2026-12-research.md`: the compiled list (R01–R29), the review and the plan.
 - D042 (separate day and time filters, no "ce soir"), D043 ("Réserver" orangeade at rest), D044 (dark mode), D045 (practical facts in plain words), D046 (Letterboxd mock), D047 (checkout trust and legal pages), I003 (AI concierge, later).
 - Research updates appended to the earlier decisions listed in K09.
+
+## Update (8 Dec 2026, later the same day)
+The film pop-up bug did exist. It shows with large poster files, which the theatre plays have and the films do not. It is fixed in D051.

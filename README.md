@@ -8,6 +8,7 @@ Discovery and booking for the independent cinemas and pocket theatres of Paris. 
 | Brand identity guide (current, v3) | `site/identity.html` |
 | Earlier versions | `site/archive/` |
 | Original Lovable prototype (v0) | https://pocket-stage-passport.lovable.app/ |
+| Site map of the prototype | `docs/site-map.html` |
 | Why things are the way they are | `docs/` (start with `docs/README.md`) |
 | Research review and update plan (Dec 2026) | `docs/update-plan-2026-12-research.md` |
 | The client's prompts, word for word, by conversation | `docs/prompt-log.md` |
@@ -32,3 +33,4 @@ Then open http://localhost:4173. Both pages are single self-contained HTML files
 - v3: the home page is a filterable poster gallery with a list view (D021); identity follows the grid-sheet reference (D022).
 - The mockup shows real film posters looked up on Wikipedia when you run it locally. They are for internal review only, are not stored here, and their rights are not cleared (D023). The published page shows typographic tiles instead.
 - Venues, showtimes and prices are fictional. Payment is simulated. Nothing has been tested with users yet.
+- 1 December 2026: 44 films and a theatre page with 14 classic plays and public-domain posters (D048); a legal information page (D050). (Merged into the main site on 8 Dec 2026; see D051.) See `docs/changelog.md`.

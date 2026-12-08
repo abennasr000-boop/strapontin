@@ -1,6 +1,6 @@
 # D036 · Interface wording: one name per place, whole words, each language's own typography; header on narrow phones
 
-**Status:** Accepted
+**Status:** Accepted. The header part is refined by D049 (four destinations, 1 Dec 2026), and D044 keeps the dark mode switch out of the phone header (8 Dec 2026)
 **Date:** 24 Nov 2026
 
 ## Context

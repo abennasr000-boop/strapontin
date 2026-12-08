@@ -110,7 +110,7 @@ Repeats are merged; the "Parts" column shows how often each point came up. A poi
 | R24 | Already met | List, follows, carnet, no account (D011). | Alerts are still not built (D011 risk). | D011 |
 | R25 | Already met | "Plein tarif TTC sans frais" on the home page, every price, the footer and every booking step. | D009's original header strip no longer exists (since v3); recorded in D009. | D009, D021 |
 | R26 | Already met | Choisir une séance, Réserver, Payer, Continuer. | — | D007 |
-| R27 | Not reproducible | — | All 28 tiles showing today, opened at 800, 1024, 1180, 1366, 1440 and 1920 px: no control covered or off-screen. Likely fixed by D038 (1 Dec). Kept on the test checklist. | F010, D038 |
+| R27 | Built (found on the second try) | — | At first not reproducible with film posters (28 tiles, six widths). Reproduced with the theatre's large poster files once the theatre page was merged: the opened card's poster column took the image file's width and pushed the text and "Réserver" under the next tile. The column is now sized from the card's height. | F010, D051 |
 | R28 | Planned | — | See section 4. | — |
 | R29 | Out of scope | — | Logged as an idea with its guardrails. | I003 |
 | U1 | Built | — | See R01. | D042 |
@@ -121,8 +121,7 @@ Repeats are merged; the "Parts" column shows how often each point came up. A poi
 **Summary:** of the 29 recommendations:
 - 9 were already met;
 - 5 were already met and had a small gap closed (R02, R03, R08, R12, R16);
-- 11 were partly met or missing, and are now built;
-- 1 could not be reproduced (R27);
+- 12 were partly met or missing, and are now built (R27 included: see D051);
 - 1 is deferred for a stated reason (R04);
 - 1 is planned (R28, the test);
 - 1 is out of scope (R29).
@@ -162,11 +161,11 @@ The project's justification system is `docs/` (D020). Completed as follows:
 3. **Old decisions:** a dated "Research update (8 Dec 2026)" section appended to each decision the research confirms or challenges. Nothing rewritten (D020). Appended to D003, D005, D006, D007, D008, D009, D010, D011, D012, D013, D019, D021, D023, D025, D026, D034.
 4. **A gap in the record, closed:** D009's header strip had silently disappeared in v3; D009 now says where its promises live.
 5. **Ideas:** I002 marked "built as a mock (D046)"; I003 added (AI concierge).
-6. **Indexes:** `docs/README.md`, `ideas/README.md`, `contribution-matrix.md` (K09 and F010 rows, thin-grounding notes), `changelog.md`, `prompt-log.md` (Conversation 7), K08 (results of 8 Dec).
+6. **Indexes:** `docs/README.md`, `ideas/README.md`, `contribution-matrix.md` (K09 and F010 rows, thin-grounding notes), `changelog.md`, `prompt-log.md` (Conversation 8), K08 (results of 8 Dec).
 
 ### Track C · Validation (to run)
 1. **Part 4 checkout test:** three people book two tickets without help. Afterwards ask (a) what is the total, (b) can they get a refund, (c) where their card number goes, then a confidence score from 1 to 5. Pass if at least 2 of 3 answer all three correctly and score 4–5. Mobile and desktop.
 2. **Two ways in (R01):** task A, "find *Perfect Days* this week, evening, in VO". Task B, "something starting within two hours in the 5e or 6e". Measure time to the first bookable ticket. Note whether people find the time filter without prompting.
 3. **Personal tools vs crowd cues (R11):** with and without the Letterboxd lines. Does it change which film people open? Do they find it clutter? Also check that "Camille +1" reads as a friend, not a crowd.
-4. **Leftovers from earlier records:** the D016/D021 first-click test, the D025 dock discoverability test, and R27 (film pop-up) on real desktop browsers.
+4. **Leftovers from earlier records:** the D016/D021 first-click test, the D025 dock discoverability test, and R27 (opened card, now fixed in D051) on real desktop browsers.
 5. **Dark mode on real phones:** poster edges, the dock over posters, and native pickers.
