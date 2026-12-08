@@ -130,7 +130,7 @@ code{font:500 12.5px/1.3 var(--mono);color:var(--accent-t);overflow-wrap:anywher
 
    <div class="col" aria-label="Cinéma">
     <div class="node dest c"><p class="lab">Home</p><h2>Cinéma</h2><code>#home</code>
-     <ul><li>Poster gallery or list</li><li>Filters: day, area, version</li><li><span class="new">new</span>Time filter: in the next 2 hours, morning, afternoon, evening (no more "ce soir")</li><li>A film opens in place, others shrink, with the price line and sold-out times</li><li><span class="new">new</span>Letterboxd: one quiet line per poster once linked; rating and friends when opened</li><li>Surprise me</li></ul></div>
+     <ul><li>Poster gallery or list</li><li>Filters: day (<span class="new">new</span>or a date from a calendar), area, version</li><li><span class="new">new</span>Time filter: in the next 2 hours, morning, afternoon, evening (no more "ce soir")</li><li>A film opens in place, others shrink, with the price line and sold-out times</li><li><span class="new">new</span>Letterboxd: one quiet line per poster once linked; rating and friends when opened</li><li>Surprise me</li></ul></div>
     <div class="node c"><span class="count">44 films</span><h3>Film page</h3><code>#film-{film}</code>
      <ul><li>Synopsis, award, running time</li><li>Showtimes by cinema and day, in Paris time</li><li>Version, time of day, wheelchair access, carried over from the gallery’s filters</li><li><span class="new">new</span>Version codes in words, price line, "Complet" with other times</li><li><span class="new">new</span>Letterboxd block: watchlist, rating, friends</li></ul></div>
     <p class="to" style="margin-top:12px"><b aria-hidden="true">↓</b>any showtime leads to booking</p>
@@ -138,7 +138,7 @@ code{font:500 12.5px/1.3 var(--mono);color:var(--accent-t);overflow-wrap:anywher
 
    <div class="col" aria-label="Théâtre">
     <div class="node dest t"><p class="lab">Gallery</p><h2>Théâtre</h2><code>#theatre</code>
-     <ul><li>Same gallery and list view</li><li>Filters: day, <span class="new">new</span>time, area, surtitles</li><li>Public-domain posters</li><li>No Letterboxd: films only</li></ul></div>
+     <ul><li>Same gallery and list view</li><li>Filters: day or calendar date, <span class="new">new</span>time, area, surtitles</li><li>Public-domain posters</li><li>No Letterboxd: films only</li></ul></div>
     <div class="node t"><span class="count">14 plays</span><h3>Play page</h3><code>#piece-{play}</code>
      <ul><li>Playwright, genre, poster credit</li><li>Performances by theatre and day</li><li>English surtitles filter</li><li><span class="new">new</span>"Jouée en français" line, price line, sold-out state</li></ul></div>
     <p class="to" style="margin-top:12px"><b aria-hidden="true">↓</b>any performance leads to booking</p>
@@ -190,8 +190,8 @@ code{font:500 12.5px/1.3 var(--mono);color:var(--accent-t);overflow-wrap:anywher
  <section class="global" aria-labelledby="gl-h">
   <h2 id="gl-h">On every page</h2>
   <div class="gl">
-   <div class="node"><h3>Header</h3><p>Cinéma, Théâtre, Agenda, Salles. Language FR / EN. My list with its counter. <span class="new">new</span>Dark mode switch on desktop. Below 560 px Agenda moves to the footer.</p></div>
-   <div class="node"><h3>Floating dock</h3><p>Search with suggestions for films and plays (by title, director, playwright, cast or <span class="new">new</span>country), seasons and venues. On the galleries: day, <span class="new">new</span>time, area and version filters, list or gallery view, surprise me.</p></div>
+   <div class="node"><h3>Header</h3><p>Cinéma, Théâtre, Agenda, Salles on the left; <span class="new">new</span>language FR / EN, dark mode and My list at the right end. Dark mode switch on desktop only. Below 560 px Agenda moves to the footer.</p></div>
+   <div class="node"><h3>Floating dock</h3><p>Search with suggestions for films and plays (by title, director, playwright, cast or <span class="new">new</span>country), seasons and venues. On the galleries: day, <span class="new">new</span>time, area and version filters; <span class="new">new</span>"Choisir une date…" opens a calendar where days with nothing showing cannot be picked; list or gallery view, surprise me.</p></div>
    <div class="node"><h3>My list</h3><p>Saved films and plays, followed venues and seasons, with their next showtime. No account. <span class="new">new</span>Letterboxd section: your watchlist now showing, link or unlink. <span class="new">new</span>Dark mode switch on phones.</p></div>
    <div class="node"><h3><span class="new">new</span>Letterboxd link (mock)</h3><p>A dialog says what is read and that nothing is posted. "Annuler" and "Relier" carry equal weight. Demo account and friends; no real connection.</p></div>
    <div class="node"><h3><span class="new">new</span>Dark mode</h3><p>Follows the system setting until the visitor chooses. Same colours at night, every text at 7:1 contrast.</p></div>

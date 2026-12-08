@@ -2,6 +2,18 @@
 
 What changed in the prototype, newest first. Each line points to the records that explain why. Earlier history is in the decision records (D001–D028) and in git.
 
+## 8 Dec 2026 · Header tools on the right, date picker
+Trigger: client request (D052).
+- **Header:** language, dark mode and My list now sit at the right end of the top bar on desktop too.
+- **Pick a date:**
+  - "Choisir une date…" in the dock's "Quand" filter opens a calendar of the programme's 7 days;
+  - a day with nothing to show under the other filters is disabled and says why;
+  - the picked date shows in the filter and the page title.
+- **Checks:**
+  - axe-core, 64 runs (FR/EN, light/dark, desktop/phone; cinema and theatre; home, calendar, calendar with restrictive filters, picked date): no violations;
+  - the dock still fits from 320 px;
+  - every enabled day was verified to return results.
+
 ## 8 Dec 2026 · Site map updated
 - `docs/sitemap.md`, a text site map listing every route, written on 1 Dec on a branch that was never merged (`claude/awesome-planck-klpfre`), is merged and refreshed: theatre, legal page, new filters, Letterboxd, 44 films, 14 plays, 7 venues, 7 seasons.
 - `docs/site-map.html`, and its shareable page, now shows the 8 Dec features, each marked "new":

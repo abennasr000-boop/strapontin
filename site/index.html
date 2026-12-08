@@ -100,7 +100,7 @@ p{margin:0}
 .ac a[aria-selected=true],.ac a:hover{background:var(--paper-3)}
 .ac mark{background:none;color:var(--accent-t);font-weight:700}
 .ac .none{padding:12px 8px;color:var(--ink-2)}
-.tools{display:flex;align-items:center;gap:14px;flex:none}
+.tools{display:flex;align-items:center;gap:14px;flex:none;margin-left:auto} /* language, dark mode and My list sit at the right end of the bar (D052) */
 .tbtn{background:none;border:0;padding:6px 0;display:inline-flex;align-items:center;gap:6px}
 .tbtn b{color:var(--accent-t)}
 .lang{display:flex;gap:8px}
@@ -524,6 +524,17 @@ footer .wrap{padding-bottom:120px}
 .t.on .timg{height:min(52svh,120vw)}
 @media(min-width:760px){.t.on .timg{height:100%}}
 
+/* calendar pop-up (D052) */
+.cal{left:50%;top:50%;translate:-50% -50%;width:min(380px,calc(100% - 24px));max-height:calc(100% - 24px);border:1px solid var(--ink);padding:20px;animation:fadein .2s}
+.cal h2{font-size:22px}
+.cm{display:grid;gap:8px}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cw{text-align:center;font:600 11px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);padding-bottom:2px}
+.cd{min-height:44px;display:grid;place-items:center;border:1px solid var(--ink);border-radius:4px;background:var(--paper-2);color:var(--ink);font:600 15px var(--sans);font-variant-numeric:tabular-nums;padding:0}
+@media(hover:hover){button.cd:not(:disabled):hover{background:var(--paper-3)}}
+.cd[aria-pressed=true],.cd[aria-pressed=true]:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cd.off{cursor:not-allowed;border-color:transparent;background:transparent;color:var(--ink-2);font-weight:400;text-decoration:line-through;text-decoration-color:var(--line)}
+.cd.e{border:0;background:none}
 /* theme switch (D044) */
 .thm{background:none;border:0;padding:0;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
 .thm svg{width:17px;height:17px}
@@ -803,12 +814,15 @@ const endT=s=>s.t+(V[s.v].type==='cinema'&&!s.kind?15:0)+W[s.w].dur;
 const enFriendly=s=>W[s.w].ol==='en'||s.ver==='VFSTA';
 const verOk=(s,f)=>f==='all'||(f==='vo'&&s.ver==='VOSTFR')||(f==='vf'&&s.ver!=='VOSTFR')||(f==='en'&&enFriendly(s));
 const weekendDays=()=>{const out=[];for(let d=0;d<7;d++){const k=dayDate(d).getDay();if(k===6||k===0){out.push(d);if(k===0)break}}return out};
-const whenDays={today:()=>[0],tomorrow:()=>[1],weekend:weekendDays,week:()=>[0,1,2,3,4,5,6]};
+const whenDays={today:()=>[0],tomorrow:()=>[1],weekend:weekendDays,week:()=>[0,1,2,3,4,5,6],date:()=>[S.day]};
 const momOk=(s,m)=>m==='all'||(m==='soon'&&s.d===0&&s.t-nowMin()<=120)||(m==='am'&&s.t<720)||(m==='pm'&&s.t>=720&&s.t<1080)||(m==='eve'&&s.t>=1080);
 /* sold out (D045): a fact, shown with a way to other showtimes; never a countdown or a 'few seats left' (D010) */
 const full=s=>!s.kind&&s.d<6&&((s.t*3+s.d*11+s.w*7+s.v*5)%19===0);
+/* every filter but the day: used by the calendar to know which days have something to show (D052) */
+const otherOk=s=>up(s)&&momOk(s,S.mom)&&(S.arr==='all'||V[s.v].arr===S.arr)&&verOk(s,S.ver)&&(S.kind==='all'||W[s.w].type===S.kind);
+const dayHas=d=>ALL.some(s=>s.d===d&&otherOk(s));
 const finderSet=()=>ALL.filter(s=>whenDays[S.when]().includes(s.d)&&up(s)&&momOk(s,S.mom)&&(S.arr==='all'||V[s.v].arr===S.arr)&&verOk(s,S.ver)&&(S.kind==='all'||W[s.w].type===S.kind));
-S.when='today';
+S.when='today';S.day=0;
 
 /* ---------- components ---------- */
 const VERT={VF:{fr:'Version française',en:'In French, no subtitles'},VOSTFR:{fr:'Version originale sous-titrée français',en:'Original language, French subtitles'},VFSTA:{fr:'Version française sous-titrée anglais',en:'French with English subtitles'}};
@@ -911,7 +925,7 @@ function renderChrome(){const r=S.route.n,cur=k=>k===r||(['film','book'].include
  const hd=$('#hd'),setH=()=>document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');setH();if(window.ResizeObserver)new ResizeObserver(setH).observe(hd)}
 
 /* ---------- home: gallery / list ---------- */
-const WHEN=()=>[['today',tr("Aujourd'hui",'Today'),tr("aujourd'hui",'today')],['tomorrow',tr('Demain','Tomorrow'),tr('demain','tomorrow')],['weekend',tr('Ce week-end','This weekend'),tr('ce week-end','this weekend')],['week',tr('7 jours','Next 7 days'),tr('sur 7 jours','over the next 7 days')]];
+const WHEN=()=>[['today',tr("Aujourd'hui",'Today'),tr("aujourd'hui",'today')],['tomorrow',tr('Demain','Tomorrow'),tr('demain','tomorrow')],['weekend',tr('Ce week-end','This weekend'),tr('ce week-end','this weekend')],['week',tr('7 jours','Next 7 days'),tr('sur 7 jours','over the next 7 days')],...(S.when==='date'?[['date',cap(fmtDay(S.day,{weekday:'short',day:'numeric',month:'short'})),tr('le ','on ')+fmtDay(S.day,{weekday:'long',day:'numeric',month:'long'})]]:[])];
 const MOMW=()=>({soon:tr('dans les 2 heures','in the next 2 hours'),am:tr('le matin','in the morning'),pm:tr('l’après-midi','in the afternoon'),eve:tr('en soirée','in the evening')});
 const SPANS=[[3,4],[1,2],[2,3],[1,3],[1,2],[2,4],[1,2],[2,2],[1,3],[2,3],[1,2],[1,2],[2,4],[1,3]];
 const HSPANS=[[1,2],[1,3],[1,2],[2,3],[1,3],[1,2],[2,2],[1,2],[1,3],[2,3]];
@@ -919,7 +933,7 @@ function openRows(){const W0=innerWidth,cols=W0>=1180?6:W0>=760?4:2,pad=W0>=1180
  const hh=($('#hd')||{}).offsetHeight||58,avail=innerHeight-hh-34-84;let r=Math.floor((avail+rg)/(u+rg));r=Math.max(3,Math.min(6,r));if(cols===6&&r%2)r-=1;return Math.max(r,cols===6?4:3)}
 function homeBody(){const set=finderSet(),by=new Map();set.forEach(s=>{if(!by.has(s.w))by.set(s.w,[]);by.get(s.w).push(s)});
  const ids=ORDER.filter(i=>by.has(i)),nv=new Set(set.map(s=>s.v)).size,multi=whenDays[S.when]().length>1||S.when==='tomorrow',word=WHEN().find(x=>x[0]===S.when)[2];
- const next={today:'tomorrow',tomorrow:'weekend',weekend:'week',week:'week'}[S.when];
+ const next={today:'tomorrow',tomorrow:'weekend',weekend:'week',week:'week',date:'week'}[S.when];
  const count=`<div class="meta pad"><h2 class="mt">${KD()?tr('Sur scène','On stage'):tr('À l’affiche','Now showing')} <em>${word}</em>${S.mom!=='all'?` <em>${MOMW()[S.mom]}</em>`:''}${S.arr!=='all'?` <em>· ${S.arr}</em>`:''}</h2><p class="lab num stats">${[`${ids.length} ${KD()?(ids.length>1?tr('pièces','plays'):tr('pièce','play')):(ids.length>1?tr('titres','titles'):tr('titre','title'))}`,`${set.length} ${set.length>1?SE(KD(),2):SE(KD(),1)}`,`${nv} ${KD()?(nv>1?tr('théâtres','theatres'):tr('théâtre','theatre')):(nv>1?tr('salles','venues'):tr('salle','venue'))}`,tr('plein tarif TTC sans frais','full price, all-in')].map(x=>`<span>${x}</span>`).join(' · ')}</p><button class="vlink lab" data-act="view" data-v="${S.view==='gal'?'list':'gal'}">${S.view==='gal'?tr('Vue liste','List view'):tr('Vue galerie','Gallery view')}</button></div>`;
  if(!set.length)return `${count}<div class="empty pad"><h3>${tr('Rien à cette heure avec ces filtres','Nothing at this time with these filters')}</h3><p>${KD()?tr('Les dernières représentations ont peut-être déjà commencé.','The last performances may already have started.'):tr('Les dernières séances ont peut-être déjà commencé.','The last screenings may already have started.')}</p><div class="acts">${next!==S.when?`<button class="btn sm" data-act="when" data-v="${next}">${tr('Voir ','See ')+WHEN().find(x=>x[0]===next)[2]}</button>`:''}<button class="btn sm ghost" data-act="reset">${tr('Effacer les filtres','Clear filters')}</button></div></div>`;
  if(S.view==='list')return `${count}<div class="pad" style="margin-top:10px">${rows(set,{venue:true,day:multi,max:6})}</div>`;
@@ -933,7 +947,7 @@ function homeBody(){const set=finderSet(),by=new Map();set.forEach(s=>{if(!by.ha
    and the label can stay short while the options in the picker stay fully worded. */
 function dockOpts(){const arrs=[...new Set(V.filter(v=>v.type===(KD()?'theatre':'cinema')).map(v=>v.arr))].sort((a,b)=>parseInt(a)-parseInt(b));
  return{
-  when:{label:tr('Quand','When'),def:'today',o:WHEN().map(([k,l])=>[k,l,k==='week'?tr('7 jours','7 days'):k==='weekend'?tr('Week-end','Weekend'):l])},
+  when:{label:tr('Quand','When'),def:'today',o:[...WHEN().map(([k,l])=>[k,l,k==='week'?tr('7 jours','7 days'):k==='weekend'?tr('Week-end','Weekend'):k==='date'?fmtDay(S.day,{day:'numeric',month:'short'}):l]),['pick',tr('Choisir une date…','Pick a date…'),'']]},
   mom:{label:tr('Heure','Time'),def:'all',o:[['all',tr('Toutes les heures','Any time'),tr('Heure','Time')],['soon',tr('Dans les 2 heures (aujourd’hui)','In the next 2 hours (today)'),tr('Bientôt','Soon')],['am',tr('Matin (avant 12h)','Morning (before 12:00)'),tr('Matin','Morning')],['pm',tr('Après-midi (12h – 18h)','Afternoon (12:00 – 18:00)'),tr('Après-midi','Afternoon')],['eve',tr('Soirée (après 18h)','Evening (after 18:00)'),tr('Soirée','Evening')]]},
   arr:{label:tr('Quartier','Area'),def:'all',o:[['all',tr('Tout Paris','All of Paris'),'Paris'],...arrs.map(a=>[a,a+' · '+V.filter(v=>v.arr===a&&v.type===(KD()?'theatre':'cinema')).map(v=>v.q).join(', '),a])]},
   ver:KD()?{label:tr('Surtitres','Surtitles'),def:'all',o:[['all',tr('Avec ou sans surtitres','Any surtitles'),tr('Surtitres','Surtitles')],['en',tr('Surtitrées en anglais','With English surtitles'),'English']]}:{label:'Version',def:'all',o:[['all',tr('Toutes les versions','All versions'),'Version'],['vo',tr('VO sous-titrée français','Original language, French subtitles'),tr('VO','Original')],['vf',tr('VF (en français)','In French'),tr('VF','French')],['en',tr('English-friendly (anglais ou sous-titres anglais)','English-friendly (in English or with English subtitles)'),'English']]}}}
@@ -1082,6 +1096,21 @@ function lbDrawer(){if(!S.lb)return `<div class="lbs"><p class="lab">Letterboxd<
  const on=S.lbx?W.filter(w=>!isP(w)&&lbFor(w).wl&&ALL.some(s=>W[s.w]===w&&up(s))):[];
  return `<div class="lbs"><p class="lab">Letterboxd · ${tr('votre watchlist à l’affiche','your watchlist, now showing')} (${on.length})</p>${!S.lbx?`<p class="fine">${tr('Chargement…','Loading…')}</p>`:on.map(w=>{const nx=ALL.find(s=>W[s.w]===w&&up(s)&&!full(s));return `<div class="it" style="grid-template-columns:42px 1fr">${poster(w)}<div><a href="${wl(w)}" data-act="drawer-close">${esc(w.t)}</a><small>${nx?`${dayShort(nx.d)} ${fmtT(nx.t)} · ${esc(V[nx.v].name)}`:tr('Complet cette semaine','Sold out this week')}</small></div></div>`}).join('')}
   <p class="fine">${tr('Relié : ','Linked: ')}@${esc(S.lb.user.username)} · ${tr('données de démonstration, lecture seule','demo data, read-only')}</p><div><button class="lbx-c" data-act="lb-off">${tr('Déconnecter Letterboxd','Unlink Letterboxd')}</button></div></div>`}
+/* calendar pop-up (D052): the months covering the 7-day programme; a day is a button only if it has something to show with the other filters */
+function calHTML(){const fmt=(o,opt)=>new Intl.DateTimeFormat(loc(),opt),first=dayDate(0),last=dayDate(6),months=[];
+ for(let m=new Date(first.getFullYear(),first.getMonth(),1);m<=last;m=new Date(m.getFullYear(),m.getMonth()+1,1))months.push(m);
+ const wd=[...Array(7)].map((_,i)=>fmt(0,{weekday:'short'}).format(new Date(2024,0,1+i)));/* 1 Jan 2024 is a Monday */
+ const grid=m=>{const y=m.getFullYear(),mo=m.getMonth(),n=new Date(y,mo+1,0).getDate(),lead=(new Date(y,mo,1).getDay()+6)%7;let c='';
+  for(let i=0;i<lead;i++)c+='<span class="cd e" aria-hidden="true"></span>';
+  for(let d=1;d<=n;d++){const dt=new Date(y,mo,d),o=Math.round((dt-first)/864e5),inW=o>=0&&o<=6,has=inW&&dayHas(o),cur=S.when==='date'?S.day===o:(S.when==='today'&&o===0)||(S.when==='tomorrow'&&o===1),name=fmt(0,{weekday:'long',day:'numeric',month:'long'}).format(dt);
+   c+=has?`<button class="cd" data-act="cal-day" data-v="${o}" aria-pressed="${cur}" aria-label="${esc(cap(name))}">${d}</button>`:`<button class="cd off" disabled aria-label="${esc(cap(name)+' · '+(inW?(KD()?tr('aucune représentation avec vos filtres','no performance with your filters'):tr('aucune séance avec vos filtres','no showtime with your filters')):tr('hors programme','outside the programme')))}">${d}</button>`}
+  return `<div class="cm"><p class="lab">${cap(fmt(0,{month:'long',year:'numeric'}).format(m))}</p><div class="cg">${wd.map(x=>`<span class="cw" aria-hidden="true">${esc(x.replace('.',''))}</span>`).join('')}${c}</div></div>`};
+ const n=[0,1,2,3,4,5,6].filter(dayHas).length;
+ return `<div class="scrim" data-act="cal-close"></div><div class="panel cal" role="dialog" aria-modal="true" aria-labelledby="calt"><header><h2 id="calt">${tr('Choisir une <em>date</em>','Pick a <em>date</em>')}</h2><button class="x" data-act="cal-close" aria-label="${tr('Fermer','Close')}" id="cx">×</button></header>
+  ${months.map(grid).join('')}
+  <p class="fine">${tr(`Programme publié sur 7 jours. ${n} jour${n>1?'s':''} avec ${KD()?'des représentations':'des séances'} pour vos filtres ; les autres jours ne sont pas cliquables.`,`Programme published 7 days ahead. ${n} day${n>1?'s':''} with ${KD()?'performances':'showtimes'} for your filters; other days cannot be picked.`)}</p></div>`}
+let calOpener=null;function openCal(from){calOpener=from||null;S.cal=true;layer();const b=$('.cal .cd[aria-pressed="true"]')||$('.cal button.cd:not(:disabled)');if(b)b.focus();say(tr('Calendrier ouvert','Calendar open'))}
+function closeCal(){S.cal=false;layer();const o=calOpener&&document.contains(calOpener)?calOpener:$('#f-when');calOpener=null;if(o)o.focus({preventScroll:true})}
 function layer(){const saved=S.list.map(id=>W[wi(id)]).filter(Boolean),fv=S.follow.map(id=>V[vi(id)]).filter(Boolean),fc=S.follow.map(id=>CYC.find(c=>c.id===id)).filter(Boolean);
  let h='';
  if(S.sheet)h+=sheetHTML();
@@ -1091,6 +1120,7 @@ function layer(){const saved=S.list.map(id=>W[wi(id)]).filter(Boolean),fv=S.foll
   ${lbDrawer()}
   <div class="thm-row"><span class="lab">${tr('Affichage','Display')}</span><button class="fbtn" data-act="theme" aria-pressed="${isDark()}">${isDark()?ICON.sun:ICON.moon}${tr('Mode sombre','Dark mode')}${isDark()?' ✓':''}</button></div>
   <p class="note">${tr('Votre liste est enregistrée sur cet appareil.','Your list is saved on this device.')}</p></div>`;
+ if(S.cal)h+=calHTML();
  if(S.lbd)h+=`<div class="scrim" data-act="lb-cancel"></div><div class="panel lbd" role="dialog" aria-modal="true" aria-labelledby="lbdt"><header><h2 id="lbdt">${tr('Relier <em>Letterboxd</em>','Link <em>Letterboxd</em>')}</h2><button class="x" data-act="lb-cancel" aria-label="${tr('Fermer','Close')}" id="lbx0">×</button></header>
   <p>${tr('Strapontin lira, sans rien publier :','Strapontin will read, and post nothing:')}</p>
   <ul><li>${tr('votre watchlist et vos notes, pour les signaler sur les affiches ;','your watchlist and ratings, to mark them on posters;')}</li><li>${tr('les watchlists des comptes que vous suivez, affichées avec leur prénom, à vous seul·e.','the watchlists of accounts you follow, shown by first name, to you only.')}</li></ul>
@@ -1099,7 +1129,7 @@ function layer(){const saved=S.list.map(id=>W[wi(id)]).filter(Boolean),fv=S.foll
   <div class="two"><button class="btn ghost sm" data-act="lb-cancel">${tr('Annuler','Cancel')}</button><button class="btn ghost sm" data-act="lb-go" ${S.lbBusy?'disabled':''}>${S.lbBusy?tr('Connexion…','Connecting…'):tr('Relier (démo)','Link (demo)')}</button></div></div>`;
  if(S.cookie===null)h+=`<div class="optin" role="region" aria-label="${tr('Cookies et mesure d’audience','Cookies and audience measurement')}"><div class="wrap"><p>${tr("Cookies nécessaires au fonctionnement du site et, avec votre accord, mesure d'audience.","Cookies needed for the site to work and, with your consent, audience measurement.")}</p><div class="two"><button class="btn ghost sm" data-act="cookie" data-v="no">${tr('Refuser','Decline')}</button><button class="btn ghost sm" data-act="cookie" data-v="yes">${tr('Accepter','Accept')}</button></div></div></div>`;
  $('#layer').innerHTML=h+(S.toast?`<div class="toast" aria-hidden="true">${S.toast}</div>`:'');
- const modal=!!(S.sheet||S.drawer||S.lbd);document.body.style.overflow=modal?'hidden':'';['#chrome','#main','#foot','#dockbox'].forEach(q=>{const n=$(q);if(n)n.inert=modal});
+ const modal=!!(S.sheet||S.drawer||S.lbd||S.cal);document.body.style.overflow=modal?'hidden':'';['#chrome','#main','#foot','#dockbox'].forEach(q=>{const n=$(q);if(n)n.inert=modal});
  document.querySelectorAll('#listn,.listn').forEach(n=>n.textContent=S.list.length+S.follow.length)}
 let st;function say(m){const e=$('#status');if(!e)return;e.textContent='';clearTimeout(st);st=setTimeout(()=>{e.textContent=m},80)}
 let opener=null;function restoreFocus(){const o=opener;opener=null;const t=o&&document.contains(o)?o:document.querySelector('.tbtn');if(t&&!location.hash.match(/^#(film|piece|salle|cycle)-/))t.focus({preventScroll:true})}
@@ -1221,12 +1251,14 @@ const announceHome=()=>{const h=$('#hb .mt'),st=$('#hb .stats'),em=$('#hb .empty
 const refreshHome=()=>{S.open=null;part('hb',homeBody());syncDock();announceHome();const m=$('#hb .meta');if(m){const top=m.getBoundingClientRect().top+scrollY-(($('#hd')||{}).offsetHeight||58)-8;if(scrollY>top)scrollTo({top:Math.max(0,top),behavior:'instant'})}};
 document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;acSel=-1;ac()}});
 document.addEventListener('keydown',e=>{
- if(e.key==='Tab'&&(S.drawer||S.sheet||S.lbd)){const pn=$('#layer .panel');if(pn){const f=[...pn.querySelectorAll('a[href],button:not([disabled]),input,select,[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);if(f.length){const first=f[0],last=f[f.length-1];if(!pn.contains(document.activeElement)){e.preventDefault();first.focus()}else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}}
- if(e.key==='Escape'){if(S.lbd){if(!S.lbBusy)lbClose();return}if(S.drawer||S.sheet){S.drawer=false;S.sheet=null;layer();restoreFocus()}else if(S.open&&isG())openTile(null);closeAc();const d=$('#dock');if(d)d.classList.remove('srch')}
+ if(e.key==='Tab'&&(S.drawer||S.sheet||S.lbd||S.cal)){const pn=$('#layer .panel');if(pn){const f=[...pn.querySelectorAll('a[href],button:not([disabled]),input,select,[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);if(f.length){const first=f[0],last=f[f.length-1];if(!pn.contains(document.activeElement)){e.preventDefault();first.focus()}else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}}
+ if(S.cal&&e.key.startsWith('Arrow')&&e.target.classList&&e.target.classList.contains('cd')){e.preventDefault();const bs=[...document.querySelectorAll('.cal button.cd:not(:disabled)')],i=bs.indexOf(e.target),k=e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1;const t=bs[i+k];if(t)t.focus();return}
+ if(e.key==='Escape'){if(S.cal){closeCal();return}if(S.lbd){if(!S.lbBusy)lbClose();return}if(S.drawer||S.sheet){S.drawer=false;S.sheet=null;layer();restoreFocus()}else if(S.open&&isG())openTile(null);closeAc();const d=$('#dock');if(d)d.classList.remove('srch')}
  if(e.target.id==='q'){const items=[...document.querySelectorAll('#ac a')];if(!items.length){if(e.key==='Enter')e.preventDefault();return}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();acSel=(acSel+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;items.forEach((a,i)=>a.setAttribute('aria-selected',i===acSel));e.target.setAttribute('aria-activedescendant','ac'+acSel)}
   if(e.key==='Enter'){e.preventDefault();location.hash=(items[acSel<0?0:acSel]).getAttribute('href');closeAc();e.target.blur()}}});
 document.addEventListener('change',e=>{const a=e.target.dataset.act;
+ if(a==='whens'&&e.target.value==='pick'){e.target.value=S.when;openCal(e.target);return}
  if(a==='arr'||a==='ver'||a==='whens'||a==='mom'){S[a==='whens'?'when':a]=e.target.value;
   /* 'in the next 2 hours' only exists today: choosing it sets the day, choosing another day lifts it */
   if(a==='mom'&&S.mom==='soon')S.when='today';if(a==='whens'&&S.when!=='today'&&S.mom==='soon')S.mom='all';refreshHome()}
@@ -1264,6 +1296,8 @@ document.addEventListener('click',e=>{
   toast(a==='save'?(i<0?tr('Ajouté à votre liste','Added to your list'):tr('Retiré de votre liste','Removed from your list')):(i<0?tr('Suivi','Following'):tr('Vous ne suivez plus','Unfollowed')))}
  if(a==='drawer'){opener=el.closest('.tbtn')||el;S.drawer=true;layer();refocus('#dx')}
  if(a==='theme'){const where=el.closest('.drawer')?'.drawer [data-act="theme"]':el.closest('footer')?'footer [data-act="theme"]':'.thm';S.theme=isDark()?'light':'dark';store.set('theme',S.theme);applyTheme();renderChrome();if(S.drawer)layer();refocus(where);say(isDark()?tr('Mode sombre activé','Dark mode on'):tr('Mode clair activé','Light mode on'))}
+ if(a==='cal-close'){closeCal()}
+ if(a==='cal-day'){const o=+v;S.when=o===0?'today':o===1?'tomorrow':'date';S.day=o;if(S.mom==='soon'&&o!==0)S.mom='all';closeCal();refreshHome()}
  if(a==='lb-open'){opener=el;S.lbFrom=S.drawer?'drawer':null;S.drawer=false;S.lbd=true;layer();refocus('#lbx0')}
  if(a==='lb-cancel'&&!S.lbBusy)lbClose();
  if(a==='lb-go'&&!S.lbBusy)lbConnect();
