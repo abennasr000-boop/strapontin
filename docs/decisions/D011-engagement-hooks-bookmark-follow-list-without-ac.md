@@ -20,3 +20,8 @@ Bookmark on every still, follow on venues and seasons, a "Ma liste" drawer store
 
 ## Where it shows
 Cards, venue and season pages, drawer, booking step 1.
+
+## Research update (8 Dec 2026)
+**Confirmed by K09 parts 3 and 6:** favourites, follows, a device-saved list and carnets without forced sign-up. Part 3 adds one requirement: favourites must never disappear.
+- **New rule:** never rename a local-storage key without migrating its contents. The list key has changed before, which would have emptied lists.
+- **Added by D046:** the Letterboxd watchlist joins My list as a read-only section. "Ma liste" stays the site's own list.

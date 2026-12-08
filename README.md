@@ -9,6 +9,7 @@ Discovery and booking for the independent cinemas and pocket theatres of Paris. 
 | Earlier versions | `site/archive/` |
 | Original Lovable prototype (v0) | https://pocket-stage-passport.lovable.app/ |
 | Why things are the way they are | `docs/` (start with `docs/README.md`) |
+| Research review and update plan (Dec 2026) | `docs/update-plan-2026-12-research.md` |
 | The client's prompts, word for word, by conversation | `docs/prompt-log.md` |
 | Working rules for contributors (tracking tags, accessibility) | `CONTRIBUTING.md` |
 
@@ -19,6 +20,12 @@ python3 -m http.server 4173 --directory site
 ```
 
 Then open http://localhost:4173. Both pages are single self-contained HTML files (fonts load from Google Fonts).
+
+## Status (8 December 2026)
+
+- Research review: the team's research summaries were compiled into 29 recommendations, the site was checked against each, and the plan was carried out. Start with `docs/update-plan-2026-12-research.md`.
+- New since 1 Dec: separate day and time filters (no "ce soir"), orangeade "Réserver" at rest, dark mode, a **mock** Letterboxd link, sold-out showtimes, and a clearer checkout (no default payment method, separate card area, help, legal page).
+- Still true: venues, showtimes and prices are fictional; payment is simulated; the Letterboxd data is a demo account; the prototype has not been tested with users.
 
 ## Status (14 November 2026)
 

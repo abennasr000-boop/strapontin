@@ -13,6 +13,7 @@ The instructions the client (project owner) gave the AI design assistant, groupe
 | C4 | 24 Nov – 1 Dec 2026 | Google Analytics 4 tag, consent banner fix | P13–P18 | D028, PR #1 |
 | C5 | 24 Nov – 1 Dec 2026 | Mobile audit, accessibility towards AAA, documentation of decisions | P10–P12 | F006, F007, K08, D029–D036, changelog, PRs #2 and #3 |
 | C6 | 1 Dec 2026 | First version of this prompt log; F005 added | not logged | `prompt-log.md`, F005 |
+| C7 | 8 Dec 2026 | Research review and update plan; dark mode, red "Réserver", no "ce soir", Letterboxd mock | P19 | K09, F010, D042–D047, I003, `update-plan-2026-12-research.md` |
 
 **Not logged** means the prompts were given in another conversation and were not available when this log was organised. Add them word for word if they can be recovered. The dates come from the commits.
 
@@ -323,3 +324,151 @@ axe-core reports no violations at AAA on every page and state. See F007, K08, D0
 - pointers from D019, D022, D025 and F006;
 - README index and contribution matrix updated;
 - an accessibility rule in `CONTRIBUTING.md`.
+
+---
+
+# Conversation 7 · 8 December 2026 · Research review, update plan, direct changes
+
+| # | Stage | What it asked for, in short | Recorded in |
+|---|---|---|---|
+| P19 | Research and changes | Compile the research summaries without repeats, review the site against them, plan the update and complete the justifications. Remove "tonight", add dark mode, make "Réserver" always red, add a mock Letterboxd API | K09, F010, D042–D047, I003, `update-plan-2026-12-research.md` |
+
+---
+
+## P19 · Research summaries, review, plan and direct changes
+
+> a lot of market and user research has been conducted about the project. I have executive summaries containing the key points that we need to improve based on the research that has been conducted. I need you to read through the exec summaries I will give you, compile the feedback in order to have a clear list of the recommendations and avoid recurrent elements. then, review the current website against the compiled feedbacks to validate which are obsolete and which are legitimate for implementation. then, the goal is to structure a clear update plan in order to from one side improve the website based on the research and on the other side, have a clear completion of the design justifications file (including old decisions, in the light of these reports) that way I can have a clean website and a clear tracing of why it is good the way it is.
+> apart from that, I have direct changes that need to be made as well :
+>
+> * remove tonight form the date choices
+> * add a dark mode version
+> * make the “réserver” button alway red not just when it's hovered for extra visibility
+> * we want to add a mock letterboxed API that would link to the user's account and signal when a movie is saved and show when friends of the user have saved the movie, it would also show the user's rating if any. on the navigation page, this will have to show very lightly and show a bit more clearly once clicked. think out the details of what this would look like also in the light of the exec summaries.
+
+The prompt then gave the executive summaries of research parts 1, 2, 3, 4, 6 and 8. They are kept word for word below; K09 summarises them and rates their reliability.
+
+<details><summary>Executive summaries, as given (parts 1, 2, 3, 4, 6, 8)</summary>
+
+> **Part 1: Understand the brand, the users and the journey - Daniel**
+> Website Interface & User Experience Improvements
+> Core Takeaway
+> Comparing BookMyShow India with Parisian cinema and theatre routes (SéancesCiné, Cinéfil, CIP, Le Champo, Billet Réduc', and Théâtre de la Huchette) alongside two exploratory Paris interviews (Emine and Amine) shows that users need flexible starting points, session continuity, and clear ticket terms before committing to a booking.
+>
+> 1. Discovery & Filtering
+>
+> * Support both title-first and date/time-first entry points: In our interviews, Emine (title-first) looks for evening screenings (after 6 or 7 pm) within budget, while Amine (date/time-first) often wants a nearby screening starting within two hours. Offering a starting-soon view, combinable time and location filters, and grouped showtimes by title with visible listed prices helps both modes without bouncing across sites.
+> * Include clear summaries, language/access tags, and entry rules: Thin summaries forced extra browsing in the interviews, while sampled routes showed important details like VOST or Wednesday English subtitles, expected end times, reduced-mobility/PMR options, and ticket-entry rules (such as phone PDFs or ID checks). Showing concise summaries and session-specific language, access, and entry info upfront prevents guesswork.
+>
+> 2. Booking Handoff & Checkout Clarity
+>
+> * Preserve the chosen screening into booking: On SéancesCiné, the tested 17:55 link for 1984 at Le Champo opened the cinema homepage and dropped the selected time, forcing re-selection. Carrying the selected performance into Strapontin's booking flow—or showing clear venue booking instructions when online booking isn't available—protects user intent.
+> * Show the seller, total including fees, and key rules before payment: Sampled routes disclosed fees and terms unevenly (Le Champo added €0.50 to an €11.50 ticket for €12.00 total plus a confectionery step; La Huchette noted a €0.99 per-ticket fee, non-exchangeable tickets, and ID rules; Billet Réduc' distinguished customer changes from organiser cancellations). Displaying the seller, confirmed total with fees, key ticket terms, and any handoff to a named provider before payment helps build confidence, while clearly marking sold-out events and offering alternatives avoids dead ends
+>
+> **Part 2: Culture and localization audit - Abi**
+> Website Interface & User Experience Improvements
+> Core Takeaway
+> Walkthrough screenshots of BookMyShow India (Chennai, November 2026), Hofstede scores for France vs. India, Hall/Meyer communication notes, and French cinema price references point to clear interface changes for Strapontin—most notably upfront total pricing, explicit written rules instead of icon-only cues, and local Paris discovery.
+>
+> 1. Discovery, Language & Local Venue Info
+>
+> * Focus on Paris and local access details: BookMyShow opens on Indian cities and lists Indian film languages/formats (like Tamil, Telugu, Hindi, UA16+, and 2D/Dolby tags) while venue lists show area names without street address or transport details. Strapontin should focus on Paris with an arrondissement or neighbourhood filter, full French interface copy (with an English option for visitors), VO/VF/VOSTFR labels, French age ratings, and nearest métro and walking time on venue lists.
+> * Write key rules in plain words, not just icons or colours: BookMyShow uses unlabelled small icons, coloured showtime borders, and icon-only controls. Following Hall's low-context/explicit-word check, Strapontin should write out important details like pricing, cancellation/exchange rules, and accessibility in clear text rather than relying on icons or colours alone.
+>
+> 2. Pricing Transparency, Fares & Payment Trust
+>
+> * Show one all-in price from the start and price by ticket type: On BookMyShow's walkthrough, "Pay ₹560" on the seat screen became ₹630.80 at payment after a ₹70.80 convenience fee and optional ₹2 donation, and seat classes used tiers like Superstar, Platinum, and Goldstar. Because France scores higher on Uncertainty Avoidance than India (86 vs. 40), Strapontin should show one all-in price in euros (€) from the first screen, price by ticket type (normal, reduced, cards, Pass Culture) rather than seat class, and keep cancellation/exchange rules visible on every step.
+> * State payment security and French legal links clearly: BookMyShow's payment screen asks for a state "for GST purposes" with a one-line consent and no visible card-security statement or privacy/terms links on that screen. Strapontin should support French-relevant payment options (such as bank card via a certified provider and Pass Culture), name the payment provider near the pay button, state clearly that card numbers are not stored, and include French legal pages (privacy notice/RGPD, terms of sale/CGV, legal notice/mentions légales, and cookie choice).
+> * Test personal discovery tools vs. crowd signals: BookMyShow highlights vote counts, review hashtag counts, "Promoted" and "Bestseller" tags, and a "Buy 1 get 1 free" offer. Given France's higher Individualism score (74 vs. 24), testing a saved list and director/version filters against crowd cues is a useful prototype experiment.
+>
+> **Part 3: Evidence from public sources - Dani**
+> Website Interface & User Experience Improvements
+> Part 3 reviewed 65 public comments across 13 platforms or venue services, including La Bobine, AlloCiné, L’Officiel des Spectacles, MK2, Pathé, theatre-ticketing services and independent venues. It also compared the discovery-to-booking journey on La Bobine, AlloCiné (which redirected to MK2) and L’Officiel des Spectacles. The feedback is qualitative and comes from a mix of cinema, theatre and general ticketing experiences; it should guide design decisions, not be treated as a representative survey of all Paris audiences.
+>
+> 1. Make discovery more useful and local
+>
+> Keep search and filtering at the centre of the experience. Public comments asked for more ways to find films by cinema, country of origin, language and other preferences. La Bobine feedback also highlighted filters for date, time, language (VO/VF) and subscription cards, while users requested additional filters such as director and country of origin.
+> Strapontin should let users narrow events by neighbourhood or proximity, date and time, venue, event type and screening language (VO, VF and VOSTFR where relevant). Include useful film filters and a clear way to find what is available today. This responds directly to the discovery theme and makes it easier to explore independent venues rather than only search for a title already known.
+>
+> 1. Keep event information accurate and the interface reliable
+>
+> Comments described slow loading, bugs, broken features, inaccurate session times and favourites or saved information disappearing. One AlloCiné review described showtimes being wrong by five or six hours when used from Guadeloupe; users also reported difficulty loading sessions and retaining favourites.
+> Prioritise fast, stable pages and accurate, regularly updated schedules. Show the date, start time, venue address, language/version and practical details clearly on each event page. Make favourites dependable and avoid losing a user's shortlist when they move between pages. These changes reduce interruptions and help users make decisions with confidence.
+>
+> 1. Make the booking hand-off clear and dependable
+>
+> Booking feedback included subscription cards not being accepted, CAPTCHA checks blocking orders, venues missing from an app's booking flow, and problems involving third-party ticketing services. The competitor walkthrough also showed that the route from discovery to booking can differ by platform and may lead users to another service or venue.
+> Show clearly where the booking will take place and what happens next. Before users leave Strapontin or continue to checkout, display the selected event, venue, date, time, ticket type and total price TTC. Explain applicable fees and refund or cancellation rules before payment. Use a certified payment provider and do not store card numbers, as required by the project's secure-payment constraint. The comments support reducing booking friction; they do not, on their own, prove that users distrust a particular payment gateway.
+>
+> 1. Support engagement without adding clutter
+>
+> Requests for favourites and better sorting suggest that users want to save options and return to them while deciding. Offer a simple favourites list and practical filters first; avoid adding features that make the core task harder. This can support repeat visits and engagement, which is the project's critical success factor.
+> Build the prototype around three connected needs: find relevant independent events, trust the information shown, and complete or continue a booking without confusion. Validate the proposed changes with the group's user tests before treating them as proven improvements.
+>
+> **Part 4: Frame the problem and generate creative ideas - Hars**
+> Website interface and user experience improvements
+> The main thing my part found is that a new booking site has to remove doubt at the payment step. In general online shopping, 19% of people who abandon a checkout say they did not trust the site with their card, and 40% leave because of extra costs (Baymard). These figures are not specific to cinema, but France's high Uncertainty Avoidance (86 vs 40 for India) points the same way: nothing should be left to guess before people pay.
+> What to keep, because the prototype already does it
+>
+> * Full price from the first screen: every card and every booking step shows the TTC total and "0 € de frais".
+> * A recap before payment: the "Vérifiez avant de payer" screen repeats the film, time, venue, version, seats and total.
+> * Refund rule before paying: "Échange gratuit jusqu'à 2h avant la séance" and a full refund if the venue cancels, shown in the side panel on every step.
+> * Named payment provider: the payment step says the card form is Stripe's and that Strapontin never stores the card number.
+> * A pay button with the amount: "Payer 16,00 €" (idea 23).
+> * An honest demo label: "Maquette · Aucun paiement réel".
+>
+> What to change next
+>
+> * No default payment method: "Carte bancaire" is pre-selected today, which goes against idea 18 and my own test plan.
+> * A separate card section: a padlock and the provider logo, so the payment area looks different from the rest of the page (idea 3).
+> * Help on the payment step: a visible help or contact link (idea 34).
+> * Film pop-up bug: a poster tile covers the "Réserver" button on desktop, so users can't reach the most important button.
+>
+> How we check it
+> Three people book two tickets without help. After the payment step we ask what the total is, whether they can get a refund and where their card number goes, then ask for a confidence score from 1 to 5. It passes if at least 2 of 3 answer all three correctly and give 4 or 5. This tells us whether people understand and trust the screen. It does not tell us whether the payment is technically secure.
+>
+> **Part 6 - Abi**
+> Website Interface & User Experience Improvements
+> Core Takeaway
+> Our marketing layer work connects ad messaging, search and discovery, booking steps, and trust cues so the Strapontin prototype delivers on its French value proposition ("Prix TTC, sans frais de réservation") without confusing users before or during checkout.
+>
+> 1. Navigation & Discovery
+>
+> * Keep French action verbs and local search/filter entry points: Use clear French action verbs for CTAs (Choisir une séance, Réserver, Payer) instead of short English labels like BookMyShow's, and keep the filterable poster gallery, autocomplete search, Agenda menu, and arrondissement filter accessible so users can compare venues, times, and prices easily.
+> * Include neighbourhood, address, and métro details on screens: Proximity matters to 75.1% of moviegoers (2026 CNC study in project notes), and users currently jump across sites like Cinéfil, SéancesCiné, Studio 28, and Le Champo. Showing an arrondissement filter plus venue addresses and métro info helps users judge location quickly without leaving the flow.
+>
+> 2. Booking Flow & Pricing Transparency
+>
+> * Align landing page and ad promises upfront: Both the value proposition and Instagram A/B test ads (Ad A: "Découvrez les salles indépendantes" vs. Ad B: "Réservez sans frais cachés") promise all-in prices with no booking fees, matching the reassurance strip under the header and the Tarifs → Places → Récapitulatif → Paiement → E-billet steps.
+> * Fix the likely price-step mismatch: Currently, a showtime ticket shows only the full price, while reduced fares and Pass Culture appear at the next step (Tarifs). Showing fare options or clearer pricing expectations earlier helps prevent confusion and potential drop-off for students or Pass Culture users.
+>
+> 3. Trust, Payment & Return Engagement
+>
+> * Reinforce trust across every booking stage: Keep all-in TTC pricing, free exchange up to 2 hours before screening (and refund if the venue cancels), Stripe-hosted card entry with no card storage by Strapontin, Pass Culture (ages 15–18), 5- or 10-ticket carnets (valid 12 months, €0 fees), equal Accepter/Refuser cookie buttons, and critics' quotes/Art et Essai labels instead of fake urgency.
+> * Support repeat visits without forcing sign-ups: Offer bookmarks, following venues and seasons, device-saved Ma liste (no account required), and carnets to encourage return visits.
+>
+> **Part 8 - Daniel**
+> Website Interface & User Experience Improvements
+> Core Takeaway
+> Part 8 links Strapontin's interface directly to measurable booking and engagement goals—highlighting session continuity, pre-payment clarity, and a proposed 2029 French-first AI Cultural Concierge that pairs natural-language shortlists with explicit verification before payment.
+>
+> 1. Booking Continuity & Pre-Payment Clarity
+>
+> * Carry the exact performance and verified total into review: Because a tested listing link lost the selected screening and venues show fees/terms at different points, preserving the performance identifier and showing the confirmed total (including fees) for the selected ticket quantity, seller, key terms, and next step before payment directly targets wrong-session picks and fee-related exits.
+> * Keep price and availability transparent: Clearer pricing and schedule details help users confirm what they are getting—or rule out an option early—without surprise charges late in the flow.
+>
+> 2. Future Interface Concept (2029): AI Cultural Concierge
+>
+> * Turn practical requests into structured, verifiable shortlists: A French-first text assistant could interpret prompts like "Deux places samedi après 19 h, moins de 40 € au total, près de République, avec sous-titres anglais si possible", ask clarifying follow-ups when needed, and return comparable cards showing performance, time, venue, confirmed total for two, availability timestamp, and verified subtitle/access info.
+> * Require explicit confirmation and keep standard filters: Missing or stale feed details would be flagged with a link to the venue, availability and price rechecked on selection, explicit customer approval required before payment, and standard filters kept available throughout.
+
+</details>
+
+**Produced:**
+- `update-plan-2026-12-research.md`: 29 recommendations without repeats, the site reviewed against each, and the plan in three tracks (website, justifications, validation);
+- K09 (the research as a knowledge note), F010 (the requests and what we found);
+- six decision records, D042–D047, and I003;
+- dated research updates on 16 earlier decisions;
+- a separate time filter in place of "ce soir", the orangeade "Réserver" stub, dark mode and the Letterboxd mock;
+- plain-word facts, a sold-out state, and checkout trust changes;
+- axe-core: no violations in 260 runs.
+

@@ -18,3 +18,8 @@ No countdowns, stock warnings, rankings or "trending". Use critics’ quotes, fe
 
 ## Where it shows
 Film page, programmers’ picks, special screenings.
+
+## Research update (8 Dec 2026)
+**Confirmed by K09 parts 2 and 6.** BookMyShow's vote counts, "Promoted", "Bestseller" and "Buy 1 get 1" are the cues to avoid. France's individualism score (74 vs 24, as K03) favours personal tools.
+
+**Qualified by D046.** Signals from friends the user chose on Letterboxd are allowed: by first name, with no counts, no rankings and no reordering. "Complet" (D045) is a fact with alternatives, not urgency.

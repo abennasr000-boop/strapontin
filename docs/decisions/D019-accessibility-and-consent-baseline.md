@@ -31,3 +31,6 @@ After the external review (F007), the target became WCAG 2.2 AAA with named exce
 - D034: dock filters as native selects.
 
 Criteria, measurements and test method: K08. The "Not audited with assistive technology" risk above still holds.
+
+## Research update (8 Dec 2026)
+**Confirmed by K09 parts 2 and 6:** equal "Accepter" and "Refuser". **Extended by D047:** the French legal pages (mentions légales, CGV, privacy, cookies) are now real links, gathered on one page, also linked from under the pay button.

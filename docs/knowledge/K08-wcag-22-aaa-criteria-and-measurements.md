@@ -51,6 +51,39 @@ Other measurements:
 - **Found:** `scrollable-region-focusable` on the booking step bar in phone emulation. It was there before; the bar scrolled sideways with only disabled buttons inside. It now wraps.
 - **After the fix:** no violations.
 
+## Dark mode colours (8 Dec 2026, D044)
+Dark backgrounds: paper #1B1416, paper-2 #251C1E, paper-3 #30262A.
+
+| Role | Value | Ratio on paper / paper-2 / paper-3 |
+|---|---|---|
+| Main ink | #EEEADF | 15.08 / 13.83 / 12.16 |
+| Secondary text | #CFC7BB | 10.83 / 9.92 / 8.73 |
+| Orangeade as text | #F4AE94 | 9.78 / 8.97 / 7.89 |
+| Award line | #DCC57A | 10.63 / 9.74 / 8.57 |
+| Event labels (wine) | #E7B3BE | 10.01 / 9.17 / 8.07 |
+| Ink on VO tag #2D4554 | — | 8.36 |
+| Cream on orangeade surfaces (both themes; now also every ticket stub, D043) | #FBF7F0 on #9C2B0B | 7.11 |
+
+Orangeade #9C2B0B against the dark paper is 2.39:1. That is acceptable for buttons identified by their text and outline, but quieter than in light mode.
+
+## Automated results (8 Dec 2026)
+- **Method:** same as above, axe-core 4.10.2 with the WCAG A, AA, AAA (2.0, 2.1, 2.2) and best-practice rules. 260 runs covering:
+  - French and English × light and dark × 1280px and iPhone 13 mini;
+  - home, cookie notice, opened film with and without Letterboxd, search suggestions, filters set (time and version), list view;
+  - My list with and without Letterboxd, the Letterboxd dialog;
+  - Agenda, Venues, a venue, a season, the legal page and its CGV anchor, three film pages;
+  - a sold-out booking page, booking steps 1–5 (help open; payment with no method and with the card area);
+  - all 44 film pages, French, light, desktop.
+- **Found:**
+  - the sold-out page had no level-one heading. The older "already started" and "no longer exists" booking pages had the same pattern; all three now use `h1`;
+  - a contrast failure on the Letterboxd dialog, measured during its 250 ms fade-in. Waiting for the end of the animation clears it.
+- **After the fixes:** no violations.
+- **Keyboard script:**
+  - the Letterboxd dialog takes focus, keeps Tab inside, closes with Escape and returns focus to the link that opened it;
+  - unlinking from My list returns focus to the panel;
+  - the theme switch keeps focus after a press.
+- **Phone dock:** the four filters fit without being cut, each at least 44px wide, at 320–414px, in French and English, for every combination of values.
+
 ## Limits
 - No test with VoiceOver, TalkBack or NVDA, and no test on real devices.
 - The seat map (26px seats) does not meet 2.5.5; see D033.

@@ -19,3 +19,6 @@ The programme is generated relative to the current date. Started screenings are 
 
 ## Where it shows
 Finder, film page, booking guard.
+
+## Research update (8 Dec 2026)
+**Extended by K09 part 3.** One user reported showtimes off by five to six hours when browsing from Guadeloupe. "Today" and "now" are now computed in Paris time, whatever the device says, and the film page says "heure de Paris" (D045). Live venue schedules remain a production requirement.

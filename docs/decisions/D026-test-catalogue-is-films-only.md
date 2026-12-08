@@ -16,3 +16,6 @@ The test catalogue contains fifteen real films, all with a poster found on Wikip
 ## Risks / what would change our mind
 - **Theatre is part of the product brief (K01).** It is out of the test, not out of the product. It returns when real production artwork exists, and the mosaic must then be checked with landscape theatre images.
 - Posters still depend on Wikipedia being reachable at view time, and are not cleared for publication (D023).
+
+## Research update (8 Dec 2026)
+**For when theatre returns.** K09 part 1 sampled theatre routes. Théâtre de la Huchette showed a €0.99 per-ticket fee, non-exchangeable tickets and ID rules. Billet Réduc' distinguished a customer's change from an organiser's cancellation. These rules must be written out the same way for plays (D045, D047).

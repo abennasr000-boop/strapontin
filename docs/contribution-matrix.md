@@ -17,10 +17,13 @@ Read across: a source, and the concrete things in the product that exist because
 | **F006 First phone test and audit** | Search that keeps its text; resize and keyboard rules; native 16px filters with whole-word labels; lines that break between items; one name for the agenda page; header that fits 320px | D034, D035, D036 |
 | **F008 Client request: more films, gallery motion** | Films that open out of their tile with no stretched posters or text; 31 films; bookmark back in the tile corner | D038, D039 |
 | **F009 Client review of the mobile version** | Slower unfold with gliding neighbours and grain veil; closing in place; English-friendly showtimes in every area; Palmes d'or and critics' classics seasons; dock filter that keeps its value | D040, D041 |
+| **K09 Team research (parts 1, 2, 3, 4, 6, 8)** | Separate day and time filters with "dans les 2 heures"; filters carried to the film page; price line by fare; version legend in words; Paris time; access and entry proof in the summary; address and métro on the Venues list; sold-out state with alternatives; country in search; no pre-selected payment; separate card area; help on payment; seller and next steps; legal page. Also a research update on 16 earlier decisions (see K09) | D042, D045, D047; updates to D003–D013, D019, D021, D023, D025, D026, D034 |
+| **F010 Client requests, 8 Dec 2026** | No "ce soir" date; "Réserver" orangeade at rest; dark mode; Letterboxd mock | D042, D043, D044, D046 |
 | **F007 External accessibility review** | Full names for "FR", "EN" and the list counter; keyboard-visible filters; the AAA target and its exception list | D029–D034 |
 
 ## Where the grounding is thin
-- **No user evidence anywhere.** Every "segment" argument is a hypothesis. F006 is a single informal phone test.
+- **Very little user evidence.** K09 adds two exploratory interviews and 65 public comments. These are qualitative and not representative, but they are the first evidence from people. The prototype itself has still not been tested with users; F006 is a single informal phone test. The test protocols are in `update-plan-2026-12-research.md`, section 4.
 - **Accessibility is checked by tools only (K08).** No test with screen-reader users or on real devices yet; D029's AAA claim means "no automated violations".
-- **Hofstede scores and external statistics are quoted, not verified** (K03, K06, K07).
+- **Hofstede scores and external statistics are quoted, not verified** (K03, K06, K07, K09). K09 restates the same Hofstede and CNC values; agreement between team documents is not verification.
+- **The Letterboxd integration (D046) is a mock.** Whether Letterboxd's API and terms allow it is unknown.
 - **D016 and D017** rest mostly on taste so far. D016 has a test plan; D017 needs the client's call and ideally a quick preference test with people from the three segments.

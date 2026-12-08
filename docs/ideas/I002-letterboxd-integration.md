@@ -1,6 +1,6 @@
 # I002 · Letterboxd integration: watched, watchlist, friends
 
-**Raised by:** client, F004 (14 Nov 2026) · **Status:** logged, not built, feasibility not checked
+**Raised by:** client, F004 (14 Nov 2026) · **Status:** built as a mock on 8 Dec 2026 (D046); real feasibility still not checked
 
 ## Idea
 A user links their Letterboxd account. On each poster in the gallery and on the film page, the site shows whether they have already watched the film, whether it is on their watchlist, and whether friends they follow have seen it. Filters could follow: "ma watchlist à l'affiche cette semaine", "pas encore vus".
@@ -24,3 +24,10 @@ A user links their Letterboxd account. On each poster in the gallery and on the 
 - Dependence on one outside company's access rules.
 - Clutter: three more markers on every poster would hurt the lightness asked for in F003. Limit to one small mark per poster.
 - Our own "Ma liste" (D011) overlaps with the Letterboxd watchlist; decide which is the source of truth for a linked user.
+
+## Update (8 Dec 2026)
+Built as a mock at the client's request (F010), see D046. Open points:
+- The D010 tension is resolved: friends are shown by first name, with no counts.
+- Clutter is limited to one line per tile, for linked users only.
+- Source of truth: "Ma liste" stays the site's own list, and Letterboxd is a read-only section beside it.
+- Still open: API access, terms, and reliable title matching.

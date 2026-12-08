@@ -32,3 +32,6 @@ The client found the dark dock counter-intuitive. It is now light (paper tone, s
 
 ## Update (F006, F007, 24 Nov 2026)
 First phone test (F006): the dock lagged and typing failed. The causes and the rules that prevent them are in D035. The filters were rebuilt as native selects under a visible label, with whole-word wording rules (D034). Focus and target size follow D032 and D033. On phones the dock now spans the width, and on iOS it moves above the keyboard.
+
+## Research update (8 Dec 2026)
+**Changed by D042:** the dock holds four filters (day, time, area, version). On phones the shuffle button moves out of the dock and stays under the gallery. K09 parts 1 and 6 confirm search and filters as entry points; whether first-time users find them is still the open test.

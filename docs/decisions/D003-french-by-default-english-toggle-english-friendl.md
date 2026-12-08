@@ -20,3 +20,6 @@ Interface in French with an FR/EN switch. Titles and venue names stay French. A 
 
 ## Where it shows
 Header switch; finder and film-page version filters; legend under the finder.
+
+## Research update (8 Dec 2026)
+**Confirmed by K09 parts 1, 2, 3.** VO / VF / VOSTFR labels, an English option and English-subtitle sessions are all recommended, and a Paris venue sampled in part 1 runs English-subtitled sessions on Wednesdays. Codes were explained only in a tooltip, so a plain-word legend now sits under each film's showtimes (D045). The risk "English is the right second language" is still unverified.
