@@ -3,6 +3,7 @@
 What changed in the prototype, newest first. Each line points to the records that explain why. Earlier history is in the decision records (D001–D028) and in git.
 
 ## 8 Dec 2026 · Site map updated
+- `docs/sitemap.md`, a text site map listing every route, written on 1 Dec on a branch that was never merged (`claude/awesome-planck-klpfre`), is merged and refreshed: theatre, legal page, new filters, Letterboxd, 44 films, 14 plays, 7 venues, 7 seasons.
 - `docs/site-map.html`, and its shareable page, now shows the 8 Dec features, each marked "new":
   - the time filter;
   - the Letterboxd mock (tiles, opened film, My list, linking dialog);
