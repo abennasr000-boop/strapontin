@@ -23,3 +23,6 @@ The catalogue now lists fifteen real films (title, director, year, running time,
 
 ## Where it shows
 `W` data and `loadPosters()` in `site/index.html`.
+
+## Research update (8 Dec 2026)
+**Applied to new work.** French age ratings (K09 part 2) are deferred because they are facts about real films and must come from the CNC register, not from memory. The Letterboxd mock (D046) matches films through their original titles; it invents no facts about the films.

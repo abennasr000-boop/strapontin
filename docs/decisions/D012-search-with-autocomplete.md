@@ -18,3 +18,6 @@ Accent-insensitive autocomplete grouped by films, plays, seasons and venues, wit
 
 ## Where it shows
 Search field in the floating dock (D025); on phones it opens from the magnifier icon over the filters.
+
+## Research update (8 Dec 2026)
+**Confirmed by K09 part 1:** some users start from a title. **Extended for part 3**, which asks for search by director and country: directors were already searchable, and a film's country of origin now is too (D045). Dedicated director or country filters are deferred: the phone dock has no room (D034), and part 3 warns against clutter.

@@ -13,3 +13,6 @@
 ## Limits (stated by the team itself)
 - None of this proves that people struggle to find or compare independent venues.
 - The prototype's venues, programme and prices are fictional and do not represent CIP members.
+
+## Update (8 Dec 2026)
+K09 part 6 restates the CNC 75.1% proximity figure, and part 1 walks through Cinéfil, SéancesCiné, CIP and Le Champo first-hand. The Le Champo link lost the chosen time and added a €0.50 fee late. This is the first direct observation behind "users hop between sites". Used by D045 (address and métro on the Venues list).

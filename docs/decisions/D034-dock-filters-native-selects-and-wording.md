@@ -37,3 +37,6 @@
 
 ## Where it shows
 `dockOpts()`, `dockSel()`, `syncDock()`, `renderDock()` and the `.dsel` styles in `site/index.html`.
+
+## Research update (8 Dec 2026)
+**Applied to the new time filter (D042):** "Heure" at rest, a whole word when set ("Soirée", "Bientôt", "Après-midi"), and full wording in the picker ("Dans les 2 heures (aujourd'hui)"). Checked to fit without being cut at 320, 340, 360, 375, 390 and 414px, in French and English, with every combination of values.

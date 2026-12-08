@@ -28,6 +28,11 @@ function revokeGA4(){
   if(window.__ga4Loaded)gtag('consent','update',{analytics_storage:'denied'});
 }
 </script>
+<script>
+/* Theme (D044): set before the first paint so a dark-mode visitor never sees a light flash. An explicit choice wins over the system setting. */
+(function(){var t=null;try{t=JSON.parse(localStorage.getItem('strp_theme'))}catch(e){}
+ document.documentElement.dataset.theme=t||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})();
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Instrument+Serif:ital@0;1&family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <style>
 /* Layout concept: a grid sheet. Sage paper, hairline cells, wide serif capitals, one italic word, small extended sans labels. The home page is a gallery of posters with filters on top. Mobile first. Single committed look. */
@@ -39,7 +44,18 @@ function revokeGA4(){
   --italic:"Instrument Serif","Playfair Display",Georgia,serif;
   --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1); --hh:58px;
+  --cream:#FBF7F0; --halo:#F6F6EF; --vo:#90ADBF; --hov:rgba(35,20,23,.07); --scrim:rgba(35,20,23,.45);
+  --dock-bg:rgba(246,246,239,.94); --dock-solid:rgba(246,246,239,.97); --dock-sh:0 0 0 1px rgba(35,20,23,.1),0 14px 34px -10px rgba(35,20,23,.32),0 0 46px 8px rgba(255,255,248,.75);
   color-scheme:light;
+}
+/* dark mode (D044): same hues, values chosen for 7:1 text contrast on all three paper tones (K08 method). Orangeade surfaces keep #9C2B0B so cream text stays at 7.11:1. */
+:root[data-theme=dark]{
+  --paper:#1B1416; --paper-2:#251C1E; --paper-3:#30262A;
+  --ink:#EEEADF; --ink-2:#CFC7BB; --line:rgba(238,234,223,.26);
+  --accent-t:#F4AE94; --green:#DCC57A; --wine:#E7B3BE; --vo:#2D4554;
+  --halo:#120C0D; --hov:rgba(238,234,223,.1); --scrim:rgba(0,0,0,.6);
+  --dock-bg:rgba(37,28,30,.95); --dock-solid:rgba(37,28,30,.98); --dock-sh:0 0 0 1px rgba(238,234,223,.16),0 14px 34px -10px rgba(0,0,0,.7);
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -49,7 +65,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px #F6F6EF}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px var(--halo)}
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;margin:0;text-transform:uppercase;letter-spacing:.025em;text-wrap:balance}
 h1 em,h2 em,h3 em,.it{font:italic 400 1.12em/1 var(--italic);text-transform:none;letter-spacing:0}
 p{margin:0}
@@ -101,7 +117,7 @@ body{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}.optin{bottom:c
 
 /* actions */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:var(--paper-2);border:1px solid var(--ink);border-radius:2px;padding:13px 20px;font:600 12px var(--sans);font-stretch:118%;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s,transform .2s var(--ease)}
-.btn:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-1px)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--cream);transform:translateY(-1px)}
 .btn.go{background:var(--accent);border-color:var(--accent);color:#FBF7F0}
 .btn.go:hover{background:var(--accent-2)}
 .btn.ghost{background:transparent;color:var(--ink)}
@@ -109,7 +125,7 @@ body{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}.optin{bottom:c
 .btn.sm{padding:9px 14px;font-size:11.5px}
 .btn[disabled]{opacity:.35;pointer-events:none}
 .tag{display:inline-flex;align-items:center;font:600 11px/1 var(--sans);font-stretch:112%;letter-spacing:.07em;text-transform:uppercase;padding:4px 6px;border:1px solid var(--line);border-radius:2px;white-space:nowrap}
-.tag.vo{background:var(--blue);border-color:transparent}
+.tag.vo{background:var(--vo);border-color:transparent}
 .tag.en{background:var(--ink);color:var(--paper-2);border-color:var(--ink)}
 .tag.kind{border-color:var(--wine);color:var(--wine)}
 .tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
@@ -129,13 +145,14 @@ body{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}.optin{bottom:c
 .tk-main{padding:7px 12px;display:grid;align-content:center;min-width:88px}
 .tk-time{font:700 18px/1.2 var(--sans);font-variant-numeric:tabular-nums}
 .tk-sub{font-size:12.5px;line-height:1.3;color:var(--ink-2);white-space:nowrap}
-.tk-stub{padding:7px 12px;border-left:1px dashed var(--ink);display:grid;align-content:center;justify-items:center;transition:transform .3s var(--ease),background .2s,color .2s;transform-origin:0 100%;background:var(--paper-2)}
+.tk-stub{padding:7px 12px;border-left:1px dashed var(--ink);display:grid;align-content:center;justify-items:center;transition:transform .3s var(--ease),background .2s,color .2s;transform-origin:0 100%;background:var(--accent);color:var(--cream)}
 .tk-price{font:500 13px var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tk-cta{font:700 10.5px var(--sans);font-stretch:118%;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-t);white-space:nowrap}
+.tk-cta{font:700 10.5px var(--sans);font-stretch:118%;letter-spacing:.09em;text-transform:uppercase;color:var(--cream);white-space:nowrap}
 a.tk:hover{transform:translateY(-2px);box-shadow:0 10px 16px -12px rgba(35,20,23,.7)}
-a.tk:hover .tk-stub{background:var(--accent);color:#FBF7F0;transform:rotate(5deg) translate(2px,-1px)}
-a.tk:hover .tk-cta{color:#FBF7F0}
-.tk.past{border-style:dashed;border-color:var(--ink-2);background:transparent;color:var(--ink-2)}.tk.past .tk-sub{color:var(--ink-2)}
+a.tk:hover .tk-stub{background:var(--accent-2);transform:rotate(5deg) translate(2px,-1px)}
+.tk.past,.tk.full{border-style:dashed;border-color:var(--ink-2);background:transparent;color:var(--ink-2)}.tk.past .tk-sub,.tk.full .tk-sub{color:var(--ink-2)}
+.tk.full .tk-stub{background:transparent;color:var(--ink);border-left-color:var(--ink-2)}.tk.full .tk-cta{color:var(--ink);text-transform:none;letter-spacing:0;font-size:12px;font-weight:600}
+a.tk.full:hover .tk-stub{background:var(--paper-3);transform:none}
 .tk.past .tk-time{text-decoration:line-through}
 .tk-kind{position:absolute;top:-8px;left:9px;font:700 10px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;background:var(--paper);color:var(--wine);padding:2px 5px}
 .tks{display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}
@@ -188,16 +205,16 @@ main{display:block;min-height:70vh}
 .bm{position:absolute;z-index:2;top:18px;right:18px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(229,230,219,.92);display:grid;place-items:center;transition:transform .2s var(--ease),background .2s}
 @media(min-width:760px){.bm{top:24px;right:24px}}
 .bm:hover{transform:scale(1.1)}
-.bm svg{width:14px;height:14px;fill:none;stroke:var(--ink);stroke-width:1.6}
+.bm svg{width:14px;height:14px;fill:none;stroke:#231417;stroke-width:1.6}
 .bm[aria-pressed=true]{background:var(--accent)}
 .bm[aria-pressed=true] svg{fill:#FBF7F0;stroke:#FBF7F0}
 .bm.popped{animation:bmpop .45s var(--ease)}
 @keyframes bmpop{40%{transform:scale(1.35) rotate(-10deg)}}
-.bm.inline{position:static;flex:none;border:1px solid var(--ink);background:transparent}
+.bm.inline{position:static;flex:none;border:1px solid var(--ink);background:transparent}.bm.inline svg{stroke:var(--ink)}
 .bm.inline[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
 .after{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-block:26px 10px}
 .empty{padding:44px 0;display:grid;gap:14px;justify-items:start}
-.empty h3{font-size:22px}
+.empty h3,.empty h1{font-size:22px}
 .row{display:grid;grid-template-columns:54px minmax(170px,260px) 1fr;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .row .ph{width:54px}
 .row h3{font-size:15.5px;line-height:1.2}
@@ -231,7 +248,7 @@ main{display:block;min-height:70vh}
 .t.c2 .sc h3{font-size:clamp(17px,1.9vw,27px)}
 .t .sc h3 button{all:unset;cursor:pointer}
 .t .sc h3 button::after{content:"";position:absolute;inset:0}
-.t .sc h3 button:focus-visible{outline:none}.t:has(.sc h3 button:focus-visible){outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #F6F6EF}
+.t .sc h3 button:focus-visible{outline:none}.t:has(.sc h3 button:focus-visible){outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--halo)}
 .t .sc .by{font:italic 400 16.5px/1.15 var(--italic);opacity:.95}
 .t .sc .nx{font-size:13px;line-height:1.35;margin-top:3px}
 .t .sc .nx b{font-weight:700;font-variant-numeric:tabular-nums}
@@ -384,10 +401,10 @@ dl{margin:0}
 .eticket h2{font-size:24px}
 .eticket .b{border-top:1px dashed var(--ink);padding:18px 22px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
 .qr{width:100px;height:100px;display:grid;grid-template-columns:repeat(13,1fr);border:6px solid #F4F3EC;background:#F4F3EC}
-.qr i{background:var(--ink)}.qr i.o{background:none}
+.qr i{background:#231417}.qr i.o{background:none}
 
 /* overlays */
-.scrim{position:fixed;inset:0;background:rgba(35,20,23,.45);z-index:70;animation:fadein .25s}
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:70;animation:fadein .25s}
 .panel{position:fixed;z-index:71;background:var(--paper);overflow:auto;display:grid;gap:18px;align-content:start}
 .panel header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .panel h2{font-size:24px}
@@ -396,7 +413,7 @@ dl{margin:0}
 .drawer{top:0;right:0;bottom:0;width:min(430px,100%);border-left:1px solid var(--ink);padding:calc(22px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) 22px 22px;animation:slide .4s var(--ease)}
 @keyframes slide{from{transform:translateX(100%)}}
 @keyframes up{from{transform:translateY(100%)}}
-.drawer .it{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.drawer .it{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font:400 15.5px/1.45 var(--sans)}
 .drawer .it a{font-weight:600;text-decoration:none}
 .drawer .it small{display:block;font-size:13px;color:var(--ink-2)}
 .sheet{left:0;right:0;bottom:0;max-height:88vh;border-top:1px solid var(--ink);border-radius:14px 14px 0 0;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));animation:up .4s var(--ease)}
@@ -429,26 +446,26 @@ footer p{max-width:44ch;font-size:14px;color:var(--ink-2);margin-top:12px}
 .allp,.lang button,.tbtn,.cy .foot a,.drawer .it{position:relative}.sr{top:0;left:0}
 .tabbar{display:none!important}
 body{padding-bottom:0}
-.dock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px) + var(--kb,0px));translate:-50% 0;z-index:56;display:flex;align-items:center;gap:2px;background:rgba(246,246,239,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);border-radius:999px;padding:6px 7px 6px 8px;box-shadow:0 0 0 1px rgba(35,20,23,.1),0 14px 34px -10px rgba(35,20,23,.32),0 0 46px 8px rgba(255,255,248,.75);max-width:calc(100% - 20px);animation:dockin .6s var(--ease)}
+.dock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px) + var(--kb,0px));translate:-50% 0;z-index:56;display:flex;align-items:center;gap:2px;background:var(--dock-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);border-radius:999px;padding:6px 7px 6px 8px;box-shadow:var(--dock-sh);max-width:calc(100% - 20px);animation:dockin .6s var(--ease)}
 @keyframes dockin{from{transform:translateY(24px)}}
-.dock :focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px #F6F6EF}
+.dock :focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px var(--halo)}
 .dock #q{background:none;border:0;color:inherit;width:190px;padding:10px 6px 10px 0;font-size:14.5px;outline:0;min-width:0}
 .dock #q::placeholder{color:var(--ink-2)}
 .dock #q::-webkit-search-cancel-button{display:none}
-.dk-sep{width:1px;height:22px;background:rgba(35,20,23,.2);margin:0 6px;flex:none}
+.dk-sep{width:1px;height:22px;background:var(--line);margin:0 6px;flex:none}
 .dk-b,.dsel{flex:none;background:transparent;border:0;color:inherit;font:500 14px var(--sans);padding:10px 13px;border-radius:99px;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;transition:background .2s}
 /* background-color only: the shorthand reset the arrow's size and position, and iOS keeps :hover after a tap, so an active filter became a dark triangle with no readable value (F009) */
-.dk-b:hover,.dsel:hover{background-color:rgba(35,20,23,.07)}
-.dsel{position:relative;padding-right:28px;max-width:200px;min-width:0;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#231417 50%),linear-gradient(135deg,#231417 50%,transparent 50%);background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.dk-b:hover,.dsel:hover{background-color:var(--hov)}
+.dsel{position:relative;padding-right:28px;max-width:200px;min-width:0;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px;background-repeat:no-repeat}
 .dsel-t{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .dsel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;appearance:none;-webkit-appearance:none;border:0;margin:0;padding:0;font-size:16px;cursor:pointer}
 .dsel select:focus-visible{outline:none;box-shadow:none}
-.dsel:has(select:focus-visible){outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px #F6F6EF}
+.dsel:has(select:focus-visible){outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px var(--halo)}
 @supports not selector(:has(*)){.dsel:focus-within{outline:3px solid var(--ink);outline-offset:2px}}
-.dsel.on{background-color:var(--ink);color:#F2F0E7;font-weight:600;background-image:linear-gradient(45deg,transparent 50%,#F2F0E7 50%),linear-gradient(135deg,#F2F0E7 50%,transparent 50%)}
+.dsel.on{background-color:var(--ink);color:var(--paper);font-weight:600;background-image:linear-gradient(45deg,transparent 50%,var(--paper) 50%),linear-gradient(135deg,var(--paper) 50%,transparent 50%)}
 .dsel.on:hover{background-color:var(--ink)}
 .dsel option{color:#231417;background:#fff}
-.dk-go{background:var(--accent);color:#FBF7F0;width:44px;height:44px;justify-content:center;padding:0;margin-left:4px}
+.dk-go{background:var(--accent);color:var(--cream);width:44px;height:44px;justify-content:center;padding:0;margin-left:4px}
 .dk-go:hover{background:var(--accent-2)}
 .dk-sx{display:none}
 .dock .ac{position:absolute;left:0;right:0;top:auto;bottom:calc(100% + 12px);max-height:min(440px,calc(var(--vvh,100vh) - 150px));overscroll-behavior:contain;color:var(--ink);border-radius:14px;box-shadow:0 20px 44px -14px rgba(35,20,23,.6)}
@@ -464,20 +481,22 @@ footer .wrap{padding-bottom:120px}
 @media(max-width:820px){.hd-row{flex-wrap:nowrap;gap:14px}.logo{font-size:0;gap:0;margin-right:0}.hd .nav{display:flex;order:0;flex-basis:auto;padding:0;gap:14px;margin-right:auto}.hd .tbtn{display:inline-flex}.tools{gap:10px}
  .dock{padding:5px;left:10px;right:10px;translate:none;max-width:none;justify-content:space-between}
  .dock #q{display:none}.dk-b{padding:11px 10px}.dk-so{width:44px;height:44px;justify-content:center;padding:0}
- .dsel{flex:0 1 auto;font-size:13.5px;padding:11px 20px 11px 10px;max-width:none;background-position:calc(100% - 11px) 55%,calc(100% - 6px) 55%}
- .dk-sep,#vb,#vb-sep{display:none}.vlink{display:inline-flex!important}.dk-go{width:44px;height:44px;margin-left:2px}
+ .dsel{flex:0 1 auto;font-size:13.5px;padding:11px 19px 11px 8px;max-width:none;background-position:calc(100% - 10px) 55%,calc(100% - 5px) 55%}
+ .dock{gap:0}.dsel.on{font-weight:500}
+ .dk-sep,#vb,#vb-sep,.dk-go{display:none}.vlink{display:inline-flex!important}
  .dock.srch #q{display:block;flex:1;width:auto;font-size:16px;padding-left:4px}.dock.srch .dsel,.dock.srch .dk-sep,.dock.srch #vb,.dock.srch .dk-go{display:none}.dock.srch .dk-sx{display:inline-flex;font-size:22px;width:40px;height:40px;justify-content:center;padding:0}
  .meta .stats{order:3;flex-basis:100%}.meta .vlink{margin-left:auto}
  .mos .t{margin:0!important}
  .dock:not(:has(.dsel)):not(.srch){left:50%;right:auto;translate:-50% 0}}
 @media(max-width:420px){.lang button[aria-pressed=true]{display:none}.hd .nav{gap:12px;letter-spacing:.06em}.tools{gap:8px}.hd-row{gap:10px}}
 @media(max-width:350px){.hd .nav{gap:9px;font-stretch:100%;letter-spacing:.04em}}
-@media(max-width:360px){.dock{padding:4px;left:8px;right:8px}.dk-go{display:none}.dsel{font-size:12.5px;padding-left:7px;padding-right:17px;background-position:calc(100% - 9px) 55%,calc(100% - 4px) 55%}}
+@media(max-width:400px){.dsel{font-size:12.5px;padding-left:6px;padding-right:16px;background-position:calc(100% - 9px) 55%,calc(100% - 4px) 55%}}
+@media(max-width:360px){.dock{padding:3px;left:6px;right:6px}.dk-go{display:none}.dsel{font-size:12px;letter-spacing:-.01em;padding-left:5px;padding-right:14px;background-position:calc(100% - 8px) 55%,calc(100% - 3px) 55%}.dk-so{min-width:42px}}
 /* target size: 44px minimum (WCAG 2.5.5). Small visual buttons get an invisible larger hit area. */
 .nav a,.lang button,.tbtn{min-height:44px;display:inline-flex;align-items:center}.lang button{min-width:44px;justify-content:center;padding:0 4px}
 .bm.inline,.x{position:relative}.bm::before,.x::before{content:"";position:absolute;inset:-5px;border-radius:50%}
 .x{width:40px;height:40px}.x::before{inset:-2px}
-.dk-so,.dk-go,.dk-sx{min-width:44px;min-height:44px}.dsel,.dk-b{min-height:44px}
+.dk-so,.dk-go,.dk-sx{min-width:44px;min-height:44px}.dsel,.dk-b{min-height:44px}.dsel{min-width:44px}
 .chips button,.vt button,.fbtn,.days button{min-height:44px}.fbtn{padding:0 15px}
 .steps button{min-height:44px}.stepper button{width:44px;height:44px}
 .check{min-height:44px}.pay label{min-height:44px}
@@ -485,11 +504,53 @@ footer .wrap{padding-bottom:120px}
 /* text runs that must not break in the middle */
 .stats span,.nw{white-space:nowrap}
 /* touch screens: no sticky hover lifts, lighter fixed dock (backdrop blur over scrolling posters is costly on phones) */
-@media(pointer:coarse){.dock{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(246,246,239,.97)}.dock #q{font-size:16px}.lang button,.tbtn{min-height:40px}}
-@media(hover:none){a.tk:hover,.btn:hover,.bm:hover{transform:none;box-shadow:none}.btn:hover{background:var(--ink);border-color:var(--ink)}.btn.go:hover{background:var(--accent);border-color:var(--accent)}.btn.ghost:hover{background:transparent;color:var(--ink)}
- a.tk:hover .tk-stub{background:var(--paper-2);color:inherit;transform:none}a.tk:hover .tk-cta{color:var(--accent-t)}.t:not(.on):hover .timg img,.ven:hover .fac svg{transform:none}.cell:hover .ph{transform:none;box-shadow:none}.dk-b:hover,.dsel:not(.on):hover{background-color:transparent}}
+@media(pointer:coarse){.dock{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--dock-solid)}.dock #q{font-size:16px}.lang button,.tbtn{min-height:40px}}
+@media(hover:none){a.tk:hover,.btn:hover,.bm:hover{transform:none;box-shadow:none}.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper-2)}.btn.go:hover{background:var(--accent);border-color:var(--accent)}.btn.ghost:hover{background:transparent;color:var(--ink)}
+ a.tk:hover .tk-stub{background:var(--accent);transform:none}a.tk.full:hover .tk-stub{background:transparent}.t:not(.on):hover .timg img,.ven:hover .fac svg{transform:none}.cell:hover .ph{transform:none;box-shadow:none}.dk-b:hover,.dsel:not(.on):hover{background-color:transparent}}
 .t.on .timg{height:min(52svh,120vw)}
 @media(min-width:760px){.t.on .timg{height:100%}}
+
+/* theme switch (D044) */
+.thm{background:none;border:0;padding:0;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
+.thm svg{width:17px;height:17px}
+/* phones: the header has no room for a fourth control at 320px (D036); the switch moves to My list and the footer, and the system setting is followed by default */
+@media(max-width:820px){.hd .thm{display:none}}
+.thm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:6px}
+.thm-row .fbtn{gap:8px}.thm-row svg{width:15px;height:15px}
+/* plain-word fine print: price expectations, version legend, rules (D045) */
+.fine{font-size:13px;line-height:1.45;color:var(--ink-2);max-width:62ch}
+.fine b{color:var(--ink);font-weight:600}
+/* Letterboxd, mock (D046): one quiet line on a tile, a clearer block once a film is opened */
+.t .sc .lb-t{font-size:12px;line-height:1.3;letter-spacing:.02em;margin-top:2px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t .sc .lb-t::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;border:1px solid currentColor;margin:0 6px 1px 0;vertical-align:middle}
+.lbx{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px;font-size:14px;max-width:56ch}
+.lbx p{margin:0}
+.lbx .lab{display:flex;gap:8px;align-items:center}
+.lbx .who{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lbx .ini{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--ink);font:600 11px/1 var(--sans);letter-spacing:.02em}
+.stars{color:var(--ink);letter-spacing:.08em}
+.lbx-c{background:none;border:0;padding:0;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;color:var(--ink);text-align:left}
+.lbx-c:disabled{opacity:.6;text-decoration:none}
+.lbd{left:50%;top:50%;translate:-50% -50%;width:min(470px,calc(100% - 28px));max-height:calc(100% - 28px);border:1px solid var(--ink);padding:24px;animation:fadein .25s}
+.lbd ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14.5px}
+.lbd .two{display:flex;gap:10px;flex-wrap:wrap}
+.drawer .lbs{display:grid;gap:8px}
+/* booking: no default payment method, a separate card area, help, legal links (D047) */
+.vault{margin-top:6px;border:1px solid var(--ink);border-radius:8px;background:var(--paper-3);padding:16px 18px;display:grid;gap:8px;max-width:60ch}
+.vault .vh{display:flex;gap:10px;align-items:center;font-weight:700}
+.vault svg{width:18px;height:18px;flex:none}
+.vault .fld{border:1px dashed var(--ink-2);border-radius:4px;padding:12px;font-size:13.5px;color:var(--ink-2)}
+.help{margin-top:18px;border-top:1px solid var(--line);max-width:62ch}
+.help summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.help dl{display:grid;gap:10px;padding:4px 0 10px;font-size:14px}
+.help dt{font-weight:600}
+.help dd{margin:2px 0 0;color:var(--ink-2)}
+.legal-l{font-size:13.5px;color:var(--ink-2);margin-top:12px}
+.legal-l a,.fine a{min-height:auto;display:inline}
+.legal{max-width:70ch}
+.legal section{padding-block:22px;border-top:1px solid var(--line);display:grid;gap:10px}
+.legal ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.legal h2{font-size:clamp(20px,2.6vw,28px)}
 </style>
 
 <a class="skip" href="#main" id="skip">Aller au contenu</a>
@@ -502,9 +563,9 @@ footer .wrap{padding-bottom:120px}
 
 <script>
 /* ---------- state ---------- */
-const S={lang:'fr',when:null,arr:'all',ver:'all',kind:'all',view:'gal',list:[],follow:[],cookie:null,fday:0,fver:'all',fmom:'all',facc:false,vday:0,bk:null,route:{n:'home'},drawer:false,sheet:null,q:'',img:{}};
+const S={lang:'fr',when:null,mom:'all',arr:'all',ver:'all',kind:'all',lbd:false,lbBusy:false,lbx:null,view:'gal',list:[],follow:[],cookie:null,fday:0,fver:'all',fmom:'all',facc:false,vday:0,bk:null,route:{n:'home'},drawer:false,sheet:null,q:'',img:{}};
 const store={get(k,d){try{const v=localStorage.getItem('strp_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('strp_'+k,JSON.stringify(v))}catch(e){}}};
-S.lang=store.get('lang','fr');S.list=store.get('list3',[]);S.follow=store.get('follow',[]);S.cookie=store.get('cookie',null);if(S.cookie==='yes'){loadClarity();loadGA4()}S.img=store.get('img2',{});
+S.lang=store.get('lang','fr');S.list=store.get('list3',[]);S.follow=store.get('follow',[]);S.cookie=store.get('cookie',null);if(S.cookie==='yes'){loadClarity();loadGA4()}S.img=store.get('img2',{});S.theme=store.get('theme',null);S.lb=store.get('lb',null);
 const tr=(fr,en)=>S.lang==='fr'?fr:en;
 const L=x=>x&&typeof x==='object'&&!Array.isArray(x)?x[S.lang]:x;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -660,10 +721,12 @@ const wi=id=>W.findIndex(w=>w.id===id), vi=id=>V.findIndex(v=>v.id===id);
 const ORDER=W.map((_,i)=>i).sort(()=>Math.random()-.5);
 
 /* ---------- dates & screenings ---------- */
-const BASE=new Date();BASE.setHours(0,0,0,0);
+/* Paris time, whatever the visitor's device clock says (D045): a visitor abroad saw times shifted by hours on other sites (F010, part 3) */
+const parisNow=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()),g=t=>+(p.find(x=>x.type===t)||{value:0}).value;return{y:g('year'),m:g('month'),d:g('day'),h:g('hour')%24,mi:g('minute')}};
+const BASE=(()=>{const n=parisNow();return new Date(n.y,n.m-1,n.d)})();
 const dayDate=o=>{const d=new Date(BASE);d.setDate(d.getDate()+o);return d};
 /* mockup clock: after 16h00 the demo pretends it is 16h00, so 'today' always has a full programme */
-const nowMin=()=>{const n=new Date();return Math.min(n.getHours()*60+n.getMinutes(),960)};
+const nowMin=()=>{const n=parisNow();return Math.min(n.h*60+n.mi,960)};
 const loc=()=>S.lang==='fr'?'fr-FR':'en-GB';
 const fmtDay=(o,opt)=>new Intl.DateTimeFormat(loc(),opt||{weekday:'long',day:'numeric',month:'long'}).format(dayDate(o));
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
@@ -683,8 +746,11 @@ const endT=s=>s.t+(V[s.v].type==='cinema'&&!s.kind?15:0)+W[s.w].dur;
 const enFriendly=s=>W[s.w].ol==='en'||s.ver==='VFSTA';
 const verOk=(s,f)=>f==='all'||(f==='vo'&&s.ver==='VOSTFR')||(f==='vf'&&s.ver!=='VOSTFR')||(f==='en'&&enFriendly(s));
 const weekendDays=()=>{const out=[];for(let d=0;d<7;d++){const k=dayDate(d).getDay();if(k===6||k===0){out.push(d);if(k===0)break}}return out};
-const whenDays={today:()=>[0],tonight:()=>[0],tomorrow:()=>[1],weekend:weekendDays,week:()=>[0,1,2,3,4,5,6]};
-const finderSet=()=>ALL.filter(s=>whenDays[S.when]().includes(s.d)&&up(s)&&(S.when!=='tonight'||s.t>=1080)&&(S.arr==='all'||V[s.v].arr===S.arr)&&verOk(s,S.ver)&&(S.kind==='all'||W[s.w].type===S.kind));
+const whenDays={today:()=>[0],tomorrow:()=>[1],weekend:weekendDays,week:()=>[0,1,2,3,4,5,6]};
+const momOk=(s,m)=>m==='all'||(m==='soon'&&s.d===0&&s.t-nowMin()<=120)||(m==='am'&&s.t<720)||(m==='pm'&&s.t>=720&&s.t<1080)||(m==='eve'&&s.t>=1080);
+/* sold out (D045): a fact, shown with a way to other showtimes; never a countdown or a 'few seats left' (D010) */
+const full=s=>!s.kind&&s.d<6&&((s.t*3+s.d*11+s.w*7+s.v*5)%19===0);
+const finderSet=()=>ALL.filter(s=>whenDays[S.when]().includes(s.d)&&up(s)&&momOk(s,S.mom)&&(S.arr==='all'||V[s.v].arr===S.arr)&&verOk(s,S.ver)&&(S.kind==='all'||W[s.w].type===S.kind));
 S.when='today';
 
 /* ---------- components ---------- */
@@ -704,13 +770,68 @@ function facade(v){const[sky,wall,n]=v.fac,ink='#231417',cream='#E5E6DB',dw=120/
 function chip(s,o={}){const v=V[s.v],sub=o.venue?`${esc(v.name)} · ${v.arr}`:`${tr('fin','ends')} ≈ ${fmtT(endT(s))}`;
  const time=(o.day&&s.d>0?dayShort(s.d)+' ':'')+fmtT(s.t),kind=s.kind&&!o.nokind?`<span class="tk-kind">${L(KIND[s.kind])}</span>`:'';
  if(!up(s))return `<span class="tk past">${kind}<span class="tk-main"><span class="tk-time">${time}</span><span class="tk-sub">${tr('Séance passée','Already started')}</span></span></span>`;
+ if(full(s)){const w=W[s.w],here=S.route.n==='film'&&S.route.id===w.id,inner=`<span class="tk-main"><span class="tk-time">${time}</span><span class="tk-sub">${sub}</span></span><span class="tk-stub"><span class="tk-price">${tr('Complet','Sold out')}</span>${here?'':`<span class="tk-cta">${tr('Autres séances','Other times')} →</span>`}</span>`;
+  return here?`<span class="tk full" aria-label="${esc(tr('Complet : ','Sold out: ')+fmtDay(s.d)+' '+fmtT(s.t)+', '+v.name)}">${kind}${inner}</span>`:`<a class="tk full" href="#film-${w.id}" data-to="sessions" aria-label="${esc(tr('Complet : ','Sold out: ')+w.t+', '+fmtDay(s.d)+' '+fmtT(s.t)+', '+v.name+tr('. Voir les autres séances','. See other showtimes'))}">${kind}${inner}</a>`}
  return `<a class="tk" href="#reserver-${s.id}" aria-label="${esc(tr('Réserver','Book')+' '+W[s.w].t+', '+fmtDay(s.d)+' '+fmtT(s.t)+', '+v.name+', '+fmtP(v.p.full))}">${kind}<span class="tk-main"><span class="tk-time">${time}</span><span class="tk-sub">${sub}${o.venue&&s.ver!=='VF'?' · '+(s.ver==='VFSTA'?'ST EN':'VO'):''}</span></span><span class="tk-stub"><span class="tk-price">${fmtP(v.p.full)}</span><span class="tk-cta">${tr('Réserver','Book')}</span></span></a>`}
 const BM='<svg viewBox="0 0 16 16"><path d="M3.5 1.5h9v13L8 11l-4.5 3.5z"/></svg>';
 const bm=(id,cls='')=>{const on=S.list.includes(id),w=W[wi(id)];return `<button class="bm ${cls}" data-act="save" data-id="${id}" aria-pressed="${on}" aria-label="${esc(tr('Garder ','Save ')+(w?w.t:'')+tr(' dans ma liste',' to my list'))}">${BM}</button>`};
 const fbtn=(id,what)=>{const on=S.follow.includes(id);return `<button class="fbtn" data-act="follow" data-id="${id}" aria-pressed="${on}">${on?'✓ '+tr('Suivi','Following'):'+ '+tr('Suivre ','Follow ')+what}</button>`};
+/* plain words for what a price and a version code mean (D045; F010 parts 2 and 6) */
+const priceNote=()=>`<p class="fine">${tr('Prix affichés : <b>plein tarif TTC</b>, sans frais. Tarif réduit, enfant, carnet ou Pass Culture : au choix à l’étape suivante, avant tout paiement.','Prices shown: <b>full price, all-in</b>, no fees. Reduced, child, carnet or Pass Culture fares: chosen at the next step, before any payment.')}</p>`;
+function verLegend(w){const k=W.indexOf(w),vs=[...new Set(ALL.filter(s=>s.w===k).map(s=>s.ver))],en=w.ol==='en'||vs.includes('VFSTA');if(!vs.length)return '';
+ return `<p class="fine">${vs.map(v=>`<b>${v==='VFSTA'?'VF · ST EN':v}</b> : ${L(VERT[v]).charAt(0).toLowerCase()+L(VERT[v]).slice(1)}`).join(' · ')}${en?` · <b>English-friendly</b> : ${tr('en anglais ou sous-titré en anglais','in English or with English subtitles')}`:''}</p>`}
 function rows(list,o={}){const by=new Map();list.forEach(s=>{if(!by.has(s.w))by.set(s.w,[]);by.get(s.w).push(s)});
  return [...by].map(([k,ss])=>{const w=W[k],max=o.max||5;return `<div class="row"><a href="#film-${w.id}" tabindex="-1" aria-hidden="true">${poster(w)}</a><div><h3><a href="#film-${w.id}">${esc(w.t)}</a></h3><p class="by">${esc(w.by)} · ${dur(w.dur)}</p><div class="tags">${[...new Set(ss.map(s=>s.ver))].map(x=>verTag(x,w)).join('')}</div></div><div class="tks">${ss.slice(0,max).map(s=>chip(s,o)).join('')}${ss.length>max?`<a class="allp" href="#film-${w.id}">+${ss.length-max}<span class="sr"> ${tr('autres séances pour','more showtimes for')} ${esc(w.t)}</span> →</a>`:''}</div></div>`}).join('')}
 const LOGO='<span><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M7 3.2c-.3 6 .2 13-.1 19.6M9.7 3c.3 5-.2 11 .1 15.4M7 3.2c.8-.9 2-.9 2.7-.2"/><path class="flap" d="M9.9 18.5c3-3.4 6-6.4 9-9.4c1.4-.9 2.6.3 1.8 1.7c-2.8 3.2-6 6.4-9.3 9.7"/><circle cx="9.3" cy="20" r="1.1"/><path d="M8.5 21.2c-.2 1.8 0 3.5-.1 5.2M5.3 26.6c2-.2 4.1-.1 6.1 0"/></svg></span>';
+
+/* ---------- Letterboxd: MOCK API (D046) ----------
+   Letterboxd's API is not public; access is by application, and its terms have not been checked (I002). Nothing here talks to
+   Letterboxd. LB_API stands in for the server we would call: it answers after a delay, like a network request, and only with the
+   demo account below. Its films are keyed by Letterboxd-style slugs of the ORIGINAL title, so the site has to match them to its own
+   French titles (lbSlug), which is the real integration problem. Read-only: Strapontin never writes to the user's account. */
+const lbSlug=w=>norm((w.wk||w.t).replace(/_\([^)]*\)$/,'')).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const LB_API={
+ wait:ms=>new Promise(r=>setTimeout(r,ms)),
+ DB:{user:{username:'demo.strapontin',display:'Compte démo'},
+  watchlist:['past-lives','perfect-days','drive-my-car','all-we-imagine-as-light','the-zone-of-interest','fallen-leaves','close','yi-yi','jeanne-dielman-23-quai-du-commerce-1080-bruxelles','it-was-just-an-accident','burning','tokyo-story'],
+  ratings:{'anatomy-of-a-fall':4.5,'parasite':5,'in-the-mood-for-love':5,'aftersun':4,'portrait-of-a-lady-on-fire':4.5,'the-400-blows':4,'moonlight':3.5,'shoplifters':4.5,'titane':3,'cleo-from-5-to-7':4,'the-worst-person-in-the-world':4.5},
+  friends:[{username:'camille.v',name:'Camille',watchlist:['perfect-days','past-lives','la-chimera','fallen-leaves','anora','tokyo-story']},
+   {username:'yanis_b',name:'Yanis',watchlist:['drive-my-car','perfect-days','burning','decision-to-leave','the-zone-of-interest','titane']},
+   {username:'ines.l',name:'Inès',watchlist:['all-we-imagine-as-light','atlantique','close','cleo-from-5-to-7','pather-panchali']},
+   {username:'theo.m',name:'Théo',watchlist:['jeanne-dielman-23-quai-du-commerce-1080-bruxelles','beau-travail','yi-yi','anatomy-of-a-fall']},
+   {username:'margaux.d',name:'Margaux',watchlist:['the-umbrellas-of-cherbourg','mon-oncle','past-lives','it-was-just-an-accident','amour']}]},
+ /* the consent screen would be Letterboxd's own; the demo returns a token for the demo account */
+ async authorize(){await this.wait(700);return{token:'demo-'+Date.now().toString(36),user:this.DB.user}},
+ async library(token){await this.wait(450);if(!token)throw new Error('401');const d=this.DB;
+  return{user:d.user,watchlist:d.watchlist.slice(),ratings:{...d.ratings},friends:d.friends.map(f=>({name:f.name,username:f.username,watchlist:f.watchlist.slice()}))}}};
+function lbFor(w){const x=S.lbx;if(!x)return null;const k=lbSlug(w);return{wl:x.watchlist.includes(k),r:x.ratings[k]||0,fr:x.friends.filter(f=>f.watchlist.includes(k)).map(f=>f.name)}}
+const lbNum=r=>S.lang==='fr'?String(r).replace('.',','):String(r);
+const lbStars=r=>'★'.repeat(Math.floor(r))+(r%1?'½':'');
+const lbNames=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+tr(' et ',' and ')+a[a.length-1];
+/* gallery tile: one quiet line, at most two facts, words rather than an icon alone */
+function lbLine(w){const d=lbFor(w);if(!d||!(d.wl||d.r||d.fr.length))return '';
+ const fr=d.fr.length?d.fr[0]+(d.fr.length>1?' +'+(d.fr.length-1):''):'',mine=d.r?`${tr('Vu','Seen')} ★ ${lbNum(d.r)}`:d.wl?tr('Ma watchlist','My watchlist'):'';
+ const vis=mine?mine+(fr?' · '+fr:''):tr('Watchlist de ','On the watchlist of ')+fr;
+ const full=[d.r?tr('vu, votre note ','seen, your rating ')+lbNum(d.r)+tr(' sur 5',' out of 5'):d.wl?tr('dans votre watchlist','on your watchlist'):'',d.fr.length?tr('dans la watchlist de ','on the watchlist of ')+lbNames(d.fr):''].filter(Boolean).join(' ; ');
+ return `<p class="lb-t"><span aria-hidden="true">${esc(vis)}</span><span class="sr">Letterboxd : ${esc(full)}</span></p>`}
+/* opened film and film page: the same facts, clearer, with names */
+function lbBlock(w){if(!S.lb)return `<div class="lbx"><button class="lbx-c" data-act="lb-open">${tr('Relier Letterboxd : votre watchlist, vos notes et celles de vos ami·es','Link Letterboxd: your watchlist, ratings and your friends’ watchlists')}</button></div>`;
+ const d=lbFor(w),head=`<p class="lab">Letterboxd <span aria-hidden="true">·</span> @${esc(S.lb.user.username)}</p>`;
+ if(!d)return `<div class="lbx">${head}<p class="fine">${tr('Chargement…','Loading…')}</p></div>`;
+ const me=d.r?`<p>${tr('Vu · votre note','Seen · your rating')} <span class="stars" aria-hidden="true">${lbStars(d.r)}</span><span class="sr">${lbNum(d.r)} ${tr('sur 5','out of 5')}</span> <span aria-hidden="true">(${lbNum(d.r)})</span></p>`:d.wl?`<p><b>${tr('Dans votre watchlist','On your watchlist')}</b></p>`:`<p class="fine">${tr('Pas dans votre watchlist.','Not on your watchlist.')}</p>`;
+ const fr=d.fr.length?`<div class="who">${d.fr.map(n=>`<span class="ini" aria-hidden="true">${esc(n[0])}</span>`).join('')}<span>${tr(d.fr.length>1?'Dans la watchlist de ':'Dans la watchlist de ','On the watchlist of ')}${esc(lbNames(d.fr))}</span></div>`:'';
+ return `<div class="lbx" role="group" aria-label="Letterboxd">${head}${me}${fr}</div>`}
+async function lbLoad(){if(!S.lb)return;try{S.lbx=await LB_API.library(S.lb.token)}catch(e){S.lb=null;S.lbx=null;store.set('lb',null)}lbRefresh()}
+function lbRefresh(){if(S.route.n==='home')part('hb',homeBody());else if(S.route.n==='film')paint(true);if(S.drawer)layer()}
+async function lbConnect(){S.lbBusy=true;layer();const r=await LB_API.authorize();S.lb={token:r.token,user:r.user};store.set('lb',S.lb);S.lbBusy=false;S.lbd=false;
+ const fromDrawer=S.lbFrom==='drawer';if(fromDrawer)S.drawer=true;layer();await lbLoad();toast(tr('Letterboxd relié (démo)','Letterboxd linked (demo)'));if(fromDrawer){const x=$('#dx');if(x)x.focus()}else restoreFocus()}
+function lbClose(){S.lbd=false;const fromDrawer=S.lbFrom==='drawer';if(fromDrawer)S.drawer=true;layer();if(fromDrawer){const x=$('#dx');if(x)x.focus()}else if(opener&&document.contains(opener)){opener.focus({preventScroll:true});opener=null}else restoreFocus()}
+function lbDisconnect(){S.lb=null;S.lbx=null;store.set('lb',null);lbRefresh();layer();toast(tr('Letterboxd déconnecté, données effacées','Letterboxd unlinked, data deleted'));const x=$('#dx');if(x)x.focus()}
+const ICON={moon:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1z"/></svg>',
+ sun:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"/></svg>',
+ lock:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="9" width="12" height="8.5" rx="1.5"/><path d="M6.8 9V6.5a3.2 3.2 0 0 1 6.4 0V9"/></svg>'};
+const isDark=()=>document.documentElement.dataset.theme==='dark';
+function applyTheme(){document.documentElement.dataset.theme=S.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
 
 /* ---------- chrome ---------- */
 function renderChrome(){const r=S.route.n,cur=k=>k===r||(k==='home'&&['film','book'].includes(r))?' aria-current="page"':'';
@@ -719,51 +840,54 @@ function renderChrome(){const r=S.route.n,cur=k=>k===r||(k==='home'&&['film','bo
   <a class="logo" href="#home" aria-label="Strapontin, ${tr('accueil','home')}">${LOGO}Strapontin</a>
   <nav class="nav lab" aria-label="${tr('Navigation principale','Main navigation')}"><a href="#home"${cur('home')}><span class="lg">${tr('À l’affiche','Now showing')}</span><span class="sm">${tr('Affiche','Films')}</span></a><a href="#agenda"${cur('agenda')}>${tr('Agenda','What’s on')}</a><a href="#salles"${cur('salles')}>${tr('Salles','Venues')}</a></nav>
   <div class="tools lab"><div class="lang" role="group" aria-label="${tr('Langue','Language')}"><button data-act="lang" data-v="fr" aria-pressed="${S.lang==='fr'}" lang="fr">FR<span class="sr"> – français</span></button><button data-act="lang" data-v="en" aria-pressed="${S.lang==='en'}" lang="en">EN<span class="sr"> – English</span></button></div>
+  <button class="thm" data-act="theme" aria-pressed="${isDark()}" aria-label="${tr('Mode sombre','Dark mode')}" title="${tr('Mode sombre','Dark mode')}">${isDark()?ICON.sun:ICON.moon}</button>
   <button class="tbtn lab" data-act="drawer" aria-haspopup="dialog"><span class="tl">${tr('Ma liste','My list')}</span><svg width="12" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 1.5h9v13L8 11l-4.5 3.5z"/></svg><b id="listn" class="num">${S.list.length+S.follow.length}</b><span class="sr">${tr(' élément(s) enregistré(s)',' saved item(s)')}</span></button></div>
  </div></header>`;
  if(S.so)$('#hd').classList.add('so');
  $('#foot').innerHTML=`<div class="wrap"><div><a class="logo" href="#home">${LOGO}Strapontin</a><p>${tr("La billetterie des cinémas indépendants et des théâtres de poche de Paris.","Tickets for the independent cinemas and pocket theatres of Paris.")}</p><p class="lab" style="margin-top:14px">${tr('Maquette interne · heure de démonstration figée à 16h00 en soirée · salles, séances et prix fictifs · affiches chargées depuis Wikipédia pour revue, droits non acquis · aucun paiement réel','Internal mockup · demo clock held at 16:00 in the evening · fictional venues, showtimes and prices · posters loaded from Wikipedia for review, rights not cleared · no real payment')}</p></div>
- <ul><li>${tr('Prix TTC, sans frais de réservation','All-in prices, no booking fees')}</li><li>${tr("Échange gratuit jusqu'à 2h avant la séance",'Free exchange up to 2 hours before')}</li><li>${tr('Remboursement si la séance est annulée','Refund if a screening is cancelled')}</li><li>${tr('Pass Culture et tarifs réduits acceptés','Pass Culture and reduced fares accepted')}</li></ul>
- <ul><li>${tr('Mentions légales','Legal notice')}</li><li>${tr('Conditions générales de vente','Terms of sale')}</li><li>${tr('Confidentialité','Privacy')}</li><li><button data-act="cookie-open" style="background:none;border:0;padding:0;text-decoration:underline">${tr('Gérer les cookies','Cookie settings')}</button></li></ul></div>`;
+ <ul><li>${tr('Prix TTC, sans frais de réservation','All-in prices, no booking fees')}</li><li>${tr('Horaires à l’heure de Paris','Times are Paris time')}</li><li>${tr("Échange gratuit jusqu'à 2h avant la séance",'Free exchange up to 2 hours before')}</li><li>${tr('Remboursement si la séance est annulée','Refund if a screening is cancelled')}</li><li>${tr('Pass Culture et tarifs réduits acceptés','Pass Culture and reduced fares accepted')}</li></ul>
+ <ul><li><a href="#infos-mentions">${tr('Mentions légales','Legal notice')}</a></li><li><a href="#infos-cgv">${tr('Conditions générales de vente','Terms of sale')}</a></li><li><a href="#infos-confidentialite">${tr('Confidentialité','Privacy')}</a></li><li><button data-act="cookie-open" style="background:none;border:0;padding:0;text-decoration:underline">${tr('Gérer les cookies','Cookie settings')}</button></li><li><button data-act="theme" aria-pressed="${isDark()}" style="background:none;border:0;padding:0;text-decoration:underline">${tr('Mode sombre','Dark mode')} : ${isDark()?tr('activé','on'):tr('désactivé','off')}</button></li></ul></div>`;
  document.documentElement.lang=S.lang;
  renderDock();
  const hd=$('#hd'),setH=()=>document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');setH();if(window.ResizeObserver)new ResizeObserver(setH).observe(hd)}
 
 /* ---------- home: gallery / list ---------- */
-const WHEN=()=>[['today',tr("Aujourd'hui",'Today'),tr("aujourd'hui",'today')],['tonight',tr('Ce soir','Tonight'),tr('ce soir','tonight')],['tomorrow',tr('Demain','Tomorrow'),tr('demain','tomorrow')],['weekend',tr('Ce week-end','This weekend'),tr('ce week-end','this weekend')],['week',tr('7 jours','Next 7 days'),tr('sur 7 jours','over the next 7 days')]];
+const WHEN=()=>[['today',tr("Aujourd'hui",'Today'),tr("aujourd'hui",'today')],['tomorrow',tr('Demain','Tomorrow'),tr('demain','tomorrow')],['weekend',tr('Ce week-end','This weekend'),tr('ce week-end','this weekend')],['week',tr('7 jours','Next 7 days'),tr('sur 7 jours','over the next 7 days')]];
+const MOMW=()=>({soon:tr('dans les 2 heures','in the next 2 hours'),am:tr('le matin','in the morning'),pm:tr('l’après-midi','in the afternoon'),eve:tr('en soirée','in the evening')});
 const SPANS=[[3,4],[1,2],[2,3],[1,3],[1,2],[2,4],[1,2],[2,2],[1,3],[2,3],[1,2],[1,2],[2,4],[1,3]];
 const HSPANS=[[1,2],[1,3],[1,2],[2,3],[1,3],[1,2],[2,2],[1,2],[1,3],[2,3]];
 function openRows(){const W0=innerWidth,cols=W0>=1180?6:W0>=760?4:2,pad=W0>=1180?40:W0>=760?32:16,cg=W0>=1180?20:W0>=760?18:10,rg=W0>=1180?28:W0>=760?24:14,u=(W0-2*pad-(cols-1)*cg)/cols*.7;
  const hh=($('#hd')||{}).offsetHeight||58,avail=innerHeight-hh-34-84;let r=Math.floor((avail+rg)/(u+rg));r=Math.max(3,Math.min(6,r));if(cols===6&&r%2)r-=1;return Math.max(r,cols===6?4:3)}
 function homeBody(){const set=finderSet(),by=new Map();set.forEach(s=>{if(!by.has(s.w))by.set(s.w,[]);by.get(s.w).push(s)});
  const ids=ORDER.filter(i=>by.has(i)),nv=new Set(set.map(s=>s.v)).size,multi=whenDays[S.when]().length>1||S.when==='tomorrow',word=WHEN().find(x=>x[0]===S.when)[2];
- const next={today:'tomorrow',tonight:'tomorrow',tomorrow:'weekend',weekend:'week',week:'week'}[S.when];
- const count=`<div class="meta pad"><h2 class="mt">${tr('À l’affiche','Now showing')} <em>${word}</em>${S.arr!=='all'?` <em>· ${S.arr}</em>`:''}</h2><p class="lab num stats">${[`${ids.length} ${ids.length>1?tr('titres','titles'):tr('titre','title')}`,`${set.length} ${set.length>1?tr('séances','showtimes'):tr('séance','showtime')}`,`${nv} ${nv>1?tr('salles','venues'):tr('salle','venue')}`,tr('prix TTC sans frais','all-in prices')].map(x=>`<span>${x}</span>`).join(' · ')}</p><button class="vlink lab" data-act="view" data-v="${S.view==='gal'?'list':'gal'}">${S.view==='gal'?tr('Vue liste','List view'):tr('Vue galerie','Gallery view')}</button></div>`;
+ const next={today:'tomorrow',tomorrow:'weekend',weekend:'week',week:'week'}[S.when];
+ const count=`<div class="meta pad"><h2 class="mt">${tr('À l’affiche','Now showing')} <em>${word}</em>${S.mom!=='all'?` <em>${MOMW()[S.mom]}</em>`:''}${S.arr!=='all'?` <em>· ${S.arr}</em>`:''}</h2><p class="lab num stats">${[`${ids.length} ${ids.length>1?tr('titres','titles'):tr('titre','title')}`,`${set.length} ${set.length>1?tr('séances','showtimes'):tr('séance','showtime')}`,`${nv} ${nv>1?tr('salles','venues'):tr('salle','venue')}`,tr('plein tarif TTC sans frais','full price, all-in')].map(x=>`<span>${x}</span>`).join(' · ')}</p><button class="vlink lab" data-act="view" data-v="${S.view==='gal'?'list':'gal'}">${S.view==='gal'?tr('Vue liste','List view'):tr('Vue galerie','Gallery view')}</button></div>`;
  if(!set.length)return `${count}<div class="empty pad"><h3>${tr('Rien à cette heure avec ces filtres','Nothing at this time with these filters')}</h3><p>${tr('Les dernières séances ont peut-être déjà commencé.','The last screenings may already have started.')}</p><div class="acts">${next!==S.when?`<button class="btn sm" data-act="when" data-v="${next}">${tr('Voir ','See ')+WHEN().find(x=>x[0]===next)[2]}</button>`:''}<button class="btn sm ghost" data-act="reset">${tr('Effacer les filtres','Clear filters')}</button></div></div>`;
  if(S.view==='list')return `${count}<div class="pad" style="margin-top:10px">${rows(set,{venue:true,day:multi,max:6})}</div>`;
  const has=S.open&&by.has(wi(S.open)),oi=has?ids.indexOf(wi(S.open)):-1;
- return `${count}<div class="mos${has?' has':''}" style="--or:${openRows()}">${ids.map((i,n)=>{const w=W[i],ss=by.get(i),nx=ss[0],v=V[nx.v],nvv=new Set(ss.map(s=>s.v)).size,cols=innerWidth>=1180?6:innerWidth>=760?4:2,k=has?(n>oi?n-1:n):n,raw=has?HSPANS[k%HSPANS.length]:SPANS[k%SPANS.length],sp=[Math.min(raw[0],cols===2?2:3),raw[1]];
+ return `${count}<div class="mos${has?' has':''}" style="--or:${openRows()}">${ids.map((i,n)=>{const w=W[i],ss=by.get(i),nx=ss.find(s=>!full(s))||ss[0],v=V[nx.v],nvv=new Set(ss.map(s=>s.v)).size,cols=innerWidth>=1180?6:innerWidth>=760?4:2,k=has?(n>oi?n-1:n):n,raw=has?HSPANS[k%HSPANS.length]:SPANS[k%SPANS.length],sp=[Math.min(raw[0],cols===2?2:3),raw[1]];
   const im=`<span class="timg" data-pt="${w.id}">${S.img[w.id]?`<img src="${esc(S.img[w.id])}" alt="${esc(tr('Affiche : ','Poster: ')+w.t)}" loading="lazy">`:''}</span>`;
-  if(has&&S.open===w.id)return `<article class="t on" data-id="${w.id}" style="--a:${w.c[0]}">${im}<div class="oi"><button class="x" data-act="tclose" aria-label="${tr('Fermer','Close')}" id="tx">×</button><p class="lab">${L(w.from)} · ${w.y} · ${dur(w.dur)}</p><h2>${esc(w.t)}</h2><p class="by">${w.role?L(w.role)+' ':''}${esc(w.by)}</p>${w.aw?`<p class="award">${L(w.aw)}</p>`:''}<p class="syn">${L(w.syn)}</p><p class="lab">${tr('Séances','Showtimes')} · ${word}</p><div class="tks">${ss.slice(0,4).map(s=>chip(s,{venue:true,day:true})).join('')}</div><div class="acts"><a class="btn sm ghost" href="#film-${w.id}">${ss.length>4?`+${ss.length-4} · `:''}${tr('Fiche complète','Full details')}</a>${bm(w.id,'inline')}</div></div></article>`;
-  return `<article class="t${sp[0]>1?' c2':''}" data-id="${w.id}" style="--c:${sp[0]};--r:${sp[1]};--a:${w.c[0]}">${im}${bm(w.id)}<div class="sc"><h3><button data-act="topen" data-id="${w.id}">${esc(w.t)}</button></h3><p class="by">${esc(w.by)}, ${w.y}</p><p class="nx"><b class="nw">${multi&&nx.d>0?dayShort(nx.d)+' ':''}${fmtT(nx.t)}</b> · ${esc(v.name)},&nbsp;${v.arr} · <span class="nw">${fmtP(v.p.full)}</span></p>${ss.length>1?`<p class="mo"><span class="nw">+${ss.length-1} ${ss.length>2?tr('séances','showtimes'):tr('séance','showtime')}</span> · <span class="nw">${nvv} ${nvv>1?tr('salles','venues'):tr('salle','venue')}</span></p>`:''}</div></article>`}).join('')}</div>
+  if(has&&S.open===w.id)return `<article class="t on" data-id="${w.id}" style="--a:${w.c[0]}">${im}<div class="oi"><button class="x" data-act="tclose" aria-label="${tr('Fermer','Close')}" id="tx">×</button><p class="lab">${L(w.from)} · ${w.y} · ${dur(w.dur)}</p><h2>${esc(w.t)}</h2><p class="by">${w.role?L(w.role)+' ':''}${esc(w.by)}</p>${w.aw?`<p class="award">${L(w.aw)}</p>`:''}<p class="syn">${L(w.syn)}</p>${lbBlock(w)}<p class="lab">${tr('Séances','Showtimes')} · ${word}${S.mom!=='all'?' · '+MOMW()[S.mom]:''}</p><div class="tks">${ss.slice(0,4).map(s=>chip(s,{venue:true,day:true})).join('')}</div>${priceNote()}<div class="acts"><a class="btn sm ghost" href="#film-${w.id}">${ss.length>4?`+${ss.length-4} · `:''}${tr('Fiche complète','Full details')}</a>${bm(w.id,'inline')}</div></div></article>`;
+  return `<article class="t${sp[0]>1?' c2':''}" data-id="${w.id}" style="--c:${sp[0]};--r:${sp[1]};--a:${w.c[0]}">${im}${bm(w.id)}<div class="sc"><h3><button data-act="topen" data-id="${w.id}">${esc(w.t)}</button></h3><p class="by">${esc(w.by)}, ${w.y}</p><p class="nx"><b class="nw">${multi&&nx.d>0?dayShort(nx.d)+' ':''}${fmtT(nx.t)}</b> · ${esc(v.name)},&nbsp;${v.arr} · <span class="nw">${full(nx)?tr('complet','sold out'):fmtP(v.p.full)}</span></p>${ss.length>1?`<p class="mo"><span class="nw">+${ss.length-1} ${ss.length>2?tr('séances','showtimes'):tr('séance','showtime')}</span> · <span class="nw">${nvv} ${nvv>1?tr('salles','venues'):tr('salle','venue')}</span></p>`:''}${lbLine(w)}</div></article>`}).join('')}</div>
   <div class="after pad"><button class="btn ghost" data-act="view" data-v="list">${tr('Voir toutes les séances en liste','See all showtimes as a list')} →</button><button class="btn ghost" data-act="lucky">${tr('Un film au hasard','Surprise me')}</button></div>`}
 /* Dock filters: a visible label with the native <select> laid over it at 16px, so iOS never zooms on tap
    and the label can stay short while the options in the picker stay fully worded. */
 function dockOpts(){const arrs=[...new Set(V.map(v=>v.arr))].sort((a,b)=>parseInt(a)-parseInt(b));
  return{
   when:{label:tr('Quand','When'),def:'today',o:WHEN().map(([k,l])=>[k,l,k==='week'?tr('7 jours','7 days'):k==='weekend'?tr('Week-end','Weekend'):l])},
+  mom:{label:tr('Heure','Time'),def:'all',o:[['all',tr('Toutes les heures','Any time'),tr('Heure','Time')],['soon',tr('Dans les 2 heures (aujourd’hui)','In the next 2 hours (today)'),tr('Bientôt','Soon')],['am',tr('Matin (avant 12h)','Morning (before 12:00)'),tr('Matin','Morning')],['pm',tr('Après-midi (12h – 18h)','Afternoon (12:00 – 18:00)'),tr('Après-midi','Afternoon')],['eve',tr('Soirée (après 18h)','Evening (after 18:00)'),tr('Soirée','Evening')]]},
   arr:{label:tr('Quartier','Area'),def:'all',o:[['all',tr('Tout Paris','All of Paris'),'Paris'],...arrs.map(a=>[a,a+' · '+V.filter(v=>v.arr===a).map(v=>v.q).join(', '),a])]},
   ver:{label:'Version',def:'all',o:[['all',tr('Toutes les versions','All versions'),'Version'],['vo',tr('VO sous-titrée français','Original language, French subtitles'),tr('VO','Original')],['vf',tr('VF (en français)','In French'),tr('VF','French')],['en',tr('English-friendly (anglais ou sous-titres anglais)','English-friendly (in English or with English subtitles)'),'English']]}}}
 function dockSel(k){const d=dockOpts()[k],cur=S[k],o=d.o.find(x=>x[0]===cur)||d.o[0],sm=innerWidth<=820;
  return `<label class="dsel${cur!==d.def?' on':''}" id="l-${k}"><span class="dsel-t">${esc(sm?o[2]:o[1])}</span><select id="f-${k}" data-act="${k==='when'?'whens':k}" aria-label="${esc(d.label)}">${d.o.map(([v,l])=>`<option value="${v}"${cur===v?' selected':''}>${esc(l)}</option>`).join('')}</select></label>`}
-function syncDock(){['when','arr','ver'].forEach(k=>{const l=document.getElementById('l-'+k);if(!l)return;const d=dockOpts()[k],o=d.o.find(x=>x[0]===S[k])||d.o[0];l.classList.toggle('on',S[k]!==d.def);l.querySelector('.dsel-t').textContent=innerWidth<=820?o[2]:o[1];l.querySelector('select').value=S[k]});
+function syncDock(){['when','mom','arr','ver'].forEach(k=>{const l=document.getElementById('l-'+k);if(!l)return;const d=dockOpts()[k],o=d.o.find(x=>x[0]===S[k])||d.o[0];l.classList.toggle('on',S[k]!==d.def);l.querySelector('.dsel-t').textContent=innerWidth<=820?o[2]:o[1];l.querySelector('select').value=S[k]});
  const vb=$('#vb');if(vb){vb.dataset.v=S.view==='gal'?'list':'gal';vb.textContent=S.view==='gal'?tr('Liste','List'):tr('Galerie','Gallery')}}
 function renderDock(){const box=$('#dockbox'),r=S.route.n;if(r==='book'){box.innerHTML='';return}
  box.innerHTML=`<div class="dock" id="dock" role="search" aria-label="${tr('Rechercher et filtrer','Search and filter')}"><div id="acbox"></div>
   <button class="dk-b dk-so" data-act="so" aria-label="${tr('Rechercher','Search')}"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></button>
   <input id="q" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac" aria-label="${tr('Rechercher un film, un cinéaste, une salle','Search films, directors, venues')}" placeholder="${tr('Film, cinéaste, salle…','Film, director, venue…')}" value="${esc(S.q)}">
   <button class="dk-b dk-sx" data-act="sx" aria-label="${tr('Fermer la recherche','Close search')}">×</button>
-  ${r==='home'?`<span class="dk-sep"></span>${dockSel('when')}${dockSel('arr')}${dockSel('ver')}
+  ${r==='home'?`<span class="dk-sep"></span>${dockSel('when')}${dockSel('mom')}${dockSel('arr')}${dockSel('ver')}
   <span class="dk-sep" id="vb-sep"></span><button class="dk-b" id="vb" data-act="view" data-v="${S.view==='gal'?'list':'gal'}">${S.view==='gal'?tr('Liste','List'):tr('Galerie','Gallery')}</button>
   <button class="dk-b dk-go" data-act="lucky" aria-label="${tr('Un film au hasard','Surprise me')}" title="${tr('Un film au hasard','Surprise me')}"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 5h3c5 0 5 10 10 10h3M2 15h3c1.6 0 2.7-1 3.6-2.4M18 5h-3c-1.6 0-2.7 1-3.6 2.4M15.5 2.5L18 5l-2.5 2.5M15.5 12.5L18 15l-2.5 2.5"/></svg></button>`
   :`<span class="dk-sep"></span><a class="dk-b" href="#home">${tr('À l’affiche','Now showing')}</a>`}</div>`}
@@ -779,24 +903,24 @@ function agenda(){const specs=ALL.filter(s=>s.kind&&up(s));
  <section class="sec"><div class="sec-h"><p class="lab">${tr('Choisis par les programmateurs','Chosen by the programmers')}</p><h2>${tr('Coups de <em>cœur</em>','Venue <em>favourites</em>')}</h2></div>
   <div class="picks">${PICKS.map(([q,w,who,v])=>`<div class="pick"><p class="quote">${tr('« ','“')}${L(q)}${tr(' »','”')}</p><a href="#film-${w}">${esc(W[wi(w)].t)}</a><p class="lab">${who} · ${esc(V[vi(v)].name)}</p></div>`).join('')}</div></section></div>`}
 function salles(){return `<div class="view wrap"><div class="ptitle"><p class="lab">${V.length} ${tr('salles indépendantes · Paris','independent venues · Paris')}</p><h1>${tr('Les <em>salles</em>','The <em>venues</em>')}</h1></div>
- <div class="venues">${V.map(v=>`<article class="ven"><span class="fac">${facade(v)}</span><p class="lab">${v.type==='cinema'?tr('Cinéma','Cinema'):tr('Théâtre','Theatre')} · ${v.arr} ${esc(v.q)} · ${fmtP(v.p.full)}</p><h2><a href="#salle-${v.id}">${esc(v.name)}</a></h2><p>${L(v.bar)}</p>${fbtn(v.id,'')}</article>`).join('')}</div>
+ <div class="venues">${V.map(v=>`<article class="ven"><span class="fac">${facade(v)}</span><p class="lab">${v.type==='cinema'?tr('Cinéma','Cinema'):tr('Théâtre','Theatre')} · ${v.arr} ${esc(v.q)} · ${fmtP(v.p.full)}</p><h2><a href="#salle-${v.id}">${esc(v.name)}</a></h2><p>${esc(v.addr)}<br>${esc(v.metro)}${v.acc?'':' · '+tr('pas d’accès fauteuil','no wheelchair access')}</p><p>${L(v.bar)}</p>${fbtn(v.id,'')}</article>`).join('')}</div>
  <section class="sec" style="border:0"><div class="carnet"><div><p class="lab">${tr('Pour celles et ceux qui reviennent','For those who come back')}</p><h2>${tr('Le carnet, <em>toutes les salles</em>','The carnet, <em>every venue</em>')}</h2><p>${tr("Cinq ou dix places valables un an dans les quatre cinémas partenaires. Choisissez « Place carnet » au moment de réserver.","Five or ten tickets valid for one year in all four partner cinemas. Pick “Carnet ticket” when you book.")}</p></div>
   <ul class="num"><li><span>${tr('Carnet 5 places','5-ticket carnet')}</span><span>${fmtP(32.5)}</span></li><li><span>${tr('Carnet 10 places','10-ticket carnet')}</span><span>${fmtP(60)}</span></li><li><span>${tr('Validité','Validity')}</span><span>${tr('12 mois','12 months')}</span></li><li><span>${tr('Frais','Fees')}</span><span>0 €</span></li></ul></div></section></div>`}
 function dayStrip(act,cur){return `<div class="days" role="group" aria-label="${tr('Choisir un jour','Choose a day')}">${[0,1,2,3,4,5,6].map(d=>`<button data-act="${act}" data-v="${d}" aria-pressed="${cur===d}"><span class="lab">${dayShort(d)}</span><b>${dayDate(d).getDate()}</b></button>`).join('')}</div>`}
-function filmSessions(w){const k=W.indexOf(w);let ss=ALL.filter(s=>s.w===k&&s.d===S.fday&&verOk(s,S.fver)&&(S.fmom==='all'||(S.fmom==='am'&&s.t<720)||(S.fmom==='pm'&&s.t>=720&&s.t<1080)||(S.fmom==='eve'&&s.t>=1080))&&(!S.facc||V[s.v].acc));
+function filmSessions(w){const k=W.indexOf(w);let ss=ALL.filter(s=>s.w===k&&s.d===S.fday&&verOk(s,S.fver)&&momOk(s,S.fmom)&&(!S.facc||V[s.v].acc));
  const by=new Map();ss.forEach(s=>{if(!by.has(s.v))by.set(s.v,[]);by.get(s.v).push(s)});
  return `${dayStrip('fday',S.fday)}<div class="filters"><div class="chips">${[['all',tr('Toutes versions','All versions')],['vo','VO'],['vf','VF'],['en','English-friendly']].map(([a,l])=>`<button data-act="fver" data-v="${a}" aria-pressed="${S.fver===a}">${l}</button>`).join('')}</div>
   <div class="chips">${[['all',tr('Toute la journée','All day')],['am',tr('Matin','Morning')],['pm',tr('Après-midi','Afternoon')],['eve',tr('Soirée','Evening')]].map(([a,l])=>`<button data-act="fmom" data-v="${a}" aria-pressed="${S.fmom===a}">${l}</button>`).join('')}</div>
   <label class="check"><input type="checkbox" id="f-acc" data-act="facc" ${S.facc?'checked':''}>${tr('Accès fauteuil roulant','Wheelchair access')}</label></div>
-  <p class="lab num" id="fcount">${fmtDay(S.fday)} · ${ss.length} ${tr('séances','showtimes')} · ${by.size} ${tr('salles','venues')}</p>
+  <p class="lab num" id="fcount">${fmtDay(S.fday)} · ${ss.length} ${tr('séances','showtimes')} · ${by.size} ${tr('salles','venues')} · ${tr('heure de Paris','Paris time')}</p>
   ${by.size?[...by].map(([i,list])=>{const v=V[i];return `<div class="vg"><div><h3><a href="#salle-${v.id}">${esc(v.name)}</a></h3><p>${v.arr} · ${esc(v.q)} · ${esc(v.metro)}</p><p>${v.free?tr('Placement libre','Free seating'):tr('Placement numéroté','Numbered seats')}${v.acc?' · '+tr('accès fauteuil','wheelchair access'):''}</p><p class="pr">${tr('Plein','Full')} ${fmtP(v.p.full)} · ${tr('Réduit','Reduced')} ${fmtP(v.p.red)}${v.p.carnet?' · Carnet '+fmtP(v.p.carnet):''}</p></div>
    <div><div class="tks">${list.map(s=>chip(s)).join('')}</div><div class="tags" style="margin-top:12px">${[...new Set(list.map(s=>s.ver))].map(x=>verTag(x,w)).join('')}</div></div></div>`}).join(''):`<div class="empty"><h3>${tr('Aucune séance ce jour-là avec ces filtres','No showtimes that day with these filters')}</h3><button class="btn sm ghost" data-act="freset">${tr('Effacer les filtres','Clear filters')}</button></div>`}`}
 function film(w){return `<div class="view wrap"><p class="crumb lab"><a href="#home">${tr('À l’affiche','Now showing')}</a> / ${w.type==='cinema'?tr('Cinéma','Cinema'):tr('Théâtre','Theatre')}</p>
  <div class="detail">${poster(w)}<div><p class="lab">${L(w.from)} · ${w.y}</p><h1>${esc(w.t)}</h1><p style="font-size:17px">${w.role?L(w.role):tr('Un film de','A film by')} <b>${esc(w.by)}</b> · ${tr('avec','with')} ${esc(w.cast)}</p>
-  ${w.aw?`<p class="award" style="margin-top:12px">${L(w.aw)}</p>`:''}
+  ${w.aw?`<p class="award" style="margin-top:12px">${L(w.aw)}</p>`:''}<div style="margin-top:14px">${lbBlock(w)}</div>
   <dl class="facts"><div><dt class="lab">${tr('Durée','Running time')}</dt><dd>${dur(w.dur)}</dd></div><div><dt class="lab">${tr('Origine','Origin')}</dt><dd>${L(w.from)}</dd></div><div><dt class="lab">Version</dt><dd>${[...new Set(ALL.filter(s=>W[s.w]===w).map(s=>s.ver==='VFSTA'?'VF · ST EN':s.ver))].join(', ')||'—'}</dd></div></dl>
   <p class="lead">${L(w.syn)}</p><div class="acts"><a class="btn go" href="#film-${w.id}" data-scroll="sessions">${tr('Choisir une séance','Choose a showtime')}</a><button class="fbtn" data-act="save" data-id="${w.id}" aria-pressed="${S.list.includes(w.id)}">${S.list.includes(w.id)?'✓ '+tr('Dans ma liste','In my list'):'+ '+tr('Ajouter à ma liste','Add to my list')}</button></div></div></div>
- <section class="sec" id="sessions"><div class="sec-h"><p class="lab">${tr('Comparer les salles, les horaires et les prix','Compare venues, times and prices')}</p><h2>${w.type==='cinema'?tr('Séances','Showtimes'):tr('Représentations','Performances')}</h2></div><div id="fsess">${filmSessions(w)}</div></section></div>`}
+ <section class="sec" id="sessions"><div class="sec-h"><p class="lab">${tr('Comparer les salles, les horaires et les prix','Compare venues, times and prices')}</p><h2>${w.type==='cinema'?tr('Séances','Showtimes'):tr('Représentations','Performances')}</h2>${verLegend(w)}${priceNote()}</div><div id="fsess">${filmSessions(w)}</div></section></div>`}
 function venueProg(v){const k=V.indexOf(v),ss=ALL.filter(s=>s.v===k&&s.d===S.vday);return `${dayStrip('vday',S.vday)}${ss.length?rows(ss):`<div class="empty"><h3>${tr('Relâche ce jour-là','Closed that day')}</h3></div>`}`}
 function venue(v){const T2=[[tr('Plein tarif','Full price'),'',v.p.full],[tr('Tarif réduit','Reduced'),tr('Étudiant·e, −26 ans, demandeur·se d’emploi, 65 ans et +, sur justificatif','Students, under 26, jobseekers, 65 and over, with proof'),v.p.red],[tr('Enfant (−14 ans)','Child (under 14)'),'',v.p.child]];if(v.p.carnet)T2.push([tr('Place carnet','Carnet ticket'),tr('Carnet de 5 ou 10 places, valable un an','Book of 5 or 10 tickets, valid one year'),v.p.carnet]);
  return `<div class="view wrap"><p class="crumb lab"><a href="#salles">${tr('Salles','Venues')}</a> / ${v.arr}</p>
@@ -806,6 +930,14 @@ function venue(v){const T2=[[tr('Plein tarif','Full price'),'',v.p.full],[tr('Ta
  <section class="sec"><div class="sec-h"><p class="lab">${tr('Sept jours','Seven days')}</p><h2>Programme</h2></div><div id="vprog">${venueProg(v)}</div></section></div>`}
 function cycle(c){return `<div class="view wrap"><p class="crumb lab"><a href="#agenda">${tr('Agenda','What’s on')}</a> / ${tr('Cycles','Seasons')}</p><div class="ptitle"><h1>${L(c.t)}</h1><p>${L(c.d)}</p><div>${fbtn(c.id,tr('ce cycle','this season'))}</div></div>
  <section class="sec"><h2 class="lab">${tr('Prochaines séances, toutes salles','Upcoming showtimes, all venues')}</h2>${rows(ALL.filter(s=>c.w.includes(W[s.w].id)&&up(s)),{venue:true,day:true,max:5})}</section></div>`}
+/* French legal pages, summarised for the mockup (D047; F010 part 2). Texts to be written with the venues and a lawyer before any public launch. */
+function legal(){const sec=(id,h,body)=>`<section id="lg-${id}"><h2>${h}</h2>${body}</section>`,li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ return `<div class="view wrap"><div class="ptitle"><p class="lab">${tr('Maquette · textes à rédiger avant toute mise en ligne','Mockup · texts to be written before any launch')}</p><h1>${tr('Informations <em>légales</em>','Legal <em>information</em>')}</h1></div><div class="legal">
+ ${sec('mentions',tr('Mentions légales','Legal notice'),`<p>${tr('Strapontin est une maquette réalisée dans le cadre d’un projet de cours (EMLV). Éditeur, hébergeur, directeur de la publication et contact : à compléter avant toute mise en ligne publique.','Strapontin is a mockup made for a course project (EMLV). Publisher, host, publication director and contact: to be completed before any public launch.')}</p>`)}
+ ${sec('cgv',tr('Conditions générales de vente (résumé)','Terms of sale (summary)'),li([tr('Vendeur : Strapontin, pour le compte de la salle qui organise la séance. Le nom de la salle figure sur chaque récapitulatif et chaque billet.','Seller: Strapontin, on behalf of the venue running the screening. The venue is named on every summary and ticket.'),tr('Prix TTC, en euros, sans frais de réservation. Le total affiché avant le paiement est le montant débité.','Prices include VAT, in euros, with no booking fee. The total shown before payment is the amount charged.'),tr('Échange gratuit jusqu’à 2h avant la séance, depuis l’e-billet.','Free exchange up to 2 hours before, from the e-ticket.'),tr('Remboursement intégral et automatique si la salle annule la séance. En dehors de ces deux cas, le billet n’est pas remboursé.','Full, automatic refund if the venue cancels. Outside these two cases, tickets are not refunded.'),tr('Tarifs réduits et enfant : un justificatif peut être demandé à l’entrée.','Reduced and child fares: proof may be asked at the door.'),tr('Paiement par carte sur le formulaire de Stripe, par Pass Culture ou par carnet. Strapontin ne conserve aucun numéro de carte.','Payment by card on Stripe’s form, with Pass Culture or a carnet. Strapontin keeps no card number.'),tr('À valider avec les salles : ces règles sont des promesses que le service réel doit pouvoir tenir.','To be agreed with the venues: the real service must be able to keep these promises.')]))}
+ ${sec('confidentialite',tr('Confidentialité (RGPD)','Privacy (GDPR)'),li([tr('Sur votre appareil seulement : votre liste, les salles et cycles suivis, la langue, le thème clair ou sombre, et le lien Letterboxd si vous l’activez.','On your device only: your list, followed venues and seasons, language, light or dark theme, and the Letterboxd link if you turn it on.'),tr('Mesure d’audience (Microsoft Clarity, Google Analytics) : seulement si vous l’acceptez, refusable aussi facilement.','Audience measurement (Microsoft Clarity, Google Analytics): only if you accept, and as easy to decline.'),tr('Letterboxd : lecture seule de votre watchlist, de vos notes et des watchlists des comptes que vous suivez. Rien n’est publié sur votre compte. Tout est effacé quand vous déconnectez.','Letterboxd: read-only access to your watchlist, ratings and the watchlists of accounts you follow. Nothing is posted to your account. Everything is deleted when you unlink.'),tr('Vos droits (accès, rectification, effacement) : contact à compléter.','Your rights (access, rectification, erasure): contact to be completed.')]))}
+ ${sec('cookies',tr('Cookies','Cookies'),`<p>${tr('Les cookies nécessaires font fonctionner le site. La mesure d’audience n’est chargée qu’avec votre accord.','Necessary cookies make the site work. Audience measurement loads only with your consent.')}</p><div><button class="btn sm ghost" data-act="cookie-open">${tr('Gérer les cookies','Cookie settings')}</button></div>`)}
+ </div></div>`}
 
 /* ---------- booking ---------- */
 const TAR=v=>{const a=[['full',tr('Plein tarif','Full price'),''],['red',tr('Tarif réduit','Reduced'),tr('Étudiant·e, −26 ans, demandeur·se d’emploi, 65 ans et +, sur justificatif','Students, under 26, jobseekers, 65 and over, with proof')],['child',tr('Enfant (−14 ans)','Child (under 14)'),'']];if(v.p.carnet)a.push(['carnet',tr('Place carnet','Carnet ticket'),tr('Carnet de 5 ou 10 places, valable un an','Book of 5 or 10 tickets, valid one year')]);return a};
@@ -813,26 +945,37 @@ const bkN=()=>Object.values(S.bk.qty).reduce((a,b)=>a+b,0);
 const bkTot=v=>Object.entries(S.bk.qty).reduce((a,[k,n])=>a+n*(v.p[k]||0),0);
 const taken=(s,i)=>((s.t*7+s.d*13+i*31+s.w*5)%7)<2;
 function booking(){const b=S.bk,s=ALL.find(x=>x.id===b.sid);
- if(!s)return `<div class="view wrap empty" style="padding-block:80px"><h3>${tr("Cette séance n'existe plus",'This screening no longer exists')}</h3><a class="btn" href="#home">${tr("Retour à l'affiche",'Back to now showing')}</a></div>`;
+ if(!s)return `<div class="view wrap empty" style="padding-block:80px"><h1>${tr("Cette séance n'existe plus",'This screening no longer exists')}</h1><a class="btn" href="#home">${tr("Retour à l'affiche",'Back to now showing')}</a></div>`;
  const w=W[s.w],v=V[s.v];
- if(!up(s)&&b.step<5)return `<div class="view wrap empty" style="padding-block:80px"><h3>${tr('Cette séance a déjà commencé','This screening has already started')}</h3><p>${tr("Nous ne vendons pas de billets pour une séance commencée.","We don't sell tickets for a screening that has started.")}</p><a class="btn" href="#film-${w.id}">${tr('Voir les prochaines séances','See upcoming showtimes')}</a></div>`;
+ if(!up(s)&&b.step<5)return `<div class="view wrap empty" style="padding-block:80px"><h1>${tr('Cette séance a déjà commencé','This screening has already started')}</h1><p>${tr("Nous ne vendons pas de billets pour une séance commencée.","We don't sell tickets for a screening that has started.")}</p><a class="btn" href="#film-${w.id}">${tr('Voir les prochaines séances','See upcoming showtimes')}</a></div>`;
+ if(full(s)&&b.step<5){const alt=ALL.filter(x=>x.w===s.w&&up(x)&&!full(x)).slice(0,6);
+  return `<div class="view wrap empty" style="padding-block:60px"><h1>${tr('Cette séance est complète','This screening is sold out')}</h1><p>${esc(w.t)} · ${fmtDay(s.d)} ${fmtT(s.t)} · ${esc(v.name)}</p>${alt.length?`<p class="lab">${tr('Autres séances de ce film','Other showtimes for this film')}</p><div class="tks">${alt.map(x=>chip(x,{venue:true,day:true})).join('')}</div>`:''}<a class="btn ghost" href="#film-${w.id}">${tr('Toutes les séances du film','All showtimes for this film')}</a></div>`}
  const names=[tr('Tarif','Fare'),tr('Places','Seats'),tr('Récapitulatif','Summary'),tr('Paiement','Payment'),tr('E-billet','E-ticket')],n=bkN(),tot=bkTot(v);
  const steps=`<ol class="steps">${names.map((x,i)=>`<li class="${i+1<b.step?'done':i+1===b.step?'on':''}"><button data-act="step" data-v="${i+1}" ${i+1<b.step&&b.step<5?'':'disabled'} ${i+1===b.step?'aria-current="step"':''}>${x}</button></li>`).join('')}</ol>`;
  const lines=TAR(v).filter(([k])=>b.qty[k]).map(([k,l])=>`<div><span>${b.qty[k]} × ${l}</span><span class="num">${fmtP(b.qty[k]*v.p[k])}</span></div>`).join('');
- const side=`<aside class="side" aria-label="${tr('Votre séance','Your screening')}"><div class="st">${poster(w)}<div><h2>${esc(w.t)}</h2><p>${esc(v.name)} · ${esc(s.room)}</p></div></div><p><b>${fmtDay(s.d)}</b><br>${fmtT(s.t)} → ≈ ${fmtT(endT(s))}${v.type==='cinema'&&!s.kind?` · ${tr('film à','film at')} ${fmtT(s.t+15)}`:''}</p><div class="tags">${verTag(s.ver,w)}${s.kind?`<span class="tag kind">${L(KIND[s.kind])}</span>`:''}</div><p style="font-size:13.5px;color:var(--ink-2)">${esc(v.addr)} · ${esc(v.metro)}</p><div class="lines">${lines}</div>${b.seats.length?`<p class="lab" style="color:var(--ink)">${tr('Places','Seats')} ${b.seats.join(', ')}</p>`:''}<div class="tot"><span>Total ${tr('TTC','incl. tax')}</span><output>${fmtP(tot)}</output></div><p class="pol">${tr("Aucun frais ne s'ajoute. Échange gratuit jusqu'à 2h avant la séance. Remboursement intégral si la séance est annulée.","Nothing is added. Free exchange up to 2 hours before. Full refund if the screening is cancelled.")}</p></aside>`;
+ const side=`<aside class="side" aria-label="${tr('Votre séance','Your screening')}"><div class="st">${poster(w)}<div><h2>${esc(w.t)}</h2><p>${esc(v.name)} · ${esc(s.room)}</p></div></div><p><b>${fmtDay(s.d)}</b><br>${fmtT(s.t)} → ≈ ${fmtT(endT(s))}${v.type==='cinema'&&!s.kind?` · ${tr('film à','film at')} ${fmtT(s.t+15)}`:''}</p><div class="tags">${verTag(s.ver,w)}${s.kind?`<span class="tag kind">${L(KIND[s.kind])}</span>`:''}</div><p style="font-size:13.5px;color:var(--ink-2)">${esc(v.addr)} · ${esc(v.metro)}<br>${v.acc?tr('Accès fauteuil roulant, de plain-pied','Wheelchair access, step-free'):tr('Pas d’accès fauteuil roulant (escalier)','No wheelchair access (stairs)')}</p><div class="lines">${lines}</div>${b.seats.length?`<p class="lab" style="color:var(--ink)">${tr('Places','Seats')} ${b.seats.join(', ')}</p>`:''}<div class="tot"><span>Total ${tr('TTC','incl. tax')}</span><output>${fmtP(tot)}</output></div><p class="pol">${tr("Aucun frais ne s'ajoute. Échange gratuit jusqu'à 2h avant la séance. Remboursement intégral si la séance est annulée.","Nothing is added. Free exchange up to 2 hours before. Full refund if the screening is cancelled.")}<br>${tr('Vendu par Strapontin pour le compte de ','Sold by Strapontin on behalf of ')+esc(v.name)}.</p></aside>`;
+ const proof=b.qty.red||b.qty.child?`<p class="note"><b>${tr('À l’entrée','At the door')}</b> · ${tr('Un justificatif est demandé pour le tarif réduit ou enfant (carte étudiante, pièce d’identité…).','Proof is asked for reduced or child fares (student card, ID…).')}</p>`:'';
+ const help=`<details class="help"><summary>${tr('Besoin d’aide ? Questions fréquentes','Need help? Common questions')}</summary><dl>
+  <div><dt>${tr('Combien vais-je payer ?','How much will I pay?')}</dt><dd>${fmtP(tot)} ${tr('TTC pour','all-in for')} ${n} ${n>1?tr('places','seats'):tr('place','seat')}. ${tr('Aucun frais ne s’ajoute.','Nothing is added.')}</dd></div>
+  <div><dt>${tr('Puis-je échanger ou être remboursé·e ?','Can I exchange or get a refund?')}</dt><dd>${tr('Échange gratuit jusqu’à 2h avant la séance, depuis votre e-billet. Remboursement intégral et automatique si la salle annule. En dehors de ces deux cas, le billet n’est pas remboursé.','Free exchange up to 2 hours before, from your e-ticket. Full, automatic refund if the venue cancels. Outside these two cases, tickets are not refunded.')}</dd></div>
+  <div><dt>${tr('Où va mon numéro de carte ?','Where does my card number go?')}</dt><dd>${tr('Directement à Stripe, notre prestataire de paiement. Strapontin ne le voit pas et ne le conserve pas.','Straight to Stripe, our payment provider. Strapontin never sees or keeps it.')}</dd></div>
+  <div><dt>${tr('Une autre question ?','Another question?')}</dt><dd>${tr('Formulaire de contact, réponse par e-mail (maquette : pas encore actif).','Contact form, answered by email (mockup: not active yet).')} <a href="#infos-cgv">${tr('Conditions de vente','Terms of sale')}</a></dd></div></dl></details>`;
  let body='';
  if(b.step===1)body=`<h1>${tr('Vos <em>tarifs</em>','Your <em>fares</em>')}</h1><p class="sub">${tr("Prix TTC. Aucun frais ne s'ajoutera au paiement.",'All-in prices. Nothing will be added at payment.')}</p>${TAR(v).map(([k,l,d])=>`<div class="qrow"><div><b>${l}</b> <span class="pp">· ${fmtP(v.p[k])}</span>${d?`<small>${d}</small>`:''}</div><div class="stepper"><button data-act="qty" data-k="${k}" data-v="-1" aria-label="${tr('Retirer','Remove')} ${l}" ${b.qty[k]?'':'disabled'}>−</button><output aria-live="polite">${b.qty[k]}</output><button data-act="qty" data-k="${k}" data-v="1" aria-label="${tr('Ajouter','Add')} ${l}" ${n>=6?'disabled':''}>+</button></div></div>`).join('')}<p class="note">${tr('Pass Culture : accepté comme moyen de paiement à l’étape 4 (15–18 ans).','Pass Culture: accepted as a payment method at step 4 (ages 15–18).')}</p><div class="bnav"><button class="btn go" data-act="next" ${n?'':'disabled'}>${tr('Continuer','Continue')}</button><a href="#film-${w.id}">${tr('Changer de séance','Change showtime')}</a></div>`;
  if(b.step===2){if(v.free)body=`<h1>${tr('Placement <em>libre</em>','Free <em>seating</em>')}</h1><p class="sub">${tr("Dans cette salle, on choisit son fauteuil en entrant.",'In this venue you choose your seat when you walk in.')}</p><p class="note">${tr(`Vos ${n>1?n+' places sont garanties':'place est garantie'}. Les portes ouvrent 20 minutes avant : arrivez à ${fmtT(s.t-20)} pour choisir tranquillement.`,`Your ${n>1?n+' seats are':'seat is'} guaranteed. Doors open 20 minutes before: arrive at ${fmtT(s.t-20)} to choose at your own pace.`)}</p>${v.acc?`<p class="note">${tr('Emplacements fauteuil roulant au dernier rang, accès de plain-pied.','Wheelchair spaces in the back row, step-free access.')}</p>`:''}`;
   else{let m='';'ABCDEFGH'.split('').forEach((r,ri)=>{m+=`<div class="r"><span class="lab">${r}</span>`;for(let c=1;c<=10;c++){const id=r+c,tk=taken(s,ri*10+c),on=b.seats.includes(id);m+=`<button class="seat" data-act="seat" data-v="${id}" aria-pressed="${on}" ${tk?'disabled':''} aria-label="${tr('Place','Seat')} ${id}${tk?tr(' occupée',' taken'):''}">${c}</button>`}m+='</div>'});
    body=`<h1>${tr('Vos <em>places</em>','Your <em>seats</em>')}</h1><p class="sub" aria-live="polite">${b.seats.length} / ${n} ${tr('sélectionnée(s)','selected')}</p><div class="scr lab">${tr('Scène','Stage')}</div><div class="map">${m}</div><p class="legend"><span class="seat" style="width:20px;display:inline-block"></span>${tr('Libre','Free')}<span class="seat" aria-pressed="true" style="width:20px;display:inline-block"></span>${tr('Votre choix','Your choice')}<span class="seat" style="width:20px;display:inline-block;background:var(--paper-3);border-color:transparent"></span>${tr('Occupée','Taken')}</p>`}
   body+=`<div class="bnav"><button class="btn go" data-act="next" ${v.free||b.seats.length===n?'':'disabled'}>${tr('Continuer','Continue')}</button><button class="btn ghost sm" data-act="step" data-v="1">${tr('Retour','Back')}</button></div>`}
- if(b.step===3)body=`<h1>${tr('Vérifiez avant de <em>payer</em>','Check before you <em>pay</em>')}</h1><p class="sub">${tr('Tout ce que vous paierez est sur cette page.','Everything you will pay is on this page.')}</p><dl class="facts" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div><dt class="lab">${w.type==='cinema'?'Film':tr('Pièce','Play')}</dt><dd>${esc(w.t)} · ${dur(w.dur)}</dd></div><div><dt class="lab">${tr('Quand','When')}</dt><dd>${fmtDay(s.d)}, ${fmtT(s.t)} → ≈ ${fmtT(endT(s))}</dd></div><div><dt class="lab">${tr('Où','Where')}</dt><dd>${esc(v.name)}, ${esc(s.room)}<br>${esc(v.addr)}</dd></div><div><dt class="lab">Version</dt><dd>${L(VERT[s.ver])}</dd></div><div><dt class="lab">${tr('Places','Seats')}</dt><dd>${n} · ${v.free?tr('placement libre','free seating'):b.seats.join(', ')}</dd></div><div><dt class="lab">Total ${tr('TTC','incl. tax')}</dt><dd>${fmtP(tot)} · ${tr('0 € de frais','€0 fees')}</dd></div></dl><p class="note">${tr("Échange gratuit jusqu'à 2h avant la séance depuis votre e-billet. Remboursement intégral et automatique si la salle annule.","Free exchange up to 2 hours before, from your e-ticket. Full, automatic refund if the venue cancels.")}</p><div class="bnav"><button class="btn go" data-act="next">${tr('Passer au paiement','Go to payment')}</button><button class="btn ghost sm" data-act="step" data-v="2">${tr('Retour','Back')}</button></div>`;
+ if(b.step===3)body=`<h1>${tr('Vérifiez avant de <em>payer</em>','Check before you <em>pay</em>')}</h1><p class="sub">${tr('Tout ce que vous paierez est sur cette page.','Everything you will pay is on this page.')}</p><dl class="facts" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div><dt class="lab">${w.type==='cinema'?'Film':tr('Pièce','Play')}</dt><dd>${esc(w.t)} · ${dur(w.dur)}</dd></div><div><dt class="lab">${tr('Quand','When')}</dt><dd>${fmtDay(s.d)}, ${fmtT(s.t)} → ≈ ${fmtT(endT(s))}</dd></div><div><dt class="lab">${tr('Où','Where')}</dt><dd>${esc(v.name)}, ${esc(s.room)}<br>${esc(v.addr)}</dd></div><div><dt class="lab">Version</dt><dd>${L(VERT[s.ver])}</dd></div><div><dt class="lab">${tr('Places','Seats')}</dt><dd>${n} · ${v.free?tr('placement libre','free seating'):b.seats.join(', ')}</dd></div><div><dt class="lab">Total ${tr('TTC','incl. tax')}</dt><dd>${fmtP(tot)} · ${tr('0 € de frais','€0 fees')}</dd></div><div><dt class="lab">${tr('Accessibilité','Access')}</dt><dd>${v.acc?tr('Fauteuil roulant, de plain-pied','Wheelchair, step-free'):tr('Pas d’accès fauteuil (escalier)','No wheelchair access (stairs)')}</dd></div><div><dt class="lab">${tr('Vendu par','Sold by')}</dt><dd>${tr('Strapontin, pour le compte de ','Strapontin, on behalf of ')+esc(v.name)}</dd></div></dl><p class="note">${tr("Échange gratuit jusqu'à 2h avant la séance depuis votre e-billet. Remboursement intégral et automatique si la salle annule.","Free exchange up to 2 hours before, from your e-ticket. Full, automatic refund if the venue cancels.")}</p>${proof}<p class="note"><b>${tr('Ensuite','What happens next')}</b><br>${tr('1. Vous choisissez un moyen de paiement ; la carte se saisit sur le formulaire sécurisé de Stripe. 2. Votre e-billet s’affiche ici et arrive par e-mail. 3. À l’entrée, montrez-le sur votre téléphone ou imprimé.','1. You choose a payment method; cards are entered on Stripe’s secure form. 2. Your e-ticket shows here and arrives by email. 3. At the door, show it on your phone or printed.')}</p><div class="bnav"><button class="btn go" data-act="next">${tr('Passer au paiement','Go to payment')}</button><button class="btn ghost sm" data-act="step" data-v="2">${tr('Retour','Back')}</button></div>${help}`;
  if(b.step===4)body=`<h1>${tr('Paiement','Payment')}</h1><p class="sub">${tr('Montant débité :','Amount charged:')} <b>${fmtP(tot)}</b>. ${tr('Rien de plus.','Nothing more.')}</p><div class="pay" role="radiogroup" aria-label="${tr('Moyen de paiement','Payment method')}">
-   <label><input type="radio" name="pay" id="pay-card" value="card" ${b.pay==='card'?'checked':''}><span><b>${tr('Carte bancaire','Bank card')}</b><small>${tr("Formulaire sécurisé Stripe. Votre numéro de carte ne transite jamais par Strapontin et n'est pas conservé.","Secure Stripe form. Your card number never passes through Strapontin and is not stored.")}</small></span></label>
+   <label><input type="radio" name="pay" id="pay-card" value="card" ${b.pay==='card'?'checked':''}><span><b>${tr('Carte bancaire','Bank card')}</b><small>${tr('CB, Visa, Mastercard · formulaire sécurisé Stripe','CB, Visa, Mastercard · Stripe secure form')}</small></span></label>
    <label><input type="radio" name="pay" id="pay-pass" value="pass" ${b.pay==='pass'?'checked':''}><span><b>Pass Culture</b><small>${tr('15–18 ans. Vous validez la réservation dans votre application Pass Culture.','Ages 15–18. You confirm the booking in your Pass Culture app.')}</small></span></label>
    ${v.p.carnet&&b.qty.carnet?`<label><input type="radio" name="pay" id="pay-carnet" value="carnet" ${b.pay==='carnet'?'checked':''}><span><b>${tr('Carnet Strapontin','Strapontin carnet')}</b><small>${tr('Vos places carnet sont décomptées de votre carnet en cours.','Your carnet tickets are deducted from your current book.')}</small></span></label>`:''}</div>
-   <p class="note"><b>${tr('Maquette','Mockup')}</b> · ${tr("Aucun paiement réel. Ici s'affichera le formulaire hébergé par Stripe.",'No real payment. The Stripe-hosted form would appear here.')}</p>
-   <div class="bnav"><button class="btn go" data-act="pay">${tr('Payer','Pay')} ${fmtP(tot)}</button><button class="btn ghost sm" data-act="step" data-v="3">${tr('Retour','Back')}</button></div>`;
+   ${b.pay==='card'?`<div class="vault" role="group" aria-label="${tr('Paiement par carte, sécurisé par Stripe','Card payment, secured by Stripe')}"><p class="vh">${ICON.lock}${tr('Paiement sécurisé par Stripe','Secure payment by Stripe')}</p><p class="fine">${tr('Les champs de carte sont un formulaire hébergé par Stripe, prestataire de paiement certifié PCI DSS. Votre numéro de carte va directement à Stripe : Strapontin ne le voit pas et ne le conserve pas.','The card fields are a form hosted by Stripe, a PCI DSS certified payment provider. Your card number goes straight to Stripe: Strapontin never sees or keeps it.')}</p><div class="fld">${tr('Maquette : ici s’afficheront les champs carte de Stripe (numéro, expiration, cryptogramme).','Mockup: Stripe’s card fields (number, expiry, security code) would appear here.')}</div></div>`:''}
+   <p class="note"><b>${tr('Maquette','Mockup')}</b> · ${tr('Aucun paiement réel.','No real payment.')}</p>
+   ${b.pay?'':`<p class="fine" id="payhint" style="margin-top:14px">${tr('Choisissez un moyen de paiement pour continuer. Aucun n’est choisi d’avance.','Choose a payment method to continue. None is chosen for you.')}</p>`}
+   <div class="bnav"><button class="btn go" data-act="pay" ${b.pay?'':'disabled aria-describedby="payhint"'}>${tr('Payer','Pay')} ${fmtP(tot)}</button><button class="btn ghost sm" data-act="step" data-v="3">${tr('Retour','Back')}</button></div>
+   <p class="legal-l">${tr('En payant, vous acceptez les <a href="#infos-cgv">conditions générales de vente</a>. Vos données : <a href="#infos-confidentialite">confidentialité</a>.','By paying you accept the <a href="#infos-cgv">terms of sale</a>. Your data: <a href="#infos-confidentialite">privacy</a>.')}</p>${help}`;
  if(b.step===5){let qr='';for(let i=0;i<169;i++){const r=Math.floor(i/13),c=i%13,cor=(r<3&&c<3)||(r<3&&c>9)||(r>9&&c<3);qr+=`<i class="${cor||((i*i*7+s.t+i*s.w)%3===0)?'':'o'}"></i>`}
   body=`<h1>${tr('C’est <em>réservé</em>','You’re <em>booked</em>')}</h1><p class="sub">${tr('Présentez ce billet à l’entrée, sur votre téléphone ou imprimé.','Show this ticket at the door, on your phone or printed.')}</p>
   <div class="eticket"><div class="a"><p class="lab">${esc(v.name)} · ${esc(s.room)}</p><h2>${esc(w.t)}</h2><p><b>${fmtDay(s.d)}</b> · ${fmtT(s.t)} → ≈ ${fmtT(endT(s))}</p><div class="tags">${verTag(s.ver,w)}${s.kind?`<span class="tag kind">${L(KIND[s.kind])}</span>`:''}</div><p style="font-size:14px">${esc(v.addr)}<br>${esc(v.metro)}</p></div>
@@ -846,18 +989,31 @@ function sheetHTML(){const w=W[wi(S.sheet)];if(!w)return '';let ss=finderSet().f
  return `<div class="scrim" data-act="sheet-close"></div><div class="panel sheet" role="dialog" aria-modal="true" aria-label="${esc(w.t)}"><button class="x" data-act="sheet-close" aria-label="${tr('Fermer','Close')}" id="sx">×</button>
  <div class="sh-top">${poster(w)}<div><p class="lab">${L(w.from)} · ${w.y} · ${dur(w.dur)}</p><h2>${esc(w.t)}</h2><p class="by">${w.role?L(w.role)+' ':''}${esc(w.by)}</p>${w.aw?`<p class="award">${L(w.aw)}</p>`:''}</div></div>
  <p class="syn">${L(w.syn)}</p>
- <div><p class="lab">${filt?tr('Séances','Showtimes')+' · '+WHEN().find(x=>x[0]===S.when)[2]:tr('Prochaines séances','Next showtimes')}</p><div class="tks" style="margin-top:8px">${ss.slice(0,6).map(s=>chip(s,{venue:true,day:true})).join('')}</div></div>
+ <div><p class="lab">${filt?tr('Séances','Showtimes')+' · '+WHEN().find(x=>x[0]===S.when)[2]:tr('Prochaines séances','Next showtimes')}</p><div class="tks" style="margin-top:8px">${ss.slice(0,6).map(s=>chip(s,{venue:true,day:true})).join('')}</div>${priceNote()}</div>
  <div class="acts"><a class="btn sm" href="#film-${w.id}" data-act="sheet-close">${tr('Fiche et toutes les séances','Details and all showtimes')}</a><button class="fbtn" data-act="save" data-id="${w.id}" aria-pressed="${S.list.includes(w.id)}">${S.list.includes(w.id)?'✓ '+tr('Dans ma liste','In my list'):'+ '+tr('Ajouter à ma liste','Add to my list')}</button></div></div>`}
+/* My list: the user's Letterboxd watchlist films that are showing this week (I002's "my watchlist is playing near me") */
+function lbDrawer(){if(!S.lb)return `<div class="lbs"><p class="lab">Letterboxd</p><p class="fine">${tr('Reliez votre compte pour voir ici les films de votre watchlist qui passent cette semaine, et ceux que vos ami·es veulent voir.','Link your account to see here the films on your watchlist showing this week, and those your friends want to see.')}</p><div><button class="btn sm ghost" data-act="lb-open">${tr('Relier Letterboxd','Link Letterboxd')}</button></div></div>`;
+ const on=S.lbx?W.filter(w=>lbFor(w).wl&&ALL.some(s=>W[s.w]===w&&up(s))):[];
+ return `<div class="lbs"><p class="lab">Letterboxd · ${tr('votre watchlist à l’affiche','your watchlist, now showing')} (${on.length})</p>${!S.lbx?`<p class="fine">${tr('Chargement…','Loading…')}</p>`:on.map(w=>{const nx=ALL.find(s=>W[s.w]===w&&up(s)&&!full(s));return `<div class="it" style="grid-template-columns:42px 1fr">${poster(w)}<div><a href="#film-${w.id}" data-act="drawer-close">${esc(w.t)}</a><small>${nx?`${dayShort(nx.d)} ${fmtT(nx.t)} · ${esc(V[nx.v].name)}`:tr('Complet cette semaine','Sold out this week')}</small></div></div>`}).join('')}
+  <p class="fine">${tr('Relié : ','Linked: ')}@${esc(S.lb.user.username)} · ${tr('données de démonstration, lecture seule','demo data, read-only')}</p><div><button class="lbx-c" data-act="lb-off">${tr('Déconnecter Letterboxd','Unlink Letterboxd')}</button></div></div>`}
 function layer(){const saved=S.list.map(id=>W[wi(id)]).filter(Boolean),fv=S.follow.map(id=>V[vi(id)]).filter(Boolean),fc=S.follow.map(id=>CYC.find(c=>c.id===id)).filter(Boolean);
  let h='';
  if(S.sheet)h+=sheetHTML();
  if(S.drawer)h+=`<div class="scrim" data-act="drawer-close"></div><div class="panel drawer" role="dialog" aria-modal="true" aria-label="${tr('Ma liste','My list')}"><header><h2>${tr('Ma <em>liste</em>','My <em>list</em>')}</h2><button class="x" data-act="drawer-close" aria-label="${tr('Fermer','Close')}" id="dx">×</button></header>
   <div><p class="lab" style="margin-bottom:8px">${tr('À voir','To see')} (${saved.length})</p>${saved.length?saved.map(w=>{const nx=ALL.find(s=>W[s.w]===w&&up(s));return `<div class="it">${poster(w)}<div><a href="#film-${w.id}" data-act="drawer-close">${esc(w.t)}</a><small>${nx?`${dayShort(nx.d)} ${fmtT(nx.t)} · ${esc(V[nx.v].name)}`:tr('Pas de séance cette semaine','No screenings this week')}</small></div><button class="x" data-act="save" data-id="${w.id}" aria-label="${esc(tr('Retirer ','Remove ')+w.t+tr(' de ma liste',' from my list'))}">×</button></div>`}).join(''):`<p style="color:var(--ink-2)">${tr('Touchez le signet sur une affiche pour garder un film de côté.','Tap the bookmark on a poster to keep a film for later.')}</p>`}</div>
   <div><p class="lab" style="margin-bottom:8px">${tr('Salles et cycles suivis','Followed venues and seasons')} (${fv.length+fc.length})</p>${fv.map(v=>`<div class="it" style="grid-template-columns:1fr auto"><div><a href="#salle-${v.id}" data-act="drawer-close">${esc(v.name)}</a><small>${v.arr} · ${esc(v.q)}</small></div><button class="x" data-act="follow" data-id="${v.id}" aria-label="${esc(tr('Ne plus suivre ','Unfollow ')+v.name)}">×</button></div>`).join('')}${fc.map(c=>`<div class="it" style="grid-template-columns:1fr auto"><div><a href="#cycle-${c.id}" data-act="drawer-close">${L(c.t)}</a><small>Cycle</small></div><button class="x" data-act="follow" data-id="${c.id}" aria-label="${esc(tr('Ne plus suivre ','Unfollow ')+L(c.t))}">×</button></div>`).join('')}${fv.length+fc.length?'':`<p style="color:var(--ink-2)">${tr('Suivez une salle ou un cycle pour être prévenu·e des nouvelles séances.','Follow a venue or a season to hear about new screenings.')}</p>`}</div>
+  ${lbDrawer()}
+  <div class="thm-row"><span class="lab">${tr('Affichage','Display')}</span><button class="fbtn" data-act="theme" aria-pressed="${isDark()}">${isDark()?ICON.sun:ICON.moon}${tr('Mode sombre','Dark mode')}${isDark()?' ✓':''}</button></div>
   <p class="note">${tr('Votre liste est enregistrée sur cet appareil.','Your list is saved on this device.')}</p></div>`;
+ if(S.lbd)h+=`<div class="scrim" data-act="lb-cancel"></div><div class="panel lbd" role="dialog" aria-modal="true" aria-labelledby="lbdt"><header><h2 id="lbdt">${tr('Relier <em>Letterboxd</em>','Link <em>Letterboxd</em>')}</h2><button class="x" data-act="lb-cancel" aria-label="${tr('Fermer','Close')}" id="lbx0">×</button></header>
+  <p>${tr('Strapontin lira, sans rien publier :','Strapontin will read, and post nothing:')}</p>
+  <ul><li>${tr('votre watchlist et vos notes, pour les signaler sur les affiches ;','your watchlist and ratings, to mark them on posters;')}</li><li>${tr('les watchlists des comptes que vous suivez, affichées avec leur prénom, à vous seul·e.','the watchlists of accounts you follow, shown by first name, to you only.')}</li></ul>
+  <p class="fine">${tr('Pas de classement, pas de compteur de popularité. Déconnexion à tout moment depuis Ma liste : tout est alors effacé de cet appareil.','No rankings, no popularity counts. Unlink any time from My list: everything is then deleted from this device.')}</p>
+  <p class="note"><b>${tr('Maquette','Mockup')}</b> · ${tr('API simulée, compte et ami·es de démonstration. Aucune connexion réelle à Letterboxd.','Simulated API, demo account and friends. No real connection to Letterboxd.')}</p>
+  <div class="two"><button class="btn ghost sm" data-act="lb-cancel">${tr('Annuler','Cancel')}</button><button class="btn ghost sm" data-act="lb-go" ${S.lbBusy?'disabled':''}>${S.lbBusy?tr('Connexion…','Connecting…'):tr('Relier (démo)','Link (demo)')}</button></div></div>`;
  if(S.cookie===null)h+=`<div class="optin" role="region" aria-label="${tr('Cookies et mesure d’audience','Cookies and audience measurement')}"><div class="wrap"><p>${tr("Cookies nécessaires au fonctionnement du site et, avec votre accord, mesure d'audience.","Cookies needed for the site to work and, with your consent, audience measurement.")}</p><div class="two"><button class="btn ghost sm" data-act="cookie" data-v="no">${tr('Refuser','Decline')}</button><button class="btn ghost sm" data-act="cookie" data-v="yes">${tr('Accepter','Accept')}</button></div></div></div>`;
  $('#layer').innerHTML=h+(S.toast?`<div class="toast" aria-hidden="true">${S.toast}</div>`:'');
- document.body.style.overflow=S.sheet||S.drawer?'hidden':'';['#chrome','#main','#foot','#dockbox'].forEach(q=>{const n=$(q);if(n)n.inert=!!(S.sheet||S.drawer)});
+ const modal=!!(S.sheet||S.drawer||S.lbd);document.body.style.overflow=modal?'hidden':'';['#chrome','#main','#foot','#dockbox'].forEach(q=>{const n=$(q);if(n)n.inert=modal});
  document.querySelectorAll('#listn,.listn').forEach(n=>n.textContent=S.list.length+S.follow.length)}
 let st;function say(m){const e=$('#status');if(!e)return;e.textContent='';clearTimeout(st);st=setTimeout(()=>{e.textContent=m},80)}
 let opener=null;function restoreFocus(){const o=opener;opener=null;const t=o&&document.contains(o)?o:document.querySelector('.tbtn');if(t&&!location.hash.match(/^#(film|salle|cycle)-/))t.focus({preventScroll:true})}
@@ -877,23 +1033,25 @@ function parse(){const h=location.hash.slice(1);let m;
  if((m=h.match(/^cycle-(.+)$/))&&CYC.some(c=>c.id===m[1]))return{n:'cycle',id:m[1]};
  if(m=h.match(/^reserver-(.+)$/))return{n:'book',id:m[1]};
  if(h==='agenda'||h==='salles')return{n:h};
+ if(m=h.match(/^infos(?:-(mentions|cgv|confidentialite|cookies))?$/))return{n:'infos',sec:m[1]||null};
  return{n:'home'}}
-function view(){const r=S.route;return r.n==='film'?film(W[wi(r.id)]):r.n==='salle'?venue(V[vi(r.id)]):r.n==='cycle'?cycle(CYC.find(c=>c.id===r.id)):r.n==='book'?booking():r.n==='agenda'?agenda():r.n==='salles'?salles():home()}
+function view(){const r=S.route;return r.n==='film'?film(W[wi(r.id)]):r.n==='salle'?venue(V[vi(r.id)]):r.n==='cycle'?cycle(CYC.find(c=>c.id===r.id)):r.n==='book'?booking():r.n==='agenda'?agenda():r.n==='salles'?salles():r.n==='infos'?legal():home()}
 function paint(keep){const y=scrollY;$('#main').innerHTML=view();if(keep){const v=$('.view');if(v)v.style.animation='none';scrollTo({top:y,behavior:'instant'})}}
 let pending=null,booted=false;
 function route(){const r=parse(),same=JSON.stringify(r)===JSON.stringify(S.route);S.route=r;S.sheet=null;S.drawer=false;S.open=null;if(!same){S.q='';acSel=-1}
- if(r.n==='book'&&(!S.bk||S.bk.sid!==r.id))S.bk={sid:r.id,step:1,qty:{full:1,red:0,child:0,carnet:0},seats:[],pay:'card',ref:''};
- if(r.n==='film'&&!same){S.fday=0;S.fver='all';S.fmom='all';S.facc=false;const k=wi(r.id),f=ALL.find(s=>s.w===k&&up(s));if(f)S.fday=f.d}
+ if(r.n==='book'&&(!S.bk||S.bk.sid!==r.id))S.bk={sid:r.id,step:1,qty:{full:1,red:0,child:0,carnet:0},seats:[],pay:null,ref:''};
+ if(r.n==='film'&&!same){S.fday=0;S.fver=S.ver;S.fmom=S.mom==='soon'?'all':S.mom;S.facc=false;const k=wi(r.id),f=ALL.find(s=>s.w===k&&up(s));if(f)S.fday=f.d}
  if(r.n==='salle'&&!same)S.vday=0;
+ if(r.n==='infos'&&r.sec)pending='lg-'+r.sec;
  const go=()=>{renderChrome();paint(false);layer();const a=pending;pending=null;if(a&&document.getElementById(a))document.getElementById(a).scrollIntoView({behavior:'instant',block:'start'});else scrollTo({top:0,behavior:'instant'})};
  if(same&&pending){const el=document.getElementById(pending);pending=null;if(el)el.scrollIntoView({behavior:'smooth'});return}
  go();
- document.title=r.n==='home'?'Strapontin':(r.n==='film'?W[wi(r.id)].t:r.n==='salle'?V[vi(r.id)].name:r.n==='cycle'?L(CYC.find(c=>c.id===r.id).t):r.n==='agenda'?tr('Agenda','What’s on'):r.n==='salles'?tr('Salles','Venues'):tr('Réserver','Book'))+' · Strapontin'}
+ document.title=r.n==='home'?'Strapontin':(r.n==='film'?W[wi(r.id)].t:r.n==='salle'?V[vi(r.id)].name:r.n==='cycle'?L(CYC.find(c=>c.id===r.id).t):r.n==='agenda'?tr('Agenda','What’s on'):r.n==='salles'?tr('Salles','Venues'):r.n==='infos'?tr('Informations légales','Legal information'):tr('Réserver','Book'))+' · Strapontin'}
 function part(id,html){const e=document.getElementById(id);if(e)e.innerHTML=html}
 
 /* ---------- search ---------- */
 let IDX=null;function searchIndex(){if(IDX&&IDX.lang===S.lang)return IDX.list;IDX={lang:S.lang,list:buildIndex()};return IDX.list}
-function buildIndex(){return[...W.map(w=>({g:w.type==='cinema'?tr('Films','Films'):tr('Pièces','Plays'),t:w.t,s:w.by,k:norm(w.t+' '+w.by+' '+w.cast+' '+(w.wk||'').replace(/_/g,' ')),h:'#film-'+w.id})),...CYC.map(c=>({g:tr('Cycles','Seasons'),t:L(c.t),s:c.w.length+' films',k:norm(c.t.fr+' '+c.t.en+' '+c.w.map(id=>W[wi(id)].by).join(' ')),h:'#cycle-'+c.id})),...V.map(v=>({g:tr('Salles','Venues'),t:v.name,s:v.arr+' · '+v.q,k:norm(v.name+' '+v.q+' '+v.arr+' '+v.rooms.join(' ')),h:'#salle-'+v.id}))]}
+function buildIndex(){return[...W.map(w=>({g:w.type==='cinema'?tr('Films','Films'):tr('Pièces','Plays'),t:w.t,s:w.by,k:norm(w.t+' '+w.by+' '+w.cast+' '+w.from.fr+' '+w.from.en+' '+(w.wk||'').replace(/_/g,' ')),h:'#film-'+w.id})),...CYC.map(c=>({g:tr('Cycles','Seasons'),t:L(c.t),s:c.w.length+' films',k:norm(c.t.fr+' '+c.t.en+' '+c.w.map(id=>W[wi(id)].by).join(' ')),h:'#cycle-'+c.id})),...V.map(v=>({g:tr('Salles','Venues'),t:v.name,s:v.arr+' · '+v.q,k:norm(v.name+' '+v.q+' '+v.arr+' '+v.rooms.join(' ')),h:'#salle-'+v.id}))]}
 let acSel=-1;
 function ac(){const q=norm(S.q.trim()),box=$('#acbox'),inp=$('#q');if(!box)return;if(!q){box.innerHTML='';inp.setAttribute('aria-expanded','false');return}
  acSel=Math.min(acSel,8);const res=searchIndex().filter(x=>x.k.includes(q)).slice(0,9),hl=t=>{const i=norm(t).indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))};
@@ -974,21 +1132,25 @@ const announceHome=()=>{const h=$('#hb .mt'),st=$('#hb .stats'),em=$('#hb .empty
 const refreshHome=()=>{S.open=null;part('hb',homeBody());syncDock();announceHome();const m=$('#hb .meta');if(m){const top=m.getBoundingClientRect().top+scrollY-(($('#hd')||{}).offsetHeight||58)-8;if(scrollY>top)scrollTo({top:Math.max(0,top),behavior:'instant'})}};
 document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;acSel=-1;ac()}});
 document.addEventListener('keydown',e=>{
- if(e.key==='Tab'&&(S.drawer||S.sheet)){const pn=$('#layer .panel');if(pn){const f=[...pn.querySelectorAll('a[href],button:not([disabled]),input,select,[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);if(f.length){const first=f[0],last=f[f.length-1];if(!pn.contains(document.activeElement)){e.preventDefault();first.focus()}else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}}
- if(e.key==='Escape'){if(S.drawer||S.sheet){S.drawer=false;S.sheet=null;layer();restoreFocus()}else if(S.open&&S.route.n==='home')openTile(null);closeAc();const d=$('#dock');if(d)d.classList.remove('srch')}
+ if(e.key==='Tab'&&(S.drawer||S.sheet||S.lbd)){const pn=$('#layer .panel');if(pn){const f=[...pn.querySelectorAll('a[href],button:not([disabled]),input,select,[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);if(f.length){const first=f[0],last=f[f.length-1];if(!pn.contains(document.activeElement)){e.preventDefault();first.focus()}else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}}
+ if(e.key==='Escape'){if(S.lbd){if(!S.lbBusy)lbClose();return}if(S.drawer||S.sheet){S.drawer=false;S.sheet=null;layer();restoreFocus()}else if(S.open&&S.route.n==='home')openTile(null);closeAc();const d=$('#dock');if(d)d.classList.remove('srch')}
  if(e.target.id==='q'){const items=[...document.querySelectorAll('#ac a')];if(!items.length){if(e.key==='Enter')e.preventDefault();return}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();acSel=(acSel+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;items.forEach((a,i)=>a.setAttribute('aria-selected',i===acSel));e.target.setAttribute('aria-activedescendant','ac'+acSel)}
   if(e.key==='Enter'){e.preventDefault();location.hash=(items[acSel<0?0:acSel]).getAttribute('href');closeAc();e.target.blur()}}});
 document.addEventListener('change',e=>{const a=e.target.dataset.act;
- if(a==='arr'||a==='ver'||a==='whens'){S[a==='whens'?'when':a]=e.target.value;refreshHome()}
+ if(a==='arr'||a==='ver'||a==='whens'||a==='mom'){S[a==='whens'?'when':a]=e.target.value;
+  /* 'in the next 2 hours' only exists today: choosing it sets the day, choosing another day lifts it */
+  if(a==='mom'&&S.mom==='soon')S.when='today';if(a==='whens'&&S.when!=='today'&&S.mom==='soon')S.mom='all';refreshHome()}
+ if(e.target.name==='pay'&&S.bk){S.bk.pay=e.target.value;paint(true);const r=$('#pay-'+S.bk.pay);if(r)r.focus({preventScroll:true});say(tr('Moyen de paiement choisi. Le bouton Payer est actif.','Payment method chosen. The Pay button is active.'))}
  if(a==='facc'){S.facc=e.target.checked;part('fsess',filmSessions(W[wi(S.route.id)]));const fc=$('#fcount');if(fc)say(fc.textContent);const c=$('#f-acc');if(c)c.focus()}
- if(e.target.name==='pay'&&S.bk)S.bk.pay=e.target.value});
+ });
 document.addEventListener('click',e=>{
  if(e.target.id==='skip'){e.preventDefault();$('#main').focus();$('#main').scrollIntoView();return}
  if(!e.target.closest('.dock')){if(S.q)closeAc();const d=$('#dock');if(d)d.classList.remove('srch')}
  const sc=e.target.closest('[data-scroll]');
  if(sc){e.preventDefault();const el=document.getElementById(sc.dataset.scroll);if(el)el.scrollIntoView({behavior:'smooth'});return}
  const acA=e.target.closest('#ac a');if(acA){setTimeout(closeAc,0);return}
+ const to=e.target.closest('a[data-to]');if(to)pending=to.dataset.to;
  const tile=e.target.closest('article.t:not(.on)');if(tile&&!e.target.closest('.bm')){openTile(tile.dataset.id);return}
  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.v,b=S.bk;
  const refocus=sel=>{const x=$(sel);if(x)x.focus({preventScroll:true})};
@@ -998,7 +1160,7 @@ document.addEventListener('click',e=>{
  if(a==='sx'){const d=$('#dock');d.classList.remove('srch');closeAc();const q=$('#q');if(q)q.blur()}
  if(a==='when'){S.when=v;refreshHome()}
  if(a==='view'){S.view=v;refreshHome();if(el.closest('.after'))scrollTo({top:0,behavior:'smooth'})}
- if(a==='reset'){S.arr='all';S.ver='all';S.when='week';refreshHome()}
+ if(a==='reset'){S.arr='all';S.ver='all';S.mom='all';S.when='week';refreshHome()}
  if(a==='topen'){openTile(el.dataset.id)}
  if(a==='tclose'){openTile(null)}
  if(a==='sheet'){opener=el;S.sheet=el.dataset.id;layer();refocus('#sx')}
@@ -1012,6 +1174,11 @@ document.addEventListener('click',e=>{
   document.querySelectorAll('#listn,.listn').forEach(n=>n.textContent=S.list.length+S.follow.length);
   toast(a==='save'?(i<0?tr('Ajouté à votre liste','Added to your list'):tr('Retiré de votre liste','Removed from your list')):(i<0?tr('Suivi','Following'):tr('Vous ne suivez plus','Unfollowed')))}
  if(a==='drawer'){opener=el.closest('.tbtn')||el;S.drawer=true;layer();refocus('#dx')}
+ if(a==='theme'){const where=el.closest('.drawer')?'.drawer [data-act="theme"]':el.closest('footer')?'footer [data-act="theme"]':'.thm';S.theme=isDark()?'light':'dark';store.set('theme',S.theme);applyTheme();renderChrome();if(S.drawer)layer();refocus(where);say(isDark()?tr('Mode sombre activé','Dark mode on'):tr('Mode clair activé','Light mode on'))}
+ if(a==='lb-open'){opener=el;S.lbFrom=S.drawer?'drawer':null;S.drawer=false;S.lbd=true;layer();refocus('#lbx0')}
+ if(a==='lb-cancel'&&!S.lbBusy)lbClose();
+ if(a==='lb-go'&&!S.lbBusy)lbConnect();
+ if(a==='lb-off')lbDisconnect();
  if(a==='drawer-close'){S.drawer=false;layer();restoreFocus()}
  if(a==='cookie'){S.cookie=v;store.set('cookie',v);if(v==='yes'){loadClarity();loadGA4()}else{if(window.clarity)clarity('consent',false);revokeGA4()}layer()}
  if(a==='cookie-open'){S.cookie=null;layer()}
@@ -1022,5 +1189,7 @@ document.addEventListener('click',e=>{
  if(a==='pay'){el.disabled=true;el.textContent=tr('Paiement en cours…','Processing…');setTimeout(()=>{b.ref='STR-'+(b.sid.replace(/x/g,'')*7%1e6).toString(36).toUpperCase().padStart(4,'7');b.step=5;paint(false);scrollTo({top:0,behavior:'smooth'});toast(tr('Réservation confirmée','Booking confirmed'))},900)}
 });
 window.addEventListener('hashchange',route);
-route();booted=true;loadPosters();
+route();booted=true;loadPosters();lbLoad();
+/* follow the system theme until the visitor picks one (D044) */
+if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!S.theme){applyTheme();renderChrome()}});
 </script>

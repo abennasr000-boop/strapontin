@@ -2,6 +2,41 @@
 
 What changed in the prototype, newest first. Each line points to the records that explain why. Earlier history is in the decision records (D001–D028) and in git.
 
+## 8 Dec 2026 · Research review, dark mode, Letterboxd mock, checkout trust
+Trigger: the team's research summaries (K09) and the client's requests (F010). Review and plan: `update-plan-2026-12-research.md`.
+- **Filters:**
+  - "Ce soir" is no longer a date. A separate **time** filter (any time, in the next 2 hours, morning, afternoon, evening) combines with day, area and version;
+  - the title says it in words;
+  - version and time carry into the film page (D042);
+  - search also finds a film's country (D045).
+- **"Réserver":** the ticket stub is orangeade at rest, not only on hover (D043).
+- **Dark mode:** follows the system setting until chosen; switch in the header on desktop, in My list and the footer on phones; every text colour at 7:1 (D044).
+- **Plain-word facts (D045):**
+  - a price line next to tickets ("plein tarif TTC… tarif réduit… à l'étape suivante");
+  - a version legend in words;
+  - Paris time whatever the device's clock says;
+  - step-free access and entry proof in the booking summary;
+  - address and métro on the Venues list;
+  - sold-out showtimes ("Complet") with a way to the other times and alternatives on their booking page.
+- **Letterboxd, mock (D046):**
+  - one quiet line on tiles once linked;
+  - your rating or watchlist, and friends by first name, when a film is opened;
+  - "your watchlist, now showing" in My list;
+  - a linking dialog in plain words; read-only, deleted on unlinking.
+- **Checkout (D047):**
+  - no payment method pre-selected;
+  - a separate card area with a padlock and "Paiement sécurisé par Stripe";
+  - "Vendu par Strapontin pour le compte de…" and an "Ensuite" block;
+  - help on the summary and payment steps;
+  - CGV and privacy links under the pay button;
+  - a legal page (mentions, CGV summary, privacy, cookies), linked from the footer.
+- **Fixes:**
+  - items in My list were set in the italic display face, because they shared the `.it` class name;
+  - the three booking dead-end pages now have a level-one heading.
+- **Not reproduced:** the film pop-up bug reported in K09 part 4 (all 28 tiles showing today, six desktop widths).
+- **Documentation:** K09, F010, D042–D047, I003, and research updates appended to 16 earlier decisions; the identity guide's ticket, dock and header notes.
+- **Checks:** axe-core 4.10.2, 260 runs (FR/EN, light/dark, desktop/phone, every page and state, 44 film pages): no violations after the two fixes above (K08).
+
 ## 1 Dec 2026 · Softer gallery motion, filter fix, programme spread (second round)
 Trigger: client review of the mobile version (F009).
 - **Motion:** the card unfolds more slowly (920 ms). The neighbouring tiles glide in on an ease-in-out curve, start slightly later the further they are from the film, and pass under a light grain veil. On closing, the film shrinks where it is and the gallery re-forms around it (D040).

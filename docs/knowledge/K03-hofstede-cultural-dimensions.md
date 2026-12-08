@@ -21,3 +21,6 @@
 
 ## Limits
 - The international segment (K02) is by definition not "French culture"; these rules were not derived for them.
+
+## Update (8 Dec 2026)
+K09 part 2 restates uncertainty avoidance 86 vs 40 and individualism 74 vs 24 with the same values, and draws the same conclusions: all-in price from the first screen, rules in words, personal tools over crowd cues. Still not re-checked against the Hofstede database. Used again by D045, D046 and D047.

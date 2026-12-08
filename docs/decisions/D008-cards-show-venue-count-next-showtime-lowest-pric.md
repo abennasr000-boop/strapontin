@@ -19,3 +19,6 @@ Each film card carries "n salles · prochaine séance hh:mm · dès x €".
 
 ## Where it shows
 Film grid, featured film, gallery reveal.
+
+## Research update (8 Dec 2026)
+**Confirmed by K09 part 1:** showtimes grouped by title with visible listed prices help both the title-first and the time-first user. No change.

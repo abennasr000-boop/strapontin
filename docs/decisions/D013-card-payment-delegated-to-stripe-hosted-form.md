@@ -19,3 +19,15 @@ The payment step offers methods and hands card entry to the provider’s hosted 
 
 ## Where it shows
 Booking step 4.
+
+## Research update (8 Dec 2026)
+**Confirmed by K09 parts 2, 3, 4, 6:**
+- the certified provider named;
+- no card storage;
+- Pass Culture and carnets.
+
+**Refined by D047** (part 4, ideas 3, 18 and 34):
+- no payment method pre-selected;
+- a separate card area with a padlock and Stripe's name;
+- help on the payment step;
+- legal links under the pay button.

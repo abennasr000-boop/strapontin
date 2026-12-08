@@ -26,3 +26,6 @@ The home page opens directly on a grid of posters for everything showing under t
 
 ## Where it shows
 Home page; `homeBody()`, `sheetHTML()` in `site/index.html`.
+
+## Research update (8 Dec 2026)
+**Read against K09 part 1.** The two interviewees show two ways in, and the home page serves both: the gallery for browsing, and the dock (search, day, time, area, version) for a precise need (D042). The gallery is still untested; the R01 task in `docs/update-plan-2026-12-research.md` adds a time-first task to the D016 test plan.

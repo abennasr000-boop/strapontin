@@ -5,7 +5,7 @@ This folder is the project's memory. It answers two questions for anyone on the 
 1. **What do we know, and where does it come from?** → `knowledge/`
 2. **What did we decide, on what grounds, and is it still valid?** → `decisions/`
 
-Client and team reviews are logged in `feedback/`; the client's prompts, word for word and grouped by conversation, are in `prompt-log.md`. Dated changes to the prototype, with links to the records behind them, are in `changelog.md`. Ideas raised but not built live in `ideas/`. The `contribution-matrix.md` file links the two: for each piece of knowledge, the concrete things it changed in the product.
+Client and team reviews are logged in `feedback/`; the client's prompts, word for word and grouped by conversation, are in `prompt-log.md`. Dated changes to the prototype, with links to the records behind them, are in `changelog.md`. Ideas raised but not built live in `ideas/`. The December 2026 research review (the compiled recommendations, the site checked against them, and the update plan) is in `update-plan-2026-12-research.md`. The `contribution-matrix.md` file links the two: for each piece of knowledge, the concrete things it changed in the product.
 
 ## How the system works
 
@@ -36,10 +36,10 @@ Client and team reviews are logged in `feedback/`; the client's prompts, word fo
 | D003 | French by default, English toggle, "English-friendly" filter | Accepted |
 | D004 | Keep the name Strapontin | Accepted |
 | D005 | Programme dates generated from today; started screenings not bookable | Accepted |
-| D006 | A when / where / version finder on the homepage | Accepted |
-| D007 | Every showtime is a ticket showing price and "Réserver" | Accepted |
+| D006 | A when / where / version finder on the homepage | Accepted; "Tonight" superseded by D042 |
+| D007 | Every showtime is a ticket showing price and "Réserver" | Accepted; stub colour changed by D043 |
 | D008 | Film cards show venue count, next showtime, lowest price | Accepted |
-| D009 | All-in pricing and reassurance strip under the header | Accepted |
+| D009 | All-in pricing and reassurance strip under the header | Accepted; the strip itself is gone since v3 (see its update) |
 | D010 | No urgency or crowd signals; legitimacy through critics and programmers | Accepted |
 | D011 | Engagement hooks: bookmark, follow, list without account, carnet | Accepted |
 | D012 | Search with autocomplete across films, people, seasons, venues | Accepted |
@@ -72,3 +72,9 @@ Client and team reviews are logged in `feedback/`; the client's prompts, word fo
 | D039 | The test catalogue grows to 44 films (16 added, merged with D037) | Accepted for the test; extends D026 and D037 |
 | D040 | Gallery motion: slower unfold, gliding neighbours, grain veil | Accepted; refines D038; emulation only |
 | D041 | The test programme is spread across every filter | Accepted for the test |
+| D042 | Day and time are separate filters; "Ce soir" is no longer a date | Accepted; **untested** |
+| D043 | The "Réserver" stub is orangeade at rest, not only on hover | Accepted |
+| D044 | Dark mode | Accepted; **not checked on real devices** |
+| D045 | Practical facts in plain words: prices, versions, access, entry, Paris time, sold out | Accepted; **untested** |
+| D046 | Letterboxd as a mock: watchlist, ratings, friends | Accepted as a mock; **real feasibility unchecked** |
+| D047 | Checkout trust: no default payment method, card area, help, seller, next steps, legal pages | Accepted; to be tested (K09 part 4 protocol) |
