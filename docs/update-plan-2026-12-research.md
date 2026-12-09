@@ -169,3 +169,7 @@ The project's justification system is `docs/` (D020). Completed as follows:
 3. **Personal tools vs crowd cues (R11):** with and without the Letterboxd lines. Does it change which film people open? Do they find it clutter? Also check that "Camille +1" reads as a friend, not a crowd.
 4. **Leftovers from earlier records:** the D016/D021 first-click test, the D025 dock discoverability test, and R27 (opened card, now fixed in D051) on real desktop browsers.
 5. **Dark mode on real phones:** poster edges, the dock over posters, and native pickers.
+
+---
+
+**Later change (9 Dec 2026):** at the client's request, the carnet was removed from booking and then from the whole site (D053). R21 is now met with card and Pass Culture only. R24's carnet no longer applies; the list, follows and Letterboxd remain.

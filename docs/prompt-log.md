@@ -14,7 +14,7 @@ The instructions the client (project owner) gave the AI design assistant, groupe
 | C5 | 24 Nov – 1 Dec 2026 | Mobile audit, accessibility towards AAA, documentation of decisions | P10–P12 | F006, F007, K08, D029–D036, changelog, PRs #2 and #3 |
 | C6 | 1 Dec 2026 | First version of this prompt log; F005 added | not logged | `prompt-log.md`, F005 |
 | C7 | 1 Dec 2026 | More films, gallery motion, theatre page, legal page, site map | P19–P23 | F008, F009, F011, D038–D041, D048–D050, PR #6 |
-| C8 | 8 Dec 2026 | Research review and update plan; dark mode, red "Réserver", no "ce soir", Letterboxd mock; theatre branch merged | P24–P33 | K09, F010, D042–D047, D051–D053, I003, `update-plan-2026-12-research.md`, PRs #8–#12 |
+| C8 | 8 Dec 2026 | Research review and update plan; dark mode, red "Réserver", no "ce soir", Letterboxd mock; theatre branch merged | P24–P35 | K09, F010, D042–D047, D051–D053, I003, `update-plan-2026-12-research.md`, PRs #8–#13 |
 
 **Not logged** means the prompts were given in another conversation and were not available when this log was organised. Add them word for word if they can be recovered. The dates come from the commits.
 
@@ -615,4 +615,22 @@ The prompt then gave the executive summaries of research parts 1, 2, 3, 4, 6 and
 - the "Place carnet" fare and the "Carnet Strapontin" payment method removed from booking;
 - the price line and the Venues page wording adjusted;
 - D053, a D011 update, the changelog.
+
+---
+
+## P34 · Pull request and merge
+
+> yes, create the pull request and merge it
+
+**Produced:** PR #13, merged; the Vercel deployment was confirmed as successful.
+
+---
+
+## P35 · Carnet removed everywhere
+
+> remove the carnet from the venues page and price tables too
+
+**Produced:**
+- the carnet block, the "Place carnet" price rows, the carnet prices on film pages and the carnet data removed;
+- D053 and D011 updates, changelog, site maps, a note in the research plan.
 
