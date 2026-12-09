@@ -83,3 +83,4 @@ Client and team reviews are logged in `feedback/`; the client's prompts, word fo
 | D050 | One legal information page | Accepted for the prototype; publisher details to complete |
 | D051 | Theatre branch merged into the main site; the opened card's poster column sized from its height | Accepted |
 | D052 | Header tools on the right; a calendar to pick a specific day | Accepted; **untested** |
+| D053 | No carnet fare or carnet payment in booking | Accepted; carnet still shown on Venues and in price tables |

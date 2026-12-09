@@ -2,6 +2,17 @@
 
 What changed in the prototype, newest first. Each line points to the records that explain why. Earlier history is in the decision records (D001–D028) and in git.
 
+## 9 Dec 2026 · No carnet in booking
+Trigger: client request (D053).
+- **Booking:** step 1 no longer offers "Place carnet" for cinemas, and step 4 no longer offers "Carnet Strapontin". Fares are full, reduced and child; payment is by card or Pass Culture.
+- **Wording:**
+  - the price line no longer mentions carnets;
+  - the Venues page no longer tells visitors to pick "Place carnet" when booking.
+- **Still shown (to decide):** the carnet offer on the Venues page and the carnet price in cinema price tables (D053, risks).
+- **Checks:**
+  - a cinema and a theatre booking run to the e-ticket;
+  - axe-core, 40 runs (FR/EN, light/dark, desktop/phone; booking steps 1, 3, 4 and the Venues page): no violations.
+
 ## 8 Dec 2026 · Header tools on the right, date picker
 Trigger: client request (D052).
 - **Header:** language, dark mode and My list now sit at the right end of the top bar on desktop too.

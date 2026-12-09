@@ -25,3 +25,6 @@ Cards, venue and season pages, drawer, booking step 1.
 **Confirmed by K09 parts 3 and 6:** favourites, follows, a device-saved list and carnets without forced sign-up. Part 3 adds one requirement: favourites must never disappear.
 - **New rule:** never rename a local-storage key without migrating its contents. The list key has changed before, which would have emptied lists.
 - **Added by D046:** the Letterboxd watchlist joins My list as a read-only section. "Ma liste" stays the site's own list.
+
+## Update (9 Dec 2026)
+The carnet is no longer a fare or payment method in booking (D053). The carnet offer and prices remain on the Venues and venue pages, pending a decision.

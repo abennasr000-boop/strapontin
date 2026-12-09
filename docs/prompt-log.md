@@ -14,7 +14,7 @@ The instructions the client (project owner) gave the AI design assistant, groupe
 | C5 | 24 Nov – 1 Dec 2026 | Mobile audit, accessibility towards AAA, documentation of decisions | P10–P12 | F006, F007, K08, D029–D036, changelog, PRs #2 and #3 |
 | C6 | 1 Dec 2026 | First version of this prompt log; F005 added | not logged | `prompt-log.md`, F005 |
 | C7 | 1 Dec 2026 | More films, gallery motion, theatre page, legal page, site map | P19–P23 | F008, F009, F011, D038–D041, D048–D050, PR #6 |
-| C8 | 8 Dec 2026 | Research review and update plan; dark mode, red "Réserver", no "ce soir", Letterboxd mock; theatre branch merged | P24–P31 | K09, F010, D042–D047, D051, D052, I003, `update-plan-2026-12-research.md`, PRs #8–#11 |
+| C8 | 8 Dec 2026 | Research review and update plan; dark mode, red "Réserver", no "ce soir", Letterboxd mock; theatre branch merged | P24–P33 | K09, F010, D042–D047, D051–D053, I003, `update-plan-2026-12-research.md`, PRs #8–#12 |
 
 **Not logged** means the prompts were given in another conversation and were not available when this log was organised. Add them word for word if they can be recovered. The dates come from the commits.
 
@@ -588,4 +588,31 @@ The prompt then gave the executive summaries of research parts 1, 2, 3, 4, 6 and
 - language, dark mode and My list at the right end of the top bar;
 - "Choisir une date…" in the dock's "Quand" filter, opening a calendar where days with nothing to show are disabled;
 - D052, changelog, site maps, identity guide; axe-core: no violations.
+
+---
+
+## P31 · Pull request and merge
+
+> yes, create the pull request and merge it
+
+**Produced:** PR #12, merged.
+
+---
+
+## P32 · Deployment check
+
+> check that the Vercel deployment succeeded
+
+**Produced:** the Vercel status on `main` was success, for PR #12 and the merges before it (#9–#11). The answer only; no change.
+
+---
+
+## P33 · No carnet in cinema payment
+
+> one more change : remove the place carnet option in the payment for cinemas and push
+
+**Produced:**
+- the "Place carnet" fare and the "Carnet Strapontin" payment method removed from booking;
+- the price line and the Venues page wording adjusted;
+- D053, a D011 update, the changelog.
 
