@@ -2,6 +2,18 @@
 
 What changed in the prototype, newest first. Each line points to the records that explain why. Earlier history is in the decision records (D001–D028) and in git.
 
+## 9 Dec 2026 · Carnet removed from the whole site
+Trigger: client request (D053, update).
+- **Removed:**
+  - the carnet block on the Venues page;
+  - the "Place carnet" row in cinema price tables;
+  - "Carnet x €" next to venues on film pages;
+  - the carnet prices in the venue data.
+- **Checks:**
+  - no page mentions a carnet;
+  - a cinema booking runs to the e-ticket;
+  - axe-core, 56 runs (FR/EN, light/dark, desktop/phone; booking steps, Venues page, a venue page, a film page): no violations once the page has settled. A run taken during the scroll to the payment step flagged the step buttons as partly under the header; this is a timing artefact.
+
 ## 9 Dec 2026 · No carnet in booking
 Trigger: client request (D053).
 - **Booking:** step 1 no longer offers "Place carnet" for cinemas, and step 4 no longer offers "Carnet Strapontin". Fares are full, reduced and child; payment is by card or Pass Culture.

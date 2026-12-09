@@ -1,6 +1,6 @@
 # D053 · No carnet fare or carnet payment in booking
 
-**Status:** Accepted
+**Status:** Accepted; extended on 9 Dec to the whole site (see update)
 **Date:** 9 Dec 2026
 **Changes:** D011 (the carnet as a booking tariff), D013 (payment methods)
 
@@ -28,3 +28,15 @@
 
 ## Where it shows
 `TAR()`, booking step 4 and `priceNote()` and `salles()` in `site/index.html`.
+
+## Update (9 Dec 2026, later): carnet removed everywhere
+The client asked to remove the carnet from the Venues page and the price tables too. This answers the risk above: the site now has no carnet at all.
+- **Removed:**
+  - the "Le carnet, toutes les salles" block on the Venues page;
+  - the "Place carnet" row in each cinema's price table;
+  - "Carnet x €" in the film page's venue groups;
+  - the carnet prices in the venue data;
+  - the carnet field of the booking state.
+- **Still standing:** the return-visit hooks of D011 are the bookmark, "Ma liste", following venues and seasons, and the Letterboxd watchlist (D046).
+- **If it comes back:** a carnet needs a whole flow, not a fare line: where it is bought, where it is held, and how it is decremented. Write a new decision for it.
+
